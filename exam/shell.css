@@ -14,9 +14,10 @@ html[data-view="pol"] { --accent: #2f6f6a; --accent-soft: #e2efec; --accent-ink:
 }
 
 /* ---------- 吸顶条 ---------- */
+:root { --pbar-h: 98px; }
 .pbar {
   position: sticky;
-  top: var(--sb-h, 48px);
+  top: calc(env(safe-area-inset-top, 0px) + var(--sb-h, 48px));
   z-index: 40;
   background: var(--paper);
   border-bottom: 1px solid var(--line);

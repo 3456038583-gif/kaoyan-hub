@@ -42,7 +42,10 @@
         letters[ch] = all[ch] || {};
         res(letters[ch]);
       };
-      s.onerror = function () { rej(new Error('load ' + ch)); };
+      s.onerror = function () {
+        delete loading[ch];
+        rej(new Error('load ' + ch));
+      };
       document.head.appendChild(s);
     });
     return loading[ch];
@@ -133,8 +136,8 @@
   function apply() {
     var q = norm(state.q).trim();
     var unitQ = null;
-    var m = q.match(/^(?:unit|第)?\s*(\d{1,2})\s*(?:单元|unit)?$/);
-    if (m && !/^[a-z]/.test(q)) unitQ = +m[1];
+    var m = q.match(/^(?:unit\s*|第\s*)?(\d{1,2})\s*(?:单元|unit)?$/);
+    if (m) unitQ = +m[1];
 
     var out = [];
     for (var i = 0; i < ROWS.length; i++) {
@@ -150,7 +153,7 @@
       var sc = -1;
       if (q) {
         sc = score(r, q);
-        if (sc < 0 && unitQ && (r[3] === unitQ || r[4] === unitQ)) sc = 4;
+        if (sc < 0 && unitQ !== null && Number(r[3]) === unitQ) sc = 4;
         if (sc < 0 && state.deep) {
           var t = deepText(r);
           if (t && t.indexOf(q) >= 0) sc = 5;
@@ -164,7 +167,10 @@
     } else if (state.sort === 'freq') {
       out.sort(function (a, b) { return b.r[6] - a.r[6] || a.r[4] - b.r[4]; });
     } else if (state.sort === 'az') {
-      out.sort(function (a, b) { return a.r[0].toLowerCase() < b.r[0].toLowerCase() ? -1 : 1; });
+      out.sort(function (a, b) {
+        var wa = a.r[0].toLowerCase(), wb = b.r[0].toLowerCase();
+        return wa < wb ? -1 : (wa > wb ? 1 : a.r[4] - b.r[4]);
+      });
     }
     VIEW = out.map(function (x) { return x.r; });
     $('#vcount').textContent = VIEW.length.toLocaleString() + ' / ' + META.n.toLocaleString() + ' 词';
@@ -194,14 +200,20 @@
       box.innerHTML = '<p class="vmore">没有匹配的词。试试搜中文释义，或点「全部」清空筛选。</p>';
       return;
     }
+    var oldMore = box.querySelector('.vmore.js-more');
     var frag = document.createElement('div');
     var end = Math.min(shown + PAGE, VIEW.length);
     var html = '';
     for (var i = shown; i < end; i++) html += rowHtml(VIEW[i]);
     frag.innerHTML = html;
-    while (frag.firstChild) box.appendChild(frag.firstChild);
+    while (frag.firstChild) {
+      if (oldMore) box.insertBefore(frag.firstChild, oldMore);
+      else box.appendChild(frag.firstChild);
+    }
     shown = end;
     if (shown >= VIEW.length) {
+      if (observer) { observer.disconnect(); observer = null; }
+      if (oldMore) oldMore.remove();
       if (!box.querySelector('.vend')) {
         var p = document.createElement('p');
         p.className = 'vmore vend';
@@ -210,7 +222,7 @@
       }
       return;
     }
-    var more = box.querySelector('.vmore.js-more');
+    var more = oldMore;
     if (!more) {
       more = document.createElement('div');
       more.className = 'vmore js-more';
@@ -223,8 +235,6 @@
         if (es[0].isIntersecting) renderList(false);
       }, { rootMargin: '600px 0px' });
       observer.observe(more);
-    } else if (!observer) {
-      more.querySelector('button').addEventListener('click', function () { renderList(false); });
     }
   }
 
@@ -441,17 +451,22 @@
           setTimeout(function () { btn.textContent = '复制'; }, 1400);
         }
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
-      } else {
+      var fallbackCopy = function () {
         var ta = document.createElement('textarea');
         ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
         document.body.appendChild(ta);
         ta.select();
         var ok = false;
         try { ok = document.execCommand('copy'); } catch (e) {}
         document.body.removeChild(ta);
         done(ok);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallbackCopy);
+      } else {
+        fallbackCopy();
       }
     });
   }
@@ -491,7 +506,7 @@
   }
   function duePool(all) {
     var t = today();
-    var out = scopeRows(all).filter(function (r) { var s = srs[r[0]]; return s && s.d <= t; });
+    var out = scopeRows(all).filter(function (r) { var s = srs[r[0]]; return s && s.d <= t && !known[r[0]]; });
     out.sort(function (a, b) {
       var da = srs[a[0]].d, db = srs[b[0]].d;
       return da === db ? a[4] - b[4] : (da < db ? -1 : 1);
@@ -710,7 +725,7 @@
     }).join('') + '</ul>';
   }
 
-  function renderCard() {
+  function renderCard(keepTimer) {
     var item = S.q[S.i];
     if (!item) { finishSession(); return; }
     var r = item.r, w = r[0], s = srs[w], t = today();
@@ -744,10 +759,10 @@
     S.reveal = !!S.reveal;
     $('#vsReveal').hidden = S.reveal;
     $('#vsActs').hidden = !S.reveal;
-    S.t0 = Date.now();
+    if (!keepTimer) S.t0 = Date.now();
     updateHud();
     autoSpeak(item);
-    if (!d) loadLetter(ch).then(function () { if (S.q[S.i] === item) renderCard(); }).catch(function () {});
+    if (!d) loadLetter(ch).then(function () { if (S.q[S.i] === item) renderCard(true); }).catch(function () {});
   }
 
   function updateHud() {
@@ -760,7 +775,7 @@
   function reveal() {
     if (S.reveal || !S.q[S.i]) return;
     S.reveal = true;
-    renderCard();
+    renderCard(true);
   }
 
   function requeue(gap, key, max) {
@@ -827,14 +842,15 @@
       + '<p class="vd-line vd-dim">明天有 <b>' + dueTomorrow() + '</b> 词到期复习 · 按每天 ' + plan.size + ' 词，预计 <b>'
         + st.days + '</b> 天后背完（' + esc(st.finish.slice(5).replace('-', '/')) + '）</p>'
       + '<div class="vd-acts">'
-      + '<button class="vbtn" type="button" id="vdMore">再背一组</button>'
+      + (st.fresh > 0 || st.due > 0 ? '<button class="vbtn" type="button" id="vdMore">再背一组</button>' : '')
       + '<button class="vbtn primary" type="button" id="vdBack">完成</button>'
       + '</div></div>';
     showView('done');
     $('#vsProg').textContent = '今日完成';
     $('#vsScope').textContent = '新词 ' + l.new + ' · 复习 ' + l.rev;
     $('#vsBar').style.width = '100%';
-    $('#vdMore').addEventListener('click', function () {
+    var vdMore = $('#vdMore');
+    if (vdMore) vdMore.addEventListener('click', function () {
       startSession(plan.size);          // 已超额也能继续，多背一组
     });
     $('#vdBack').addEventListener('click', closeStudy);
@@ -916,6 +932,7 @@
       t = setTimeout(function () { state.q = input.value; apply(); }, 110);
     });
     input.addEventListener('keydown', function (e) {
+      if (e.isComposing || e.keyCode === 229) return;
       if (e.key === 'Enter') {
         clearTimeout(t);
         state.q = input.value;
@@ -960,10 +977,34 @@
       if (e.target.closest('.dclose')) { closeDetail(); return; }
       var p = e.target.closest('[data-play]');
       if (p) { play(p.dataset.play, p); return; }
+      var syncWordFlags = function (word) {
+        var sBtn = $('#detail [data-star]');
+        var kBtn = $('#detail [data-known]');
+        if (sBtn) sBtn.classList.toggle('on', !!star[word]);
+        if (kBtn) kBtn.classList.toggle('done', !!known[word]);
+        var row = $('.wrow[data-w="' + CSS.escape(word) + '"]');
+        if (row) {
+          var wr = $('.wr', row);
+          if (wr) {
+            var ex = $('.star', wr);
+            if (star[word] && !ex) {
+              var sp = document.createElement('span');
+              sp.className = 'star';
+              sp.textContent = '★';
+              wr.appendChild(sp);
+            } else if (!star[word] && ex) {
+              ex.remove();
+            }
+          }
+        }
+        renderGroups();
+        renderPlanBar();
+        paintSelected();
+      };
       var s = e.target.closest('[data-star]');
-      if (s) { toggleSet('star', s.dataset.star); s.classList.toggle('on'); renderGroups(); paintSelected(); return; }
+      if (s) { toggleSet('star', s.dataset.star); syncWordFlags(s.dataset.star); return; }
       var k = e.target.closest('[data-known]');
-      if (k) { toggleSet('known', k.dataset.known); k.classList.toggle('done'); renderGroups(); paintSelected(); return; }
+      if (k) { toggleSet('known', k.dataset.known); syncWordFlags(k.dataset.known); return; }
       var c = e.target.closest('[data-copy]');
       if (c) { copyCard(c.dataset.copy); return; }
       var st = e.target.closest('[data-step]');
@@ -1021,17 +1062,33 @@
     });
 
     document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
       if (!$('#study').hidden) {
         if (e.key === 'Escape') { closeStudy(); return; }
         if ($('#vsMain').hidden) return;          // 计划页 / 完成页不响应背诵快捷键
+        var lk = e.key.toLowerCase();
         if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!S.reveal) reveal(); }
+        else if (lk === 'r' || lk === 'p') {
+          var playBtn = $('#vsCard [data-play]');
+          if (playBtn) { e.preventDefault(); play(playBtn.dataset.play, playBtn); }
+        }
         else if (e.key === '1') { e.preventDefault(); answer('again'); }
         else if (e.key === '2') { e.preventDefault(); answer('fuzzy'); }
         else if (e.key === '3') { e.preventDefault(); answer('know'); }
         return;
       }
-      var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+      var ae = document.activeElement;
+      var typing = ae && (/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) || ae.isContentEditable);
       if (e.key === '/' && !typing) { e.preventDefault(); $('#q').focus(); }
+      else if (!typing && curWord && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        var list = VIEW.length ? VIEW : ROWS;
+        var idx = -1;
+        for (var j = 0; j < list.length; j++) if (list[j][0] === curWord) { idx = j; break; }
+        if (idx >= 0) {
+          var nextIdx = Math.min(Math.max(idx + (e.key === 'ArrowDown' ? 1 : -1), 0), list.length - 1);
+          if (nextIdx !== idx) { e.preventDefault(); renderDetail(list[nextIdx][0]); }
+        }
+      }
       else if (e.key === 'Escape') {
         if ($('#detail').classList.contains('open')) closeDetail();
       }
@@ -1068,10 +1125,16 @@
       apply();
       return;
     }
-    var last = store('pos.v1', '');
-    if (last) {
+    var last = '';
+    try {
+      var rawLast = localStorage.getItem(LS + 'pos.v1') || '';
+      if (rawLast) {
+        try { last = JSON.parse(rawLast); } catch (e) { last = rawLast; }
+      }
+    } catch (e) {}
+    if (last && typeof last === 'string') {
       var r = ROWS.filter(function (x) { return x[0] === last; })[0];
-      if (r) paintSelected();   // 只在列表里高亮上次看的词，不自动弹详情
+      if (r) { curWord = last; paintSelected(); }   // 只在列表里高亮上次看的词，不自动弹详情
     }
   })();
 })();

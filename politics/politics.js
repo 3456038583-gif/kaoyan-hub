@@ -28,15 +28,17 @@
     try { localStorage.setItem(KEY, JSON.stringify({ picks, submitted, t: Date.now() })); } catch (e) {}
   };
 
-  /* 记住上次打开的年份：从数学/英语等板块切回来时直接回到这一年 */
+  /* 记住上次打开的真题年份（仅限真题，避免肖八 2027 覆盖真题年份） */
+  const isX8 = String(P.id).indexOf('xiao8-') === 0;
   try {
-    localStorage.setItem('kaoyanPolitics.position.v1', JSON.stringify({ y: Number(P.id) || Number(P.year) }));
+    if (!isX8 && /^\d{4}$/.test(String(P.id))) {
+      localStorage.setItem('kaoyanPolitics.position.v1', JSON.stringify({ y: Number(P.id) }));
+    }
   } catch (e) { /* 禁用存储时仅本次会话有效 */ }
 
   /* 肖八：记住上次做的那一套，左侧「肖八模拟」入口下次直接回到那一套 */
   try {
     const SX = 'kaoyanPolitics.xiao8.v1';
-    const isX8 = String(P.id).indexOf('xiao8-') === 0;
     if (isX8) {
       localStorage.setItem(SX, String(P.id));
     } else {
@@ -303,8 +305,9 @@
     if (remember) { try { localStorage.setItem(FOLD_KEY, min ? '1' : '0'); } catch (e) {} }
   }
   if (psfCard && psfFold) {
-    let folded = false;
-    try { folded = localStorage.getItem(FOLD_KEY) === '1'; } catch (e) {}
+    let savedFold = null;
+    try { savedFold = localStorage.getItem(FOLD_KEY); } catch (e) {}
+    const folded = savedFold === '1' ? true : (savedFold === '0' ? false : window.innerWidth <= 1360);
     setFold(folded, false);
     psfFold.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -349,8 +352,11 @@
   function syncAnsText(el) {
     const b = $('.q-ans', el);
     if (!b) return;
-    const on = el.classList.contains('revealed') || document.body.classList.contains('show-ans');
-    b.textContent = on ? '收起' : '答案';
+    const n = el.dataset.n;
+    const forced = document.body.classList.contains('show-ans') || !!submitted[n];
+    const on = el.classList.contains('revealed') || forced;
+    b.textContent = forced ? '已展开' : (on ? '收起' : '答案');
+    b.disabled = forced;
   }
 
   function paint() {
@@ -369,7 +375,7 @@
         o.classList.toggle('pick', mine && !revealed);
         o.classList.toggle('right', revealed && m.answer.indexOf(k) >= 0);
         o.classList.toggle('wrong', revealed && mine && m.answer.indexOf(k) < 0);
-        o.classList.toggle('miss', revealed && !mine && m.answer.indexOf(k) >= 0);
+        o.classList.toggle('miss', revealed && !!pick && m.kind === 'multi' && !mine && m.answer.indexOf(k) >= 0);
       });
       el.classList.toggle('ok', revealed && pick && pick === m.answer);
       el.classList.toggle('has-pick', !!pick);
@@ -386,7 +392,7 @@
           : (pick ? '已选，点「提交」判分' : '');
       }
     });
-    /* 各部分的「提交本部分」状态 */
+    /* 各部分的「提交本部分」状态（已全部提交时支持一键重做本部分） */
     $$('.sec-submit').forEach((b) => {
       const sec = b.dataset.sec;
       const qs = objQ.filter((q) => qMeta[q.n].sec === sec);
@@ -394,11 +400,11 @@
       const sub = qs.filter((q) => submitted[q.n]).length;
       const ready = qs.filter((q) => picks[q.n] && !submitted[q.n]).length;
       const all = sub === qs.length;
-      const got = qs.reduce((a, q) => a + (picks[q.n] === qMeta[q.n].answer ? qMeta[q.n].per : 0), 0);
+      const got = qs.reduce((a, q) => a + (submitted[q.n] && picks[q.n] === qMeta[q.n].answer ? qMeta[q.n].per : 0), 0);
       const full = qs.reduce((a, q) => a + qMeta[q.n].per, 0);
       b.classList.toggle('done', all);
-      b.disabled = !ready;
-      b.textContent = all ? `本部分已提交 · ${fmt(got)} / ${fmt(full)} 分` : (ready ? `提交本部分（${ready} 题待判）` : '提交本部分');
+      b.disabled = !all && !ready;
+      b.textContent = all ? `本部分已提交 · ${fmt(got)} / ${fmt(full)} 分 · 点此重做` : (ready ? `提交本部分（${ready} 题待判）` : '提交本部分');
     });
     const st = stat();
     $('#scDone').textContent = String(st.done);
@@ -438,7 +444,7 @@
         </tr>`;
       })
       .join('');
-    const wrong = objQ.filter((q) => picks[q.n] && picks[q.n] !== qMeta[q.n].answer).map((q) => q.n);
+    const wrong = objQ.filter((q) => submitted[q.n] && picks[q.n] && picks[q.n] !== qMeta[q.n].answer).map((q) => q.n);
     const pct = st.objDone ? Math.round((st.right / st.objDone) * 100) : 0;
     statBody.innerHTML = `
       <div class="stat-kpi">
@@ -457,7 +463,7 @@
   const btnStat = $('#btnStat');
   btnStat.addEventListener('click', () => { renderStat(); statMask.hidden = false; });
   statMask.addEventListener('click', (e) => {
-    if (e.target === statMask || e.target.closest('#statClose')) statMask.hidden = true;
+    if (e.target === statMask || e.target.closest('#statClose') || e.target.closest('.stat-wrong a')) statMask.hidden = true;
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') statMask.hidden = true; });
 
@@ -514,7 +520,14 @@
     const secBtn = e.target.closest('.sec-submit');
     if (secBtn) {
       const sec = secBtn.dataset.sec;
-      objQ.forEach((q) => { if (qMeta[q.n].sec === sec && picks[q.n]) submitted[q.n] = 1; });
+      const qs = objQ.filter((q) => qMeta[q.n].sec === sec);
+      const allSub = qs.length > 0 && qs.every((q) => submitted[q.n]);
+      if (allSub) {
+        if (!confirm('重做本部分？这一部分已选的答案会清空。')) return;
+        qs.forEach((q) => { delete submitted[q.n]; delete picks[q.n]; });
+      } else {
+        qs.forEach((q) => { if (picks[q.n]) submitted[q.n] = 1; });
+      }
       save();
       paint();
       return;
@@ -550,6 +563,33 @@
     );
     $$('.sec').forEach((el) => io.observe(el));
   }
+
+  /* 动态同步 --pbar-h & 年份条滚动渐隐/当前年份居中 */
+  (function initBarMetrics() {
+    const pbar = $('.pbar');
+    const syncPbarH = () => {
+      if (pbar) document.documentElement.style.setProperty('--pbar-h', pbar.offsetHeight + 'px');
+    };
+    syncPbarH();
+    window.addEventListener('resize', syncPbarH);
+
+    const py = $('.pyears');
+    if (py) {
+      const updateFade = () => {
+        const over = py.scrollWidth > py.clientWidth + 4;
+        py.classList.toggle('is-scroll', over);
+        py.classList.toggle('at-start', py.scrollLeft <= 4);
+        py.classList.toggle('at-end', py.scrollLeft + py.clientWidth >= py.scrollWidth - 4);
+      };
+      py.addEventListener('scroll', updateFade, { passive: true });
+      window.addEventListener('resize', updateFade);
+      const activeYr = $('.pyear.on, .pyear[aria-current="page"]', py);
+      if (activeYr && activeYr.scrollIntoView) {
+        activeYr.scrollIntoView({ inline: 'center', block: 'nearest' });
+      }
+      updateFade();
+    }
+  })();
 
   paint();
 

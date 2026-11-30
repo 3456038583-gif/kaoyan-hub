@@ -15,7 +15,7 @@
 }
 .q-list.essay-list { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 
-.q { scroll-margin-top: calc(var(--sb-h, 48px) + 62px); padding: 18px 20px 16px; }
+.q { scroll-margin-top: calc(var(--sb-h, 48px) + var(--pbar-h, 98px) + 56px); padding: 18px 20px 16px; }
 .q-top { margin-bottom: 10px; }
 .q.has-pick { border-color: color-mix(in srgb, var(--accent) 34%, var(--line)); }
 .q.ok { border-color: var(--green); }
@@ -101,8 +101,7 @@
   transition: background .14s, color .14s, border-color .14s, transform .14s;
 }
 .q-submit:active:not(:disabled) { transform: translateY(1px); }
-.q-submit:hover:not(:disabled) { background: var(--accent); color: #fff; }
-@media (prefers-color-scheme: dark) { .q-submit:hover:not(:disabled) { color: #0e1411; } }
+.q-submit:hover:not(:disabled) { background: var(--accent); color: var(--accent-ink, #fff); }
 .q-submit:disabled { color: var(--muted); border-color: var(--line); cursor: default; }
 .q-redo {
   min-width: 112px; min-height: 38px; padding: 7px 20px;
@@ -124,8 +123,7 @@
   color: var(--accent); background: transparent;
   transition: background .14s, color .14s, border-color .14s;
 }
-.sec-submit:hover:not(:disabled) { background: var(--accent); color: #fff; }
-@media (prefers-color-scheme: dark) { .sec-submit:hover:not(:disabled) { color: #0e1411; } }
+.sec-submit:hover:not(:disabled) { background: var(--accent); color: var(--accent-ink, #fff); }
 .sec-submit:disabled { color: var(--muted); border-color: var(--line); cursor: default; }
 .sec-submit.done { color: var(--green); border-color: var(--green); }
 
@@ -391,11 +389,7 @@ body.show-ans .q-ana { display: block; }
 .sl-tabs button:hover { color: var(--ink); border-color: var(--accent); }
 .sl-tabs button.on {
   background: var(--accent); border-color: var(--accent);
-  color: #fff; font-weight: 600;
-}
-@media (prefers-color-scheme: dark) {
-  .sl-tabs button.on { color: #0e1411; }
-  .sl-done { color: #0e1411; }
+  color: var(--accent-ink, #fff); font-weight: 600;
 }
 
 .sl-lead { margin: 0 0 14px; font-size: 14px; line-height: 1.8; color: var(--muted); }
@@ -423,7 +417,7 @@ body.show-ans .q-ana { display: block; }
   display: inline-flex; align-items: center; justify-content: center;
   width: 16px; height: 16px; border-radius: 50%;
   font-size: 10px; font-weight: 700; line-height: 1;
-  color: #fff; background: var(--green);
+  color: var(--accent-ink, #fff); background: var(--green);
 }
 .sl-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; }
 .sl-name {
@@ -463,14 +457,11 @@ body.show-ans .q-ana { display: block; }
   appearance: none; cursor: pointer; margin-left: auto;
   height: 38px; padding: 0 20px; border-radius: 6px;
   font-family: var(--sans); font-size: 14.5px; font-weight: 600;
-  color: #fff; background: var(--accent); border: 1px solid var(--accent);
+  color: var(--accent-ink, #fff); background: var(--accent); border: 1px solid var(--accent);
   transition: filter .14s;
 }
 .sl-save:hover { filter: brightness(1.07); }
 .sl-save:active { transform: translateY(1px); }
-@media (prefers-color-scheme: dark) {
-  .sl-save { color: #0e1411; }
-}
 
 .sl-hint { margin: 8px 0 0; font-size: 12.5px; color: var(--gold); }
 .sl-hint[hidden] { display: none; }
@@ -516,9 +507,8 @@ body.show-ans .q-ana { display: block; }
   appearance: none; cursor: pointer; flex: none;
   height: 40px; padding: 0 20px; border-radius: 6px;
   font-family: var(--sans); font-size: 14.5px; font-weight: 600;
-  color: #fff; background: var(--accent); border: 1px solid var(--accent);
+  color: var(--accent-ink, #fff); background: var(--accent); border: 1px solid var(--accent);
 }
-@media (prefers-color-scheme: dark) { .sl-new button { color: #0e1411; } }
 
 /* 分析区 */
 .sl-analysis { margin-top: 34px; }

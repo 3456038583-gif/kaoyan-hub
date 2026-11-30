@@ -106,10 +106,13 @@
   input.addEventListener('focus', load);
 
   document.addEventListener('keydown', e => {
-    if (e.key === '/' && document.activeElement !== input) {
+    if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    const ae = document.activeElement;
+    const typing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || ae.isContentEditable);
+    if (e.key === '/' && !typing) {
       e.preventDefault();
       input.focus();
-    } else if (e.key === 'Escape' && document.activeElement === input) {
+    } else if (e.key === 'Escape' && ae === input) {
       input.value = '';
       run();
       input.blur();

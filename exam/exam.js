@@ -125,36 +125,58 @@
       .join('');
   }
 
-  /* 翻译：把要译的句子在原文里划出来（和试卷一样），不再重复列句子 */
+  /* 翻译：把要译的句子在原文里划出来（和试卷一样）；若原文只写了 {{46}} 占位符，直接展开 q.stem */
   const normEn = (t) => String(t || '').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
   function markSentences(paras, qs) {
-    const list = qs.map((q) => ({ n: q.n, s: String(q.stem || '').trim() })).filter((x) => x.s.length > 20);
-    const rxOf = (s) => new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'), 'i');
-    return (paras || [])
+    const qMap = new Map((qs || []).map((q) => [String(q.n), q]));
+    const list = (qs || []).map((q) => ({ n: q.n, s: String(q.stem || '').trim() })).filter((x) => x.s.length > 12);
+    const matched = new Set();
+    const rxOf = (s) => new RegExp(
+      s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+        .replace(/['’‘]/g, "['’‘]")
+        .replace(/["“”]/g, '["“”]')
+        .replace(/\s+/g, '\\s+'),
+      'i'
+    );
+    const html = (paras || [])
       .map((p) => {
-        // {{46}} 占位符在划线方案下不需要，先去干净；再用哨兵标记命中句，最后统一转义成 <u>
-        let raw = String(p.en || '').replace(/\{\{\d+\}\}/g, '').replace(/\s{2,}/g, ' ');
+        let raw = String(p.en || '');
+        // 先处理 {{46}} 这类占位符：若该题句子尚未出现在段落里，把 q.stem 原位填进来并划线
+        raw = raw.replace(/\{\{(\d+)\}\}/g, (_, n) => {
+          const q = qMap.get(n);
+          const stem = q && String(q.stem || '').trim();
+          if (stem && !rxOf(stem).test(raw)) {
+            matched.add(Number(n));
+            return `\u0000${n}\u0000${stem}\u0001`;
+          }
+          return '';
+        }).replace(/\s{2,}/g, ' ');
         list.forEach(({ n, s }) => {
-          if (raw.indexOf(`\u0000${n}\u0000`) >= 0) return;
+          if (matched.has(n) || raw.indexOf(`\u0000${n}\u0000`) >= 0) return;
           const m = raw.match(rxOf(s));
-          if (m) raw = raw.slice(0, m.index) + `\u0000${n}\u0000` + m[0] + '\u0001' + raw.slice(m.index + m[0].length);
+          if (m) {
+            matched.add(n);
+            raw = raw.slice(0, m.index) + `\u0000${n}\u0000` + m[0] + '\u0001' + raw.slice(m.index + m[0].length);
+          }
         });
-        let html = esc(raw)
+        const out = esc(raw)
           .replace(/\u0000(\d+)\u0000/g, '<u class="tr-u" data-n="$1">')
           .replace(/\u0001/g, '</u>')
           .replace(/(<u class="tr-u" data-n="(\d+)">)([\s\S]*?)<\/u>/g, (_, a, n, body) => `${a}${body}<sup>${n}</sup></u>`);
-        return `<p>${html}</p>`;
+        return `<p>${out}</p>`;
       })
       .join('');
+    return { html, matched };
   }
 
-  function trHtml(q) {
+  function trHtml(q, showStem) {
     return `<div class="q q-tr" id="q-${q.n}" data-n="${q.n}">
       <div class="q-top">
         <span class="q-num">${q.n}</span>
         <span class="tr-hint">划线句翻译</span>
-        <span class="q-tools">${q.ref ? `<button class="q-ans" type="button" data-n="${q.n}">参考译文</button>` : ''}</span>
+        <span class="q-tools">${q.ref ? `<button class="q-ans" type="button" data-n="${q.n}" data-ans-label="参考译文">参考译文</button>` : ''}</span>
       </div>
+      ${showStem && q.stem ? `<p class="q-stem">${esc(q.stem)}</p>` : ''}
       ${q.ref ? `<div class="q-ref"><b>参考译文</b>${esc(q.ref)}</div>` : ''}
     </div>`;
   }
@@ -213,13 +235,20 @@
       out.push('【段落】');
       s.items.forEach((it) => out.push(`${it.key}. ${String(it.text || '').replace(/\s+/g, ' ').trim()}`));
       out.push('');
+      const bare = (x) => String(x || '').replace(/^\[[A-H]\]\s*/, '').replace(/\s+/g, ' ').trim();
+      const keyOf = (txt) => {
+        const probe = bare(txt).slice(0, 36);
+        const hit = (s.items || []).find((it) => bare(it.text).slice(0, 36) === probe);
+        if (hit) return hit.key;
+        const m = String(txt).match(/^\[([A-H])\]/);
+        return m ? m[1] : '';
+      };
       const seq = (s.paras || [])
         .map((p) => {
           const raw = String(p.en || '').trim();
           const slot = /^\{\{(\d+)\}\}$/.exec(raw);
           if (slot) return `(${slot[1]})`;
-          const k = raw.match(/^\[([A-H])\]/);
-          return k ? k[1] : '';
+          return keyOf(raw);
         })
         .filter(Boolean);
       if (seq.length) {
@@ -342,7 +371,7 @@
         <div class="nt-sheet">
           <div class="nt-sheet-head">
             <h3>试卷顺序</h3>
-            ${lastPage ? `<a class="q-sol" href="${P.sol}#page=${lastPage}" target="_blank" rel="noopener">解析 p.${lastPage}</a>` : ''}
+            ${lastPage && P.sol ? `<a class="q-sol" href="${P.sol}#page=${lastPage}" target="_blank" rel="noopener">解析 p.${lastPage}</a>` : ''}
           </div>
           <ol class="nt-seq">${rows}</ol>
           <p class="nt-sheet-tip">点方框就地选字母；标「试卷已给定」的是原卷上已经排好的段落，不用作答。</p>
@@ -391,20 +420,21 @@
       }
     } else if (s.kind === 'translation') {
       const qs = s.questions || [];
-      const multi = qs.filter((q) => q.stem && q.stem.length > 20).length > 1;
+      const multi = qs.filter((q) => q.stem && q.stem.length > 12).length > 1;
+      const marked = multi ? markSentences(s.paras, qs) : null;
       // 整段翻译（英语二）只有一张作答卡，右侧栏会空着，退回单栏更像试卷
       body = `<div class="tr${multi ? '' : ' tr-solo'}">
         <div class="tr-main">
           <div class="passage tr-passage">
             ${s.source ? `<p class="src">${esc(s.source)}</p>` : ''}
-            ${multi ? markSentences(s.paras, qs) : parasHtml(s.paras)}
+            ${multi ? marked.html : parasHtml(s.paras)}
           </div>
         </div>
         <aside class="tr-side">
           <div class="tr-qs">
-            ${multi ? qs.map(trHtml).join('') : qs.map((q) => `<div class="q q-tr" id="q-${q.n}" data-n="${q.n}">
+            ${multi ? qs.map((q) => trHtml(q, !marked.matched.has(q.n))).join('') : qs.map((q) => `<div class="q q-tr" id="q-${q.n}" data-n="${q.n}">
                 <div class="q-top"><span class="q-num">${q.n}</span><span class="tr-hint">整段翻译</span>
-                <span class="q-tools">${q.ref ? `<button class="q-ans" type="button" data-n="${q.n}">参考译文</button>` : ''}</span></div>
+                <span class="q-tools">${q.ref ? `<button class="q-ans" type="button" data-n="${q.n}" data-ans-label="参考译文">参考译文</button>` : ''}</span></div>
                 ${q.ref ? `<div class="q-ref"><b>参考译文</b>${esc(q.ref)}</div>` : ''}
               </div>`).join('')}
           </div>
@@ -538,6 +568,15 @@
     const on = document.body.classList.toggle('show-zh');
     btnZh.classList.toggle('on', on);
     btnZh.textContent = on ? '隐藏译文' : '显示译文';
+    $$('.sec').forEach((sec) => {
+      sec.classList.toggle('show-tr', on);
+      const b = $('[data-tr]', sec);
+      if (b) {
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-expanded', on ? 'true' : 'false');
+        b.textContent = on ? '收起译文' : '全文译文';
+      }
+    });
   });
   btnAns.addEventListener('click', () => {
     const on = document.body.classList.toggle('show-ans');
@@ -555,11 +594,18 @@
     paint();
   });
 
+  const objQTotal = allQ.filter((q) => qMeta[q.n] && qMeta[q.n].obj).length;
+
   function syncAnsText(el) {
     const b = $('.q-ans', el);
     if (!b) return;
-    const on = el.classList.contains('revealed') || document.body.classList.contains('show-ans');
-    b.textContent = on ? '收起' : '答案';
+    const baseLabel = b.dataset.ansLabel || '答案';
+    const m = qMeta[el.dataset.n];
+    const sub = !!(m && submittedSec[m.sec]);
+    const forced = document.body.classList.contains('show-ans') || sub;
+    const on = el.classList.contains('revealed') || forced;
+    b.textContent = forced ? '已展开' : (on ? '收起' : baseLabel);
+    b.disabled = forced;
   }
 
   function paint() {
@@ -610,13 +656,14 @@
       const p = picks[n];
       const m = qMeta[n];
       const sub = !!(m && submittedSec[m.sec]);
-      /* 排序题的方框就是答题卡：提交/显示答案后没填的空直接把正解填进去 */
+      /* 排序题的方框就是答题卡：提交/显示答案后没填的空直接把正解填进去，答错显示 错→正 */
       const sheet = b.closest('.nt-sheet');
       const showAns = !!sheet && !p && m && (allRevealed || sub) ? m.answer : '';
-      b.classList.toggle('done', !!p && !(sub && p !== m.answer));
-      b.classList.toggle('mark', !!(sub && p && p !== m.answer));
+      const isWrong = !!(sub && p && m && p !== m.answer);
+      b.classList.toggle('done', !!p && !isWrong);
+      b.classList.toggle('mark', isWrong);
       b.classList.toggle('ans', !!showAns);
-      b.textContent = p || showAns || (sheet ? '—' : n);
+      b.textContent = (sheet && isWrong && m.answer) ? `${p} → ${m.answer}` : (p || showAns || (sheet ? '—' : n));
     });
     /* 排序题方框展开的字母条，状态跟作答卡保持一致 */
     $$('.seq-pick').forEach((o) => {
@@ -629,8 +676,8 @@
       o.classList.toggle('wrong', rev && p === k && m.answer !== k);
     });
     const st = scoreStat();
-    $('#scDone').textContent = String(st.done);
-    $('#scAll').textContent = String(allQ.length);
+    $('#scDone').textContent = String(st.objDone);
+    $('#scAll').textContent = String(objQTotal);
     $('#scScore').textContent = fmtScore(st.score);
     const pct = st.objDone ? Math.round((st.right / st.objDone) * 100) : 0;
     $('#scPct').textContent = st.objDone ? `正确率 ${pct}%` : '';
@@ -639,7 +686,7 @@
     try {
       localStorage.setItem(
         'kaoyan-exam-sum:' + P.id,
-        JSON.stringify({ id: P.id, title: P.title, score: st.score, full: objFull, right: st.right, objDone: st.objDone, done: st.done, total: allQ.length, t: Date.now() })
+        JSON.stringify({ id: P.id, title: P.title, score: st.score, full: objFull, right: st.right, objDone: st.objDone, objTotal: objQTotal, done: st.done, total: objQTotal, t: Date.now() })
       );
     } catch (e) {}
     if (statMask && !statMask.hidden) renderStat();
@@ -674,7 +721,7 @@
     statBody.innerHTML = `
       <div class="stat-kpi">
         <div><span>客观题得分</span><b>${fmtScore(st.score)}<i> / ${fmtScore(objFull)}</i></b></div>
-        <div><span>已答</span><b>${st.done}<i> / ${allQ.length}</i></b></div>
+        <div><span>已提交</span><b>${st.objDone}<i> / ${objQTotal}</i></b></div>
         <div><span>正确率</span><b class="${pct >= 60 ? 'good' : 'bad'}">${st.objDone ? pct + '%' : '—'}</b></div>
       </div>
       <table class="stat-table">
@@ -707,6 +754,7 @@
       $$('.q-tr.focus').forEach((x) => x.classList.remove('focus'));
       trU.classList.add('on');
       card.classList.add('focus', 'revealed');
+      syncAnsText(card);
       const side = card.closest('.tr-side');
       if (side && side.scrollHeight > side.clientHeight) {
         side.scrollTo({ top: Math.max(0, card.offsetTop - 8), behavior: 'smooth' });
@@ -729,7 +777,8 @@
     if (copyBtn) {
       const sec = P.sections.find((x) => String(x.id) === copyBtn.dataset.copy);
       if (!sec) return;
-      const label = copyBtn.textContent;
+      if (!copyBtn.dataset.origLabel) copyBtn.dataset.origLabel = copyBtn.textContent;
+      const label = copyBtn.dataset.origLabel;
       copyText(copyPayload(sec)).then((ok) => {
         copyBtn.textContent = ok ? '已复制 ✓' : '复制失败';
         copyBtn.classList.toggle('on', ok);
@@ -837,6 +886,33 @@
   }
 
   paint();
+
+  /* 动态测量 .pbar 高度并同步 --pbar-h，保证 .sec-nav 与吸顶侧栏不遮挡；同时处理年份条渐隐与当前年份居中 */
+  (function initBarMetrics() {
+    const pbar = $('.pbar');
+    const syncPbarH = () => {
+      if (pbar) document.documentElement.style.setProperty('--pbar-h', pbar.offsetHeight + 'px');
+    };
+    syncPbarH();
+    window.addEventListener('resize', syncPbarH);
+
+    const py = $('.pyears');
+    if (py) {
+      const updateFade = () => {
+        const over = py.scrollWidth > py.clientWidth + 4;
+        py.classList.toggle('is-scroll', over);
+        py.classList.toggle('at-start', py.scrollLeft <= 4);
+        py.classList.toggle('at-end', py.scrollLeft + py.clientWidth >= py.scrollWidth - 4);
+      };
+      py.addEventListener('scroll', updateFade, { passive: true });
+      window.addEventListener('resize', updateFade);
+      const activeYr = $('.pyear.on, .pyear[aria-current="page"]', py);
+      if (activeYr && activeYr.scrollIntoView) {
+        activeYr.scrollIntoView({ inline: 'center', block: 'nearest' });
+      }
+      updateFade();
+    }
+  })();
 
   /* ---------- 深链：#sec-text2 / #q-31 ---------- */
   function jumpToHash() {

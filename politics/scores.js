@@ -29,15 +29,26 @@
   for (let i = 1; i <= 8; i++) MOCK.push({ pid: 'xiao8-' + i, name: '肖八 · 第 ' + i + ' 套', tag: '模拟', href: '/politics/xiao8-' + i });
   for (let i = 1; i <= 4; i++) MOCK.push({ pid: 'xiao4-' + i, name: '肖四 · 第 ' + i + ' 套', tag: '模拟' });
 
+  function cleanLog(l) {
+    if (!l || typeof l.p !== 'string' || !l.p) return null;
+    if (typeof l.s !== 'number' && (typeof l.s !== 'string' || l.s.trim() === '')) return null;
+    if (typeof l.m !== 'number' && (typeof l.m !== 'string' || l.m.trim() === '')) return null;
+    const s = Math.max(0, Math.min(F_SINGLE, Math.round(Number(l.s))));
+    const m = Math.max(0, Math.min(F_MULTI, Math.round(Number(l.m))));
+    const t = Number(l.t);
+    if (!Number.isFinite(s) || !Number.isFinite(m) || !Number.isFinite(t) || t <= 0) return null;
+    return { p: l.p, s, m, t };
+  }
+
   /* ---------------- 存储 ---------------- */
   let S = { logs: [], customs: [] };
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (raw && Array.isArray(raw.logs)) {
-      S.logs = raw.logs.filter((l) => l && typeof l.p === 'string' && isFinite(l.s) && isFinite(l.m));
+      S.logs = raw.logs.map(cleanLog).filter(Boolean);
     }
     if (raw && Array.isArray(raw.customs)) {
-      S.customs = raw.customs.filter((c) => c && c.id && c.name);
+      S.customs = raw.customs.filter((c) => c && typeof c.id === 'string' && typeof c.name === 'string' && c.id && c.name);
     }
   } catch (e) { /* 存储不可用时退化为本次会话 */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -114,7 +125,7 @@
       const hist = a.logs.slice().reverse().map((l) =>
         '<li><span class="slh-date">' + fmtD(l.t) + '</span>' +
         '<span class="slh-detail">' + l.s + ' + ' + l.m + ' = <b>' + sum(l) + '</b></span>' +
-        '<button type="button" class="slh-del" data-del="' + p.pid + '" data-t="' + l.t + '" title="删除这条记录">×</button></li>'
+        '<button type="button" class="slh-del" data-del="' + esc(p.pid) + '" data-t="' + l.t + '" title="删除这条记录">×</button></li>'
       ).join('');
       meta =
         '<div class="sl-meta">' +
@@ -122,21 +133,21 @@
           '<span>最高 <b>' + a.best + '</b></span>' +
           '<span>平均 <b>' + fmtN(a.avg) + '</b></span>' +
         '</div>' +
-        '<details class="sl-hist"' + (opened[p.pid] ? ' open' : '') + ' data-pid="' + p.pid + '">' +
+        '<details class="sl-hist"' + (opened[p.pid] ? ' open' : '') + ' data-pid="' + esc(p.pid) + '">' +
           '<summary>' + a.n + ' 次记录</summary><ul>' + hist + '</ul>' +
         '</details>';
     } else {
       meta = '<div class="sl-meta sl-meta-empty">还没记录过</div>';
     }
 
-    return '<article class="sl-card' + (a ? ' has' : '') + '" data-pid="' + p.pid + '">' +
+    return '<article class="sl-card' + (a ? ' has' : '') + '" data-pid="' + esc(p.pid) + '">' +
       '<div class="sl-card-head">' +
         '<div class="sl-name">' + esc(p.name) + '<span class="sl-tag">' + esc(p.tag) + '</span>' +
           (a ? '<span class="sl-done" aria-label="已记录">✓</span>' : '') +
         '</div>' +
         '<span class="sl-head-tools">' +
-          (p.href ? '<a class="sl-go" href="' + p.href + '">看试卷</a>' : '') +
-          (p.custom ? '<button type="button" class="sl-delpaper" data-delpaper="' + p.cid + '" title="删除这套试卷">删除</button>' : '') +
+          (p.href ? '<a class="sl-go" href="' + esc(p.href) + '">看试卷</a>' : '') +
+          (p.custom ? '<button type="button" class="sl-delpaper" data-delpaper="' + esc(p.cid) + '" title="删除这套试卷">删除</button>' : '') +
         '</span>' +
       '</div>' +
       '<div class="sl-form">' +
@@ -146,7 +157,7 @@
         '<label class="sl-field"><span>多选</span>' +
           '<input type="number" inputmode="numeric" min="0" max="' + F_MULTI + '" step="2" data-in="m" value="' + mv + '" placeholder="" aria-label="多选题得分">' +
           '<em>/ ' + F_MULTI + '</em></label>' +
-        '<button type="button" class="sl-save" data-save="' + p.pid + '">记一笔</button>' +
+        '<button type="button" class="sl-save" data-save="' + esc(p.pid) + '">记一笔</button>' +
       '</div>' +
       '<p class="sl-hint"' + (odd ? '' : ' hidden') + '>多选每题 2 分，得分一般是偶数，是不是记错了？</p>' +
       meta +
@@ -222,11 +233,15 @@
     const hi = logs.filter((l) => sum(l) >= LINE_HI).length;
     const mid = logs.filter((l) => sum(l) >= LINE_MID && sum(l) < LINE_HI).length;
     const lo = logs.filter((l) => sum(l) < LINE_MID).length;
-    out.push('选择题 ' + LINE_HI + ' 分以上 <b>' + hi + '</b> 套，' +
-      LINE_MID + '–' + (LINE_HI - 1) + ' 分 <b>' + mid + '</b> 套，' +
-      '低于 ' + LINE_MID + ' 分 <b>' + lo + '</b> 套（共 ' + n + ' 套）。');
+    out.push('选择题 ' + LINE_HI + ' 分以上 <b>' + hi + '</b> 次，' +
+      LINE_MID + '–' + (LINE_HI - 1) + ' 分 <b>' + mid + '</b> 次，' +
+      '低于 ' + LINE_MID + ' 分 <b>' + lo + '</b> 次（共 ' + n + ' 次）。');
 
-    const low = logs.filter((l) => sum(l) < LINE_MID).sort((a, b) => sum(a) - sum(b)).slice(0, 3);
+    const lowByPaper = {};
+    logs.filter((l) => sum(l) < LINE_MID).forEach((l) => {
+      if (!lowByPaper[l.p] || sum(l) < sum(lowByPaper[l.p])) lowByPaper[l.p] = l;
+    });
+    const low = Object.values(lowByPaper).sort((a, b) => sum(a) - sum(b)).slice(0, 3);
     if (low.length) {
       const names = low.map((l) => esc(paperOf(l.p).name) + '（' + sum(l) + '）').join('、');
       out.push('低于 ' + LINE_MID + ' 分的是：' + names + '。');
@@ -327,10 +342,11 @@
       g += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (isHi ? 4 : 3) + '" fill="' + (isHi ? 'var(--gold)' : 'var(--surface)') + '" stroke="' + (isHi ? 'var(--gold)' : 'var(--accent)') + '" stroke-width="1.6"/>';
     });
 
-    /* 数值标签：点距够宽才逐点标，否则只标最高与最后一条 */
+    /* 数值标签：点距够宽才逐点标，否则只标最高与最后一条（相邻防重叠） */
     const showAll = n > 0 && iw / n >= 52;
     logs.forEach((l, i) => {
       if (!showAll && i !== hi && i !== n - 1) return;
+      if (!showAll && i === hi && i !== n - 1 && Math.abs(pts[hi][0] - pts[n - 1][0]) < 26 && Math.abs(pts[hi][1] - pts[n - 1][1]) < 16) return;
       const p = pts[i];
       const ty = p[1] - 9;
       const anchor = p[0] <= pad.l + 8 ? 'start' : (p[0] >= pad.l + iw - 8 ? 'end' : 'middle');
@@ -338,13 +354,17 @@
       g += '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="' + anchor + '" font-size="10.5" font-weight="600" fill="var(--ink)" font-family="var(--mono)">' + sum(l) + '</text>';
     });
 
-    /* 横轴日期：首、中、末 */
-    const idx = n <= 2 ? [0, n - 1] : [0, Math.floor((n - 1) / 2), n - 1];
-    idx.filter((v, i, arr) => arr.indexOf(v) === i).forEach((i) => {
-      const anchor = i === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle');
-      const x = i === 0 ? pad.l : (i === n - 1 ? pad.l + iw : pts[i][0]);
-      g += '<text x="' + x.toFixed(1) + '" y="' + (h - 7) + '" text-anchor="' + anchor + '" font-size="10" fill="var(--muted)" font-family="var(--mono)">' + fmtD(logs[i].t).slice(5) + '</text>';
-    });
+    /* 横轴日期：单点居中对齐，多点标首、中、末 */
+    if (n === 1) {
+      g += '<text x="' + pts[0][0].toFixed(1) + '" y="' + (h - 7) + '" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">' + fmtD(logs[0].t).slice(5) + '</text>';
+    } else {
+      const idx = n <= 2 ? [0, n - 1] : [0, Math.floor((n - 1) / 2), n - 1];
+      idx.filter((v, i, arr) => arr.indexOf(v) === i).forEach((i) => {
+        const anchor = i === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle');
+        const x = i === 0 ? pad.l : (i === n - 1 ? pad.l + iw : pts[i][0]);
+        g += '<text x="' + x.toFixed(1) + '" y="' + (h - 7) + '" text-anchor="' + anchor + '" font-size="10" fill="var(--muted)" font-family="var(--mono)">' + fmtD(logs[i].t).slice(5) + '</text>';
+      });
+    }
 
     box.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" role="img" aria-label="得分走势折线图">' + g + '</svg>';
   }
@@ -405,6 +425,17 @@
     const pid = inp.closest('.sl-card').dataset.pid;
     const d = draft[pid] || (draft[pid] = {});
     d[inp.dataset.in] = String(v);
+  });
+
+  /* 在单选/多选输入框按 Enter 直接触发「记一笔」 */
+  listHost.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const inp = e.target.closest('input[data-in]');
+    if (!inp) return;
+    e.preventDefault();
+    const card = inp.closest('.sl-card');
+    const saveBtn = card && $('[data-save]', card);
+    if (saveBtn) saveBtn.click();
   });
 
   listHost.addEventListener('submit', (e) => {
@@ -485,6 +516,10 @@
 
   /* 导出 / 导入 */
   $('#slExport').addEventListener('click', () => {
+    if (!S.logs.length && !S.customs.length) {
+      toast('还没有可导出的成绩记录');
+      return;
+    }
     const blob = new Blob([JSON.stringify({ v: 1, logs: S.logs, customs: S.customs }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -501,8 +536,8 @@
     fr.onload = () => {
       try {
         const d = JSON.parse(String(fr.result));
-        const logs = Array.isArray(d.logs) ? d.logs.filter((l) => l && typeof l.p === 'string' && isFinite(l.s) && isFinite(l.m)) : [];
-        const customs = Array.isArray(d.customs) ? d.customs.filter((c) => c && c.id && c.name) : [];
+        const logs = Array.isArray(d.logs) ? d.logs.map(cleanLog).filter(Boolean) : [];
+        const customs = Array.isArray(d.customs) ? d.customs.filter((c) => c && typeof c.id === 'string' && typeof c.name === 'string' && c.id && c.name) : [];
         if (!logs.length && !customs.length) throw new Error('empty');
         if (!confirm('导入会并入现有数据（同一时间点的重复记录会跳过），继续？')) return;
         const seen = {};

@@ -20,7 +20,7 @@
   }
   if (!rows.length) {
     host.innerHTML = '<div class="ms-head"><h2>我的练习记录</h2></div>'
-      + '<p class="ms-empty">还没有作答记录。打开任意一年试卷，选几个选项就会自动记在这里。</p>';
+      + '<p class="ms-empty">还没有作答记录。打开任意一年试卷，选好答案并点击「提交本部分」后就会自动记在这里。</p>';
     host.hidden = false;
     return;
   }
@@ -46,7 +46,7 @@
         <td><a href="/exam/${r.id}">${r.title || r.id}</a></td>
         <td class="num">${fmt(r.score)} / ${fmt(full)}</td>
         <td class="num">${rate}%</td>
-        <td class="num">${r.objDone}/${r.total || '—'}</td>
+        <td class="num">${r.objDone}/${r.objTotal || r.total || '—'}</td>
         <td class="num">${fmtDate(r.t)}</td>
         <td class="bar-cell"><span class="mini-bar" style="width:${Math.min(100, pct)}%"></span></td>
       </tr>`;

@@ -5,11 +5,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/f/app-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/img/icons/f/app-16.png">
 <link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0d2a4a">
 <title>使用指南 · 考研资料总库</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="考研资料总库小指南：认识总库、六大板块与云端同步、效率快捷键、常见问题与意见反馈。">
-<link rel="stylesheet" href="/site.css?v=20261127c">
-<link rel="stylesheet" href="/theme.css?v=20261127b">
+<link rel="stylesheet" href="/site.css?v=20261130a">
+<link rel="stylesheet" href="/theme.css?v=20261130a">
 <script src="/countdown.js" defer></script>
 <script id="ky-theme-init">(function(){try{var t=localStorage.getItem('kaoyan.theme.v1'),f=localStorage.getItem('kaoyan.fontsize.v1'),r=document.documentElement;if(t&&t!=='classic'){r.setAttribute('data-style',t);r.setAttribute('data-theme',(t==='glass'||t==='sage'||t==='eink')?'light':'dark');}if(f&&f!=='md')r.setAttribute('data-fontsize',f);}catch(e){}})();</script>
 <style>
@@ -22,7 +24,7 @@
   --muted: #5c6670;
   --line: #e4e8ee;
   --accent: #2563eb;
-  --accent-2: #3b82f6;
+  --accent-ink: #ffffff;
   --accent-soft: rgba(37, 99, 235, .1);
   --gold: #b5842f;
   --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
@@ -40,7 +42,7 @@
     --muted: #98a29b;
     --line: #2a332d;
     --accent: #60a5fa;
-    --accent-2: #93c5fd;
+    --accent-ink: #0c141d;
     --accent-soft: rgba(96, 165, 250, .14);
   }
 }
@@ -172,10 +174,15 @@ body {
   color: var(--ink);
 }
 .hero-title .hl {
-  background: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
+}
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .hero-title .hl {
+    background: linear-gradient(120deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 72%, var(--ink)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 .hero-desc {
   margin: 0;
@@ -194,13 +201,15 @@ body {
 }
 .paper-stack {
   position: relative;
-  width: 268px;
+  width: min(268px, calc(100% - 16px));
   cursor: pointer;
   user-select: none;
   transform: rotate(2.6deg);
   transition: transform .25s ease;
+  border-radius: 14px;
 }
 .paper-stack:hover { transform: rotate(1deg) translateY(-3px); }
+.paper-stack:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 .paper-stack::before {
   content: "";
   position: absolute;
@@ -237,9 +246,9 @@ body {
 .pc-main { margin: 16px 0 14px; }
 .pc-word {
   font-family: var(--serif);
-  font-size: 26px;
+  font-size: 22.5px;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.3;
   color: var(--ink);
   margin: 0 0 6px;
 }
@@ -278,11 +287,20 @@ body {
   padding-top: 12px;
 }
 .pc-hint {
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   margin-top: 14px;
   font-size: 11.5px;
   color: var(--muted);
 }
+.pc-dots { display: inline-flex; gap: 6px; align-items: center; }
+.pc-dot {
+  width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px;
+  background: var(--line); cursor: pointer; transition: width .18s, background .18s;
+}
+.pc-dot.on { width: 18px; background: var(--accent); }
 
 /* 三栏核心亮点（带竖向细分割线） */
 .tri-strip {
@@ -421,14 +439,36 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface);
+  font-family: inherit;
   font-size: 12.5px;
   color: var(--ink);
+  cursor: pointer;
+  transition: border-color .15s, background .15s, color .15s, transform .12s;
 }
+.td-pill:hover { border-color: var(--accent); color: var(--accent); }
+.td-pill.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .td-sw { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); }
+.kbd-try {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.kbd-try:hover { border-color: var(--accent); background: var(--accent-soft); }
 
 /* Tab 4: 常见问题与意见反馈 */
 .faq-list details {
@@ -500,16 +540,20 @@ kbd {
 .pill-btn.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
-  box-shadow: 0 6px 16px -6px rgba(37, 99, 235, .55);
+  color: var(--accent-ink, #fff);
+  box-shadow: 0 6px 16px -6px rgba(37, 99, 235, .42);
 }
-.pill-btn.primary:hover { opacity: .92; color: #fff; }
+.pill-btn.primary:hover { opacity: .92; color: var(--accent-ink, #fff); }
 
 @media (max-width: 820px) {
   .wrap { padding: 0 12px 44px; }
   .guide-shell { margin-top: 14px; border-radius: 16px; }
   .gs-top { padding: 16px 18px 8px; }
-  .gs-tabs { padding: 0 18px; gap: 18px; }
+  .gs-tabs {
+    padding: 0 24px 0 18px; gap: 18px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent 100%);
+  }
   .gs-body { padding: 24px 18px 22px; }
   .hero-split { grid-template-columns: 1fr; gap: 26px; padding-bottom: 24px; }
   .hero-title { font-size: 30px; }
@@ -527,7 +571,7 @@ kbd {
 <div class="wrap">
   <nav class="sitebar" aria-label="站内导航">
     <a class="sb-brand" href="/">考研资料总库</a>
-    <a class="ghbtn" href="https://github.com/3456038583-gif/kaoyan-hub" target="_blank" rel="noopener noreferrer" title="GitHub 仓库"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
+    <a class="ghbtn" href="https://github.com/3456038583-gif/kaoyan-hub" target="_blank" rel="noopener noreferrer" title="GitHub 仓库" aria-label="GitHub 仓库"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
     <div class="sb-links">
       <a href="/math/">数学真题</a>
       <a href="/exam/">英语真题</a>
@@ -535,7 +579,7 @@ kbd {
       <a href="/vocab/">英语词汇</a>
       <a href="/library/">知识库</a>
       <a href="/export/">备份 · 桌面版</a>
-      <a href="/guide/" class="on">使用指南</a>
+      <a href="/guide/" class="on" aria-current="page">使用指南</a>
     </div>
   </nav>
 
@@ -549,28 +593,31 @@ kbd {
     </div>
 
     <div class="gs-tabs" role="tablist" aria-label="指南导航">
-      <button type="button" class="gs-tab on" role="tab" aria-selected="true" data-tab="intro">认识总库</button>
-      <button type="button" class="gs-tab" role="tab" aria-selected="false" data-tab="modules">板块与云同步</button>
-      <button type="button" class="gs-tab" role="tab" aria-selected="false" data-tab="shortcuts">快捷键与技巧</button>
-      <button type="button" class="gs-tab" role="tab" aria-selected="false" data-tab="faq">常见问题与反馈</button>
+      <button type="button" class="gs-tab on" id="tab-intro" role="tab" aria-selected="true" aria-controls="panel-intro" data-tab="intro">认识总库</button>
+      <button type="button" class="gs-tab" id="tab-modules" role="tab" aria-selected="false" aria-controls="panel-modules" data-tab="modules">板块与云同步</button>
+      <button type="button" class="gs-tab" id="tab-shortcuts" role="tab" aria-selected="false" aria-controls="panel-shortcuts" data-tab="shortcuts">快捷键与技巧</button>
+      <button type="button" class="gs-tab" id="tab-faq" role="tab" aria-selected="false" aria-controls="panel-faq" data-tab="faq">常见问题与反馈</button>
     </div>
 
     <div class="gs-body">
       <!-- Tab 1: 认识总库 -->
-      <section class="gs-panel" data-panel="intro">
+      <section class="gs-panel" id="panel-intro" role="tabpanel" aria-labelledby="tab-intro" data-panel="intro">
         <div class="hero-split">
           <div>
             <p class="hero-kicker">A LITTLE, EVERY DAY.</p>
             <h1 class="hero-title">每一次刷题，<br>都是向目标<span class="hl">靠近一步。</span></h1>
-            <p class="hero-desc">考研资料总库把数学真题与 61 套模拟卷、英语真题与红宝书词汇、政治真题与肖八、259 篇知识库笔记整合在同一个清爽无广告的工作台里。免登录即可直接使用，登录账号后自动在电脑、手机与跨站间同步你的全部复习记录。</p>
+            <p class="hero-desc">考研资料总库把数学真题与 61 套模拟卷、英语真题与红宝书词汇、政治真题与肖八、260 篇知识库笔记整合在同一个清爽无广告的工作台里。免登录即可直接使用，登录账号后自动在电脑、手机与跨站间同步你的全部复习记录。</p>
           </div>
           <div>
             <div class="card-stage">
-              <div class="paper-stack" id="previewDeck" title="点击切换卡片预览">
+              <div class="paper-stack" id="previewDeck" role="button" tabindex="0" aria-label="切换卡片预览" title="点击或按空格切换卡片预览">
                 <div class="paper-card" id="previewCard"></div>
               </div>
             </div>
-            <div class="pc-hint">轻点卡片切换预览 · 数学 / 词汇 / 打卡</div>
+            <div class="pc-hint">
+              <span>轻点切换 · 数学 / 词汇 / 打卡</span>
+              <span class="pc-dots" id="previewDots" aria-label="预览页码"></span>
+            </div>
           </div>
         </div>
 
@@ -578,7 +625,7 @@ kbd {
           <div class="tri-item">
             <svg class="tri-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
             <h3>全科真题与模拟卷</h3>
-            <p>涵盖 2010–2026 数学真题 + 61 套 2027 模拟卷、英语一/二 38 套精翻、政治真题与肖八、红宝书 6,531 词与 259 篇知识库。</p>
+            <p>涵盖 2010–2026 数学真题 + 61 套 2027 模拟卷、英语一/二 38 套精翻、政治真题与肖八、红宝书 6,531 词与 260 篇知识库。</p>
           </div>
           <div class="tri-item">
             <svg class="tri-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
@@ -594,7 +641,7 @@ kbd {
       </section>
 
       <!-- Tab 2: 板块与云同步 -->
-      <section class="gs-panel" data-panel="modules" hidden>
+      <section class="gs-panel" id="panel-modules" role="tabpanel" aria-labelledby="tab-modules" data-panel="modules" hidden>
         <h2 class="sec-cap">六大核心学习板块</h2>
         <div class="mod-grid">
           <a class="mod-card" href="/math/">
@@ -628,7 +675,7 @@ kbd {
           <a class="mod-card" href="/library/">
             <img src="/img/icons/s/search.png" alt="知识库" loading="lazy">
             <div>
-              <b>考研知识库（259 篇笔记）</b>
+              <b>考研知识库（260 篇笔记）</b>
               <span>高数、线代、概率论体系笔记，旁及英语作文模板与政治一页纸手册，支持全文模糊搜索。</span>
             </div>
           </a>
@@ -662,11 +709,15 @@ kbd {
       </section>
 
       <!-- Tab 3: 快捷键与技巧 -->
-      <section class="gs-panel" data-panel="shortcuts" hidden>
+      <section class="gs-panel" id="panel-shortcuts" role="tabpanel" aria-labelledby="tab-shortcuts" data-panel="shortcuts" hidden>
         <h2 class="sec-cap">效率快捷键一览</h2>
         <div class="kbd-grid">
           <div class="kbd-card">
-            <div><b>全站快捷命令面板</b><span>模糊搜索直达任意科目、模拟卷、错题本或切换主题</span></div>
+            <div>
+              <b>全站快捷命令面板</b>
+              <span>模糊搜索直达任意科目、模拟卷、错题本或切换主题</span>
+              <div><button type="button" class="kbd-try" id="tryCmdBtn">立即试用命令面板 ↗</button></div>
+            </div>
             <div class="kbd-keys"><kbd>⌘K</kbd><kbd>Ctrl+K</kbd></div>
           </div>
           <div class="kbd-card">
@@ -674,29 +725,33 @@ kbd {
             <div class="kbd-keys"><kbd>E</kbd></div>
           </div>
           <div class="kbd-card">
-            <div><b>快速切题</b><span>数学页上下题无缝跳转，不用频繁滚鼠标</span></div>
-            <div class="kbd-keys"><kbd>J</kbd><kbd>K</kbd></div>
+            <div><b>快速切题 · 展开解析 · 错题本</b><span>数学页按 J/K 切题，A 键展开/收起当前题解析，W 键加入错题本</span></div>
+            <div class="kbd-keys"><kbd>J</kbd><kbd>K</kbd><kbd>A</kbd><kbd>W</kbd></div>
           </div>
           <div class="kbd-card">
-            <div><b>跨页专注计时器</b><span>顶栏点击「⏱ 专注」，支持 25 / 45 / 60 / 180 分钟全真模考</span></div>
+            <div>
+              <b>跨页专注计时器</b>
+              <span>顶栏点击「⏱ 专注」，支持 25 / 45 / 60 / 180 分钟全真模考</span>
+              <div><button type="button" class="kbd-try" id="tryFocusBtn">打开专注计时器 ⏱</button></div>
+            </div>
             <div class="kbd-keys"><kbd>⏱ 专注</kbd></div>
           </div>
         </div>
 
         <h2 class="sec-cap">6 套护眼主题与阅读字号</h2>
-        <p style="margin:-8px 0 12px;font-size:13.5px;color:var(--muted)">点击右上角「外观」按钮即可一键切换，全站 336+ 页面实时同步，支持标准 / 舒适 / 大字三档字号：</p>
-        <div class="theme-dots-row">
-          <span class="td-pill"><span class="td-sw" style="background:linear-gradient(135deg,#f5f4ee 50%,#2f5d8a 50%)"></span>经典纸感</span>
-          <span class="td-pill"><span class="td-sw" style="background:linear-gradient(135deg,#bae6fd,#e9d5ff,#a7f3d0)"></span>液态玻璃</span>
-          <span class="td-pill"><span class="td-sw" style="background:linear-gradient(135deg,#0f172a,#1e3a8a,#4c1d95)"></span>暗夜玻璃</span>
-          <span class="td-pill"><span class="td-sw" style="background:linear-gradient(135deg,#121614 50%,#7ab0df 50%)"></span>静谧深色</span>
-          <span class="td-pill"><span class="td-sw" style="background:linear-gradient(135deg,#e6efe8 50%,#22664b 50%)"></span>护眼青笺</span>
-          <span class="td-pill"><span class="td-sw" style="background:linear-gradient(135deg,#ffffff 50%,#111111 50%)"></span>水墨宣纸</span>
+        <p style="margin:-8px 0 12px;font-size:13.5px;color:var(--muted)">直接点下方任意主题即可实时预览，全站页面自动同步；也可点右上角「外观」调整标准 / 舒适 / 大字三档字号：</p>
+        <div class="theme-dots-row" id="guideThemeRow">
+          <button type="button" class="td-pill" data-pick-theme="classic"><span class="td-sw" style="background:linear-gradient(135deg,#f5f4ee 50%,#2f5d8a 50%)"></span>经典纸感</button>
+          <button type="button" class="td-pill" data-pick-theme="glass"><span class="td-sw" style="background:linear-gradient(135deg,#bae6fd,#e9d5ff,#a7f3d0)"></span>液态玻璃</button>
+          <button type="button" class="td-pill" data-pick-theme="glass-dark"><span class="td-sw" style="background:linear-gradient(135deg,#0f172a,#1e3a8a,#4c1d95)"></span>暗夜玻璃</button>
+          <button type="button" class="td-pill" data-pick-theme="dark"><span class="td-sw" style="background:linear-gradient(135deg,#121614 50%,#7ab0df 50%)"></span>静谧深色</button>
+          <button type="button" class="td-pill" data-pick-theme="sage"><span class="td-sw" style="background:linear-gradient(135deg,#e6efe8 50%,#22664b 50%)"></span>护眼青笺</button>
+          <button type="button" class="td-pill" data-pick-theme="eink"><span class="td-sw" style="background:linear-gradient(135deg,#ffffff 50%,#111111 50%)"></span>水墨宣纸</button>
         </div>
       </section>
 
       <!-- Tab 4: 常见问题与反馈 -->
-      <section class="gs-panel" data-panel="faq" hidden>
+      <section class="gs-panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" data-panel="faq" hidden>
         <h2 class="sec-cap">常见问题</h2>
         <div class="faq-list">
           <details open>
@@ -742,7 +797,7 @@ kbd {
     <div class="gs-foot">
       <span class="gs-motto">每天一点，稳步上岸。</span>
       <div class="gs-foot-btns">
-        <a class="pill-btn" href="/export/">下载 Mac App ↓</a>
+        <a class="pill-btn" href="/export/#mac">下载 Mac App ↓</a>
         <a class="pill-btn primary" href="/math/">开始刷题 ↗</a>
       </div>
     </div>
@@ -751,28 +806,57 @@ kbd {
 
 <script>
 (function () {
-  // 1. 标签页切换（支持 URL #hash 直达对应标签）
-  var tabs = document.querySelectorAll('.gs-tab');
-  var panels = document.querySelectorAll('.gs-panel');
-  function switchTab(id) {
+  // 1. 标签页切换（支持 URL #hash 直达、同步地址栏、左右方向键切换）
+  var tabs = [].slice.call(document.querySelectorAll('.gs-tab'));
+  var panels = [].slice.call(document.querySelectorAll('.gs-panel'));
+  function switchTab(id, opts) {
+    opts = opts || {};
+    var valid = ['intro', 'modules', 'shortcuts', 'faq'];
+    if (valid.indexOf(id) < 0) id = 'intro';
     tabs.forEach(function (t) {
       var on = t.getAttribute('data-tab') === id;
       t.classList.toggle('on', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
     });
     panels.forEach(function (p) {
       p.hidden = p.getAttribute('data-panel') !== id;
     });
+    if (!opts.fromHash) {
+      try {
+        history.replaceState(null, '', id === 'intro' ? (location.pathname + location.search) : ('#' + id));
+      } catch (e) {}
+    }
   }
-  tabs.forEach(function (t) {
+  tabs.forEach(function (t, idx) {
     t.addEventListener('click', function () { switchTab(t.getAttribute('data-tab')); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      switchTab(next.getAttribute('data-tab'));
+      next.focus();
+    });
   });
-  var hash = (location.hash || '').replace('#', '');
-  if (hash === 'shortcuts') switchTab('shortcuts');
-  else if (hash === 'faq' || hash === 'feedback') switchTab('faq');
-  else if (hash === 'modules' || hash === 'sync') switchTab('modules');
+  function applyHash() {
+    var hash = (location.hash || '').replace('#', '');
+    if (hash === 'shortcuts') switchTab('shortcuts', { fromHash: true });
+    else if (hash === 'faq' || hash === 'feedback') {
+      switchTab('faq', { fromHash: true });
+      if (hash === 'feedback') {
+        requestAnimationFrame(function () {
+          var el = document.getElementById('feedback');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    }
+    else if (hash === 'modules' || hash === 'sync') switchTab('modules', { fromHash: true });
+    else switchTab('intro', { fromHash: true });
+  }
+  window.addEventListener('hashchange', applyHash);
+  applyHash();
 
-  // 2. 右侧斜放纸卡轮播预览
+  // 2. 右侧斜放纸卡轮播预览（点击 + 键盘 + 圆点指示器）
   var CARDS = [
     {
       top: 'DAILY PRACTICE',
@@ -805,6 +889,7 @@ kbd {
   var cardIdx = 0;
   var cardEl = document.getElementById('previewCard');
   var deckEl = document.getElementById('previewDeck');
+  var dotsEl = document.getElementById('previewDots');
   function renderCard() {
     if (!cardEl) return;
     var c = CARDS[cardIdx];
@@ -818,25 +903,71 @@ kbd {
       + '  <p class="pc-quote">' + c.quote + '</p>'
       + '</div>'
       + '<div class="pc-foot"><span>' + c.footL + '</span><span>' + c.footR + '</span></div>';
+    if (dotsEl) {
+      dotsEl.innerHTML = CARDS.map(function (_, i) {
+        return '<button type="button" class="pc-dot' + (i === cardIdx ? ' on' : '') + '" data-i="' + i + '" aria-label="第 ' + (i + 1) + ' 张预览卡片"></button>';
+      }).join('');
+    }
   }
   renderCard();
+  function nextCard() { cardIdx = (cardIdx + 1) % CARDS.length; renderCard(); }
   if (deckEl) {
-    deckEl.addEventListener('click', function () {
-      cardIdx = (cardIdx + 1) % CARDS.length;
+    deckEl.addEventListener('click', nextCard);
+    deckEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nextCard(); }
+    });
+  }
+  if (dotsEl) {
+    dotsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-i]');
+      if (!b) return;
+      cardIdx = Number(b.getAttribute('data-i')) || 0;
       renderCard();
     });
   }
 
-  // 3. 复制反馈邮箱
+  // 3. 实时主题预览与交互体验按钮
+  var themePills = [].slice.call(document.querySelectorAll('[data-pick-theme]'));
+  function syncThemePills(cur) {
+    var active = cur || (window.__kyGetTheme ? window.__kyGetTheme() : (localStorage.getItem('kaoyan.theme.v1') || 'classic'));
+    themePills.forEach(function (b) {
+      var on = b.getAttribute('data-pick-theme') === active;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  themePills.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-pick-theme');
+      if (window.__kyApplyTheme) window.__kyApplyTheme(t);
+      syncThemePills(t);
+    });
+  });
+  window.addEventListener('ky:theme', function (e) { syncThemePills(e && e.detail && e.detail.theme); });
+  syncThemePills();
+
+  var tryCmd = document.getElementById('tryCmdBtn');
+  if (tryCmd) tryCmd.addEventListener('click', function () { if (window.__kyOpenCmd) window.__kyOpenCmd(); });
+  var tryFocus = document.getElementById('tryFocusBtn');
+  if (tryFocus) tryFocus.addEventListener('click', function () { if (window.__kyToggleFocus) window.__kyToggleFocus(true); });
+
+  // 4. 复制反馈邮箱
   var btn = document.getElementById('copyEmailBtn');
   var tip = document.getElementById('copyTip');
+  var tipTimer = 0;
   if (btn) {
     btn.addEventListener('click', function () {
       var val = btn.getAttribute('data-copy');
+      function done() {
+        if (tip) {
+          tip.textContent = '✓ 已复制邮箱：' + val;
+          clearTimeout(tipTimer);
+          tipTimer = setTimeout(function () { tip.textContent = ''; }, 3200);
+        }
+        if (window.__kyToast) window.__kyToast('已复制反馈邮箱：' + val, 'ok');
+      }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val).then(function () {
-          if (tip) tip.textContent = '✓ 已复制邮箱：' + val;
-        }).catch(function () { window.prompt('反馈邮箱：', val); });
+        navigator.clipboard.writeText(val).then(done).catch(function () { window.prompt('反馈邮箱：', val); });
       } else { window.prompt('反馈邮箱：', val); }
     });
   }

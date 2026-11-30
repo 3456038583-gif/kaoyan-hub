@@ -8,6 +8,8 @@
   var titleEl = null;
   var openEl = null;
   var dlEl = null;
+  var footEl = null;
+  var prevTrigger = null;
 
   function build() {
     sheet = document.createElement('div');
@@ -22,6 +24,7 @@
           '<button class="pclose" type="button" aria-label="关闭">×</button>' +
         '</div>' +
         '<iframe title="PDF 预览"></iframe>' +
+        '<div class="pfoot">手机端若内置预览无法翻页，请点上方「新窗口打开」或「下载」查阅。</div>' +
       '</div>';
     document.body.appendChild(sheet);
     panelEl = sheet.querySelector('.pdfpanel');
@@ -29,14 +32,17 @@
     titleEl = sheet.querySelector('.ptitle');
     openEl = sheet.querySelector('[data-open]');
     dlEl = sheet.querySelector('[data-dl]');
+    footEl = sheet.querySelector('.pfoot');
   }
 
-  function open(path, title) {
+  function open(path, title, trigger) {
     if (!sheet) build();
+    prevTrigger = trigger || document.activeElement;
     titleEl.textContent = title || 'PDF';
     frame.src = path;
     openEl.href = path;
     dlEl.href = path;
+    if (footEl) footEl.style.display = window.innerWidth <= 720 ? 'block' : 'none';
     /* 下载名跟随标题：2026 英语（一） · 原卷 → 2026-英语（一）-原卷.pdf */
     var name = (title || '')
       .replace(/[\\/:*?"<>|]+/g, '')
@@ -55,13 +61,17 @@
     sheet.hidden = true;
     frame.src = 'about:blank';
     document.documentElement.style.overflow = '';
+    if (prevTrigger && typeof prevTrigger.focus === 'function') {
+      try { prevTrigger.focus(); } catch (e) {}
+    }
+    prevTrigger = null;
   }
 
   document.addEventListener('click', function (e) {
     var trigger = e.target.closest('[data-pdf]');
     if (trigger) {
       e.preventDefault();
-      open(trigger.getAttribute('data-pdf'), trigger.getAttribute('data-pdf-title'));
+      open(trigger.getAttribute('data-pdf'), trigger.getAttribute('data-pdf-title'), trigger);
       return;
     }
     if (!sheet || sheet.hidden) return;
@@ -69,6 +79,9 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') close();
+    if (e.key === 'Escape' && sheet && !sheet.hidden) {
+      e.stopPropagation();
+      close();
+    }
   });
 })();

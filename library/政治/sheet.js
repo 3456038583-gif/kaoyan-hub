@@ -88,6 +88,8 @@
       hudOk.textContent = ok;
     }
 
+    var resets = [];
+
     cards.forEach(function (q) {
       var no = q.dataset.no;
       var ans = q.dataset.ans || '';
@@ -98,6 +100,14 @@
       var res = q.querySelector('.qres');
       var sel = [];
       var done = false;
+
+      function resetCard() {
+        sel = [];
+        done = false;
+        if (res) { res.hidden = true; res.innerHTML = ''; }
+        paint();
+      }
+      resets.push(resetCard);
 
       function paint() {
         opts.forEach(function (b) {
@@ -188,20 +198,7 @@
       if (!confirm('清空全部作答记录？')) return;
       store = {};
       save();
-      cards.forEach(function (q) {
-        var res = q.querySelector('.qres');
-        var redo = q.querySelector('.qredo');
-        [].slice.call(q.querySelectorAll('.opt')).forEach(function (b) {
-          b.disabled = false;
-          b.className = 'opt';
-          b.setAttribute('aria-pressed', 'false');
-        });
-        q.classList.remove('done-ok', 'done-no');
-        if (res) { res.hidden = true; res.innerHTML = ''; }
-        if (redo) redo.hidden = true;
-        var sub = q.querySelector('.qsub');
-        if (sub) { sub.hidden = false; sub.textContent = '提交'; sub.disabled = true; }
-      });
+      resets.forEach(function (fn) { fn(); });
       stat();
       window.dispatchEvent(new CustomEvent('quiz:reset'));
     });

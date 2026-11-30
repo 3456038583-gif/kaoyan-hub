@@ -14,10 +14,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="export.css?v=20261126a">
+<link rel="stylesheet" href="export.css?v=20261130a">
 <script src="/countdown.js" defer></script>
 <script id="ky-theme-init">(function(){try{var t=localStorage.getItem('kaoyan.theme.v1'),f=localStorage.getItem('kaoyan.fontsize.v1'),r=document.documentElement;if(t&&t!=='classic'){r.setAttribute('data-style',t);r.setAttribute('data-theme',(t==='glass'||t==='sage'||t==='eink')?'light':'dark');}if(f&&f!=='md')r.setAttribute('data-fontsize',f);}catch(e){}})();</script>
-<link rel="stylesheet" href="/theme.css?v=20261127b">
+<link rel="stylesheet" href="/theme.css?v=20261130a">
 </head>
 <body>
 <div class="wrap">
@@ -32,6 +32,7 @@
       <a href="/vocab/">英语词汇</a>
       <a href="/library/">知识库</a>
       <a class="on" href="/export/" aria-current="page">备份 · 桌面版</a>
+      <a href="/guide/">使用指南</a>
     </nav>
   </header>
 
@@ -116,9 +117,9 @@
         <div class="apptxt">
           <p class="kicker">macOS App · Apple 芯片</p>
           <h2 id="macTitle">考研资料总库</h2>
-          <p class="appsub">数学、英语、政治真题与 6,529 个单词全装进一个 App，断网也能刷题、背词、查笔记。做题记录留在本机，可以随时导出备份。</p>
+          <p class="appsub">数学、英语、政治真题与 6,531 个单词全装进一个 App，断网也能刷题、背词、查笔记。做题记录留在本机，可以随时导出备份。</p>
           <div class="appact">
-            <a class="dlbtn" id="dlBtn" href="https://github.com/3456038583-gif/kaoyan-hub/releases" aria-disabled="true">
+            <a class="dlbtn" id="dlBtn" href="https://github.com/3456038583-gif/kaoyan-hub/releases" aria-disabled="true" tabindex="-1">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a.9.9 0 0 1 .9.9v6.3l2.2-2.2a.9.9 0 1 1 1.3 1.3L8.6 11.7a.9.9 0 0 1-1.2 0L3.6 7.9a.9.9 0 0 1 1.3-1.3l2.2 2.2V2.5a.9.9 0 0 1 .9-.9ZM2.6 12a.9.9 0 0 1 .9.9v.3h9v-.3a.9.9 0 1 1 1.8 0v.6c0 .9-.7 1.6-1.6 1.6H2.4c-.9 0-1.6-.7-1.6-1.6v-.6a.9.9 0 0 1 .9-.9Z"/></svg>
               下载 macOS 版
             </a>
@@ -152,7 +153,7 @@
         <li>之后再启动就正常双击即可。做题记录、生词本存在 App 本地，重装不会丢。</li>
       </ol>
       <p class="atip">
-        <b>如果提示「已损坏，无法打开」</b>，在终端执行 <code>xattr -dr com.apple.quarantine /Applications/KaoyanHub.app</code> 后重开即可。<br>
+        <b>如果提示「已损坏，无法打开」</b>，在终端执行 <code id="xattrCmd">xattr -dr com.apple.quarantine /Applications/KaoyanHub.app</code><button type="button" class="atip-copy" id="copyXattrBtn">复制命令</button> 后重开即可。<br>
         系统要求：macOS 11 Big Sur 及以上，Apple 芯片（M1 / M2 / M3 / M4）。
       </p>
 
@@ -208,7 +209,7 @@
     if (!panes[key]) key = 'backup';
     paint(key);
     if (!keepHash) {
-      try { history.replaceState(null, '', key === 'mac' ? '#mac' : location.pathname); } catch (e) {}
+      try { history.replaceState(null, '', key === 'mac' ? (location.pathname + location.search + '#mac') : (location.pathname + location.search)); } catch (e) {}
     }
   }
 
@@ -226,6 +227,28 @@
 
   window.addEventListener('hashchange', function () { go(fromHash(), true); });
 
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  /* 复制解除隔离命令 */
+  var copyXattr = document.getElementById('copyXattrBtn');
+  if (copyXattr) {
+    copyXattr.addEventListener('click', function () {
+      var cmd = (document.getElementById('xattrCmd') || {}).textContent || 'xattr -dr com.apple.quarantine /Applications/KaoyanHub.app';
+      function ok() {
+        copyXattr.textContent = '已复制 ✓';
+        if (window.__kyToast) window.__kyToast('已复制终端命令', 'ok');
+        setTimeout(function () { copyXattr.textContent = '复制命令'; }, 2200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(ok).catch(function () { window.prompt('终端命令：', cmd); });
+      } else { window.prompt('终端命令：', cmd); }
+    });
+  }
+
   /* 版本号与更新记录，只在第一次打开桌面版时读取 */
   function loadMacInfo() {
     var btn = document.getElementById('dlBtn');
@@ -242,17 +265,19 @@
           meta.textContent = '版本信息暂缺，可前往 GitHub 下载';
           btn.href = 'https://github.com/3456038583-gif/kaoyan-hub/releases';
           btn.removeAttribute('aria-disabled');
+          btn.removeAttribute('tabindex');
           return;
         }
         btn.href = d.url || 'https://github.com/3456038583-gif/kaoyan-hub/releases';
         btn.removeAttribute('aria-disabled');
-        meta.textContent = 'v' + d.version + ' · ' + mb(d.size || 0) + ' · ' + d.date;
+        btn.removeAttribute('tabindex');
+        meta.textContent = 'v' + d.version + ' · ' + mb(d.size || 0) + ' · ' + (d.date || '');
 
         if (Array.isArray(d.notes) && d.notes.length) {
           list.innerHTML = d.notes.map(function (n) {
-            return '<li><span class="vv">v' + n.version + '</span>' +
-                   '<span class="vd">' + (n.date || '') + '</span>' +
-                   '<span class="vt">' + (n.note || '常规更新') + '</span></li>';
+            return '<li><span class="vv">v' + escHtml(n.version) + '</span>' +
+                   '<span class="vd">' + escHtml(n.date || '') + '</span>' +
+                   '<span class="vt">' + escHtml(n.note || '常规更新') + '</span></li>';
           }).join('');
         } else {
           list.innerHTML = '<li><span class="nempty">暂无更新记录</span></li>';
@@ -262,6 +287,7 @@
         meta.textContent = '版本信息读取失败，可前往 GitHub 下载';
         btn.href = 'https://github.com/3456038583-gif/kaoyan-hub/releases';
         btn.removeAttribute('aria-disabled');
+        btn.removeAttribute('tabindex');
         list.innerHTML = '<li><span class="nempty">暂无更新记录</span></li>';
       });
   }
@@ -269,6 +295,6 @@
   go(fromHash(), true);
 })();
 </script>
-<script src="export.js?v=20261126a" defer></script>
+<script src="export.js?v=20261130a" defer></script>
 </body>
 </html>

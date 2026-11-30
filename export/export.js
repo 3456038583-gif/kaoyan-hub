@@ -43,14 +43,38 @@
       }
     },
     {
+      id: 'vocab', code: '词', label: '英语词汇', href: '/vocab/',
+      desc: '红宝书生词本、已掌握词汇、艾宾浩斯复习进度与计划',
+      match: function (k) { return k.indexOf('kaoyan-vocab.') === 0; },
+      data: function (k) { return /^kaoyan-vocab\.(star|known|srs|plan)\.v1$/.test(k); }
+    },
+    {
       id: 'library', code: '库', label: '知识库', href: '/library/',
       desc: '解题手册作答、判断题卡片自测进度',
       match: function (k) { return k.indexOf('kaoyan-jieti-') === 0; },
+      data: function (k) { return k !== 'kaoyan-jieti-nav.v1'; }
+    },
+    {
+      id: 'checkin', code: '卡', label: '每日打卡', href: '/',
+      desc: '首页学习打卡日历与连续打卡记录',
+      match: function (k) { return k === 'kaoyan.checkin.v1'; },
       data: function () { return true; }
     }
   ];
 
-  var OTHER = { id: 'other', code: '·', label: '其它记录', href: '', desc: '没有归入以上板块的零星数据' };
+  var OTHER = { id: 'other', code: '·', label: '其它记录', href: '', desc: '界面主题、字号、专注设置或其它零星数据' };
+
+  /* 内部同步/瞬态键不参与导出与恢复 */
+  function isIgnoredKey(k) {
+    if (!k || k.indexOf('kaoyan') !== 0) return true;
+    if (/[\x00-\x1f\x7f]/.test(k)) return true;
+    if (k.indexOf('kaoyanSync.') === 0) return true;
+    if (k === 'kaoyan.polPet.pos.v1' || k === 'kaoyan.sync.banner' || k === 'kaoyanMath.scoreVer') return true;
+    return false;
+  }
+  function isGlobalPrefKey(k) {
+    return /^kaoyan\.(theme|fontsize|focus)\.v1$/.test(k);
+  }
 
   /* ───────────────── 小工具 ───────────────── */
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -121,13 +145,18 @@
     buckets.other = { data: {}, pref: {} };
 
     all.forEach(function (k) {
+      if (isIgnoredKey(k)) return;
       var sec = null;
       for (var j = 0; j < SECTIONS.length; j++) {
         if (SECTIONS[j].match(k)) { sec = SECTIONS[j]; break; }
       }
       var v = readKey(k);
       if (v === undefined) return;
-      if (!sec) { buckets.other.data[k] = v; return; }
+      if (!sec) {
+        if (isGlobalPrefKey(k)) buckets.other.pref[k] = v;
+        else buckets.other.data[k] = v;
+        return;
+      }
       if (sec.data(k)) buckets[sec.id].data[k] = v;
       else buckets[sec.id].pref[k] = v;
     });
@@ -138,7 +167,7 @@
       var b = buckets[d.id];
       var dataN = Object.keys(b.data).length;
       var prefN = Object.keys(b.pref).length;
-      if (d.id === 'other' && !dataN) return;
+      if (d.id === 'other' && !dataN && (!includePref || !prefN)) return;
       var used = includePref ? mergeMaps(b.data, b.pref) : b.data;
       var bytes = 0, last = 0;
       Object.keys(used).forEach(function (k) {
@@ -187,6 +216,7 @@
       n += Array.isArray(m) ? m.length : 0;
       n += countKeys(keys['kaoyanMath.yearDone.v1']);
       n += countKeys(keys['kaoyanMath.timers.v1']);
+      n += countKeys(keys['kaoyanMath.notes.v1']);
       return n;
     }
     if (id === 'exam') {
@@ -220,11 +250,23 @@
       n += countKeys(keys['kaoyan-eng1-timers-v1']);
       return n;
     }
+    if (id === 'vocab') {
+      n += countKeys(keys['kaoyan-vocab.star.v1']);
+      n += countKeys(keys['kaoyan-vocab.known.v1']);
+      n += countKeys(keys['kaoyan-vocab.srs.v1']);
+      if (isObj(keys['kaoyan-vocab.plan.v1'])) n += 1;
+      return n;
+    }
     if (id === 'library') {
       n += countKeys(keys['kaoyan-jieti-tfcard.v1']);
       n += countKeys(keys['kaoyan-jieti-ans.v1']);
       n += countKeys(keys['kaoyan-jieti-ans.v1:tf']);
       return n;
+    }
+    if (id === 'checkin') {
+      var ck = keys['kaoyan.checkin.v1'];
+      if (isObj(ck)) return Object.keys(ck).filter(function (d) { return !!ck[d]; }).length;
+      return 0;
     }
     Object.keys(keys).forEach(function (k) {
       var v = keys[k];
@@ -307,6 +349,13 @@
   function yearOf(k) { return (/(\d{4})/.exec(String(k)) || [])[1] || ''; }
   function subjName(v) { return ['一', '二', '三'][Number(v) - 1] || ''; }
 
+  function mathPaperTitle(yrStr, subjStr) {
+    var yr = Number(yrStr);
+    var sn = '数' + subjName(subjStr);
+    if (yr >= 3000) return '模拟卷 #' + yrStr + ' · ' + sn;
+    return yrStr + ' 年 · ' + sn;
+  }
+
   function rowsOfMath(keys) {
     var rows = [];
     var sc = keys['kaoyanMath.scores.v1'];
@@ -320,11 +369,14 @@
         var selOk = selKeys.filter(function (n) { return Number(sel[n]) > 0; }).length;
         var bigKeys = Object.keys(big);
         var bigSum = sumArr(bigKeys.map(function (n) { return big[n]; }));
-        var qn = m ? (Number(m[1]) >= 2021 ? 22 : 23) : '';
+        var yr = m ? Number(m[1]) : 0;
+        var qn = m ? (yr >= 2021 ? 22 : 23) : '';
+        var perSel = yr >= 2021 ? 5 : 4;
+        var totalScore = (selKeys.length || bigKeys.length) ? (selOk * perSel + bigSum) : '';
         rows.push([
-          '数学真题', '真题记分',
-          m ? m[1] + ' 年 · 数' + subjName(m[2]) : k,
-          '', '', selOk, selKeys.length, qn, '',
+          '数学真题', yr >= 3000 ? '模拟卷记分' : '真题记分',
+          m ? mathPaperTitle(m[1], m[2]) : k,
+          totalScore, m ? 150 : '', selOk, selKeys.length + bigKeys.length, qn, '',
           '',
           '选填 ' + selOk + '/' + selKeys.length + ' 对 · 大题 ' + bigKeys.length + ' 题共 ' + bigSum + ' 分'
         ]);
@@ -342,8 +394,18 @@
     if (Array.isArray(wrong)) {
       wrong.forEach(function (k) {
         var m = /^(\d{4})-([123])-(\d+)$/.exec(String(k));
-        rows.push(['数学真题', '错题', m ? m[1] + ' 年 · 数' + subjName(m[2]) + ' 第 ' + m[3] + ' 题' : String(k),
+        rows.push(['数学真题', '错题', m ? mathPaperTitle(m[1], m[2]) + ' 第 ' + m[3] + ' 题' : String(k),
           '', '', '', '', '', '', '', '']);
+      });
+    }
+    var notes = keys['kaoyanMath.notes.v1'];
+    if (isObj(notes)) {
+      Object.keys(notes).sort().forEach(function (k) {
+        var txt = String(notes[k] || '').trim();
+        if (!txt) return;
+        var m = /^(\d{4})-([123])-(\d+)$/.exec(k);
+        rows.push(['数学真题', '单题笔记', m ? mathPaperTitle(m[1], m[2]) + ' 第 ' + m[3] + ' 题' : k,
+          '', '', '', '', '', '', '', txt.replace(/\s+/g, ' ').slice(0, 200)]);
       });
     }
     var done = keys['kaoyanMath.yearDone.v1'];
@@ -351,7 +413,7 @@
       Object.keys(done).forEach(function (k) {
         var m = /^(\d{4})-([123])$/.exec(k);
         if (!m || done[k] !== true) return;
-        rows.push(['数学真题', '标记完成', m[1] + ' 年 · 数' + subjName(m[2]), '', '', '', '', '', '', '', '手动标记']);
+        rows.push(['数学真题', '标记完成', mathPaperTitle(m[1], m[2]), '', '', '', '', '', '', '', '手动标记']);
       });
     }
     var timers = keys['kaoyanMath.timers.v1'];
@@ -417,6 +479,17 @@
       if (!isObj(v) || !v.id) return;
       rows.push(['政治真题', '真题', v.title || (v.year ? v.year + ' 年' : v.id), v.score, v.full,
         v.right, v.objDone, v.total, '', fmtD(v.t), '']);
+    });
+    Object.keys(keys).forEach(function (k) {
+      if (k.indexOf('kaoyan-politics:') !== 0) return;
+      var id = k.slice('kaoyan-politics:'.length);
+      if (keys['kaoyan-politics-sum:' + id]) return;
+      var v = keys[k];
+      if (!isObj(v)) return;
+      var picks = isObj(v.picks) ? v.picks : {};
+      var subs = isObj(v.submittedSec) ? v.submittedSec : {};
+      rows.push(['政治真题', '真题 · 未提交', id, '', '', '', Object.keys(picks).length, '',
+        '', fmtD(v.t), Object.keys(subs).length + ' 个部分已提交']);
     });
 
     if (Array.isArray(sl && sl.logs)) {
@@ -510,12 +583,54 @@
     return rows;
   }
 
+  function rowsOfVocab(keys) {
+    var rows = [];
+    var star = keys['kaoyan-vocab.star.v1'];
+    if (isObj(star)) {
+      Object.keys(star).sort().forEach(function (w) {
+        if (!star[w]) return;
+        rows.push(['英语词汇', '生词本', w, '', '', '', '', '', '', '', '已收藏']);
+      });
+    }
+    var known = keys['kaoyan-vocab.known.v1'];
+    if (isObj(known)) {
+      Object.keys(known).sort().forEach(function (w) {
+        if (!known[w]) return;
+        rows.push(['英语词汇', '已掌握', w, '', '', '', '', '', '', '', '已标记']);
+      });
+    }
+    var srs = keys['kaoyan-vocab.srs.v1'];
+    if (isObj(srs)) {
+      Object.keys(srs).sort().forEach(function (w) {
+        var s = srs[w];
+        if (!isObj(s)) return;
+        rows.push(['英语词汇', '复习进度', w, '', '', s.r || 0, '', '', '', s.d || '',
+          '间隔 ' + (s.i || 1) + ' 天 · 首次 ' + (s.f || '—')]);
+      });
+    }
+    return rows;
+  }
+
+  function rowsOfCheckin(keys) {
+    var rows = [];
+    var ck = keys['kaoyan.checkin.v1'];
+    if (isObj(ck)) {
+      Object.keys(ck).sort().forEach(function (day) {
+        if (!ck[day]) return;
+        rows.push(['每日打卡', '学习打卡', day, '', '', '', '', '', '', day, '已打卡']);
+      });
+    }
+    return rows;
+  }
+
   function rowsOf(sectionId, keys) {
     if (sectionId === 'math') return rowsOfMath(keys);
     if (sectionId === 'exam') return rowsOfExam(keys);
     if (sectionId === 'politics') return rowsOfPolitics(keys);
     if (sectionId === 'english') return rowsOfEnglish(keys);
+    if (sectionId === 'vocab') return rowsOfVocab(keys);
     if (sectionId === 'library') return rowsOfLibrary(keys);
+    if (sectionId === 'checkin') return rowsOfCheckin(keys);
     return Object.keys(keys).map(function (k) {
       var v = keys[k];
       var n = Array.isArray(v) ? v.length : (isObj(v) ? Object.keys(v).length : 1);
@@ -539,11 +654,12 @@
     lastEl.className = st.totals.last ? '' : 'dim';
 
     var none = !st.totals.records && !st.totals.keys;
+    var hasCsvData = st.list.some(function (s) { return s.dataN > 0; });
     $('#btnAll').disabled = none;
-    $('#btnCsv').disabled = none;
+    $('#btnCsv').disabled = !hasCsvData;
     $('#boardHint').textContent = none
-      ? '这台设备上还没有任何学习记录。先在真题页做几道题，再回来备份。'
-      : '数据只存在这台设备的浏览器里，导出之前不会上传到任何地方。';
+      ? '这台设备上还没有任何学习记录。先在真题页做几道题，或直接拖入之前导出的 JSON 备份文件。'
+      : '数据只存在这台设备的浏览器里，支持点击导入或直接拖入 JSON 文件恢复。';
 
     var host = $('#secList');
     host.innerHTML = '';
@@ -593,7 +709,7 @@
       bc.type = 'button';
       bc.setAttribute('data-csv', '1');
       bc.textContent = 'CSV';
-      bc.disabled = s.empty;
+      bc.disabled = !s.dataN;
       bc.title = '导出「' + s.label + '」的可读表格';
       acts.appendChild(bj);
       acts.appendChild(bc);
@@ -638,6 +754,8 @@
   }
 
   /* ───────────────── 恢复 ───────────────── */
+  var BAD_PROTO = { '__proto__': 1, 'constructor': 1, 'prototype': 1 };
+
   function deepMerge(a, b) {
     if (Array.isArray(a) && Array.isArray(b)) {
       var out = a.slice(), seen = {};
@@ -650,9 +768,9 @@
     }
     if (isObj(a) && isObj(b)) {
       var o = {}, k;
-      for (k in a) if (Object.prototype.hasOwnProperty.call(a, k)) o[k] = a[k];
+      for (k in a) if (Object.prototype.hasOwnProperty.call(a, k) && !BAD_PROTO[k]) o[k] = a[k];
       for (k in b) {
-        if (!Object.prototype.hasOwnProperty.call(b, k)) continue;
+        if (!Object.prototype.hasOwnProperty.call(b, k) || BAD_PROTO[k]) continue;
         o[k] = Object.prototype.hasOwnProperty.call(o, k) ? deepMerge(o[k], b[k]) : b[k];
       }
       return o;
@@ -664,8 +782,9 @@
   function mergeTimers(a, b) {
     if (!isObj(a) || !isObj(b)) return a;
     var o = {}, k;
-    for (k in a) o[k] = a[k];
+    for (k in a) if (Object.prototype.hasOwnProperty.call(a, k) && !BAD_PROTO[k]) o[k] = a[k];
     for (k in b) {
+      if (!Object.prototype.hasOwnProperty.call(b, k) || BAD_PROTO[k]) continue;
       if (!isObj(o[k])) { o[k] = b[k]; continue; }
       var accA = Number(o[k].acc) || 0, accB = Number(b[k].acc) || 0;
       o[k] = {
@@ -679,6 +798,10 @@
 
   var TIMER_KEYS = { 'kaoyanMath.timers.v1': 1, 'kaoyan-eng1-timers-v1': 1 };
 
+  function serializeStorageValue(v) {
+    return typeof v === 'string' ? v : JSON.stringify(v);
+  }
+
   function applyRestore(pack, mode) {
     var res = { added: 0, merged: 0, replaced: 0, kept: 0, failed: 0 };
     var sections = pack.sections || {};
@@ -687,23 +810,24 @@
       var box = sections[sid];
       var keys = (box && box.keys) || {};
       Object.keys(keys).forEach(function (k) {
-        if (k.indexOf('kaoyan') !== 0) { res.failed++; return; }
+        if (isIgnoredKey(k)) { res.failed++; return; }
         var incoming = keys[k];
+        if (incoming === undefined || incoming === null) return;
         var cur = readKey(k);
 
         try {
           if (mode === 'replace') {
-            localStorage.setItem(k, typeof incoming === 'string' ? incoming : JSON.stringify(incoming));
+            localStorage.setItem(k, serializeStorageValue(incoming));
             res.replaced++;
             return;
           }
           if (cur === undefined) {
-            localStorage.setItem(k, typeof incoming === 'string' ? incoming : JSON.stringify(incoming));
+            localStorage.setItem(k, serializeStorageValue(incoming));
             res.added++;
             return;
           }
           var merged = TIMER_KEYS[k] ? mergeTimers(cur, incoming) : deepMerge(cur, incoming);
-          var before = JSON.stringify(cur), after = JSON.stringify(merged);
+          var before = serializeStorageValue(cur), after = serializeStorageValue(merged);
           localStorage.setItem(k, after);
           if (before === after) res.kept++;
           else res.merged++;
@@ -712,6 +836,12 @@
         }
       });
     });
+    try {
+      if (window.__kyApplyTheme && localStorage.getItem('kaoyan.theme.v1')) {
+        window.__kyApplyTheme(localStorage.getItem('kaoyan.theme.v1'), { silent: true });
+      }
+      window.dispatchEvent(new CustomEvent('ky:synced'));
+    } catch (e) {}
     return res;
   }
 
@@ -747,12 +877,22 @@
       '</div>';
 
     document.body.appendChild(box);
-    box.querySelector('[data-x="cancel"]').addEventListener('click', function () { box.remove(); });
-    box.addEventListener('click', function (e) { if (e.target === box) box.remove(); });
+    var prevFocus = document.activeElement;
+    function closeConfirm() {
+      document.removeEventListener('keydown', onKey);
+      box.remove();
+      if (prevFocus && prevFocus.focus) { try { prevFocus.focus(); } catch (e) {} }
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeConfirm(); }
+    }
+    document.addEventListener('keydown', onKey);
+    box.querySelector('[data-x="cancel"]').addEventListener('click', closeConfirm);
+    box.addEventListener('click', function (e) { if (e.target === box) closeConfirm(); });
     box.querySelector('[data-x="ok"]').addEventListener('click', function () {
       var mode = box.querySelector('#cfReplace').checked ? 'replace' : 'merge';
       var res = applyRestore(pack, mode);
-      box.remove();
+      closeConfirm();
       render();
       var parts = [];
       if (res.added) parts.push('新增 ' + res.added + ' 项');
@@ -763,6 +903,8 @@
       toast('恢复完成：' + (parts.join(' · ') || '没有需要写入的数据') +
         '。打开对应板块就能看到，个别页面需要刷新一次。', res.failed ? 'bad' : 'good');
     });
+    var okBtn = box.querySelector('[data-x="ok"]');
+    if (okBtn) okBtn.focus();
   }
 
   function esc(s) {
@@ -783,7 +925,7 @@
         return;
       }
       if (pack._meta.app !== APP) {
-        toast('备份来自别的站点（' + esc(pack._meta.app) + '），已停止', 'bad');
+        toast('备份来自别的站点（' + String(pack._meta.app || '未知') + '），已停止', 'bad');
         return;
       }
       showConfirm(pack, file);
@@ -823,10 +965,40 @@
     else if (btn.hasAttribute('data-csv')) exportCSV(id);
   });
 
+  /* 支持把 JSON 备份文件直接拖到备份面板上恢复 */
+  var boardEl = $('.board');
+  if (boardEl) {
+    var dragDepth = 0;
+    boardEl.addEventListener('dragenter', function (e) {
+      if (e.dataTransfer && e.dataTransfer.types && [].indexOf.call(e.dataTransfer.types, 'Files') >= 0) {
+        e.preventDefault();
+        dragDepth++;
+        boardEl.classList.add('dragover');
+      }
+    });
+    boardEl.addEventListener('dragover', function (e) {
+      if (e.dataTransfer && e.dataTransfer.types && [].indexOf.call(e.dataTransfer.types, 'Files') >= 0) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'copy';
+      }
+    });
+    boardEl.addEventListener('dragleave', function () {
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (!dragDepth) boardEl.classList.remove('dragover');
+    });
+    boardEl.addEventListener('drop', function (e) {
+      e.preventDefault();
+      dragDepth = 0;
+      boardEl.classList.remove('dragover');
+      var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleFile(file);
+    });
+  }
+
   /* 从板块页带 #politics 之类的锚点过来，直接定位到那一行 */
   function focusHash() {
     var id = String(location.hash || '').replace('#', '');
-    if (!id) return;
+    if (!id || !/^[a-z0-9_-]+$/i.test(id)) return;
     var row = $('.sec-row[data-id="' + id + '"]');
     if (!row) return;
     row.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -836,6 +1008,7 @@
 
   /* 从其它标签页写回数据后回来，统计要跟着变 */
   window.addEventListener('storage', function () { render(); });
+  window.addEventListener('ky:synced', function () { render(); });
   window.addEventListener('focus', function () { render(); });
   window.addEventListener('hashchange', focusHash);
 

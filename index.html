@@ -14,7 +14,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0d2a4a">
-<link rel="stylesheet" href="/theme.css?v=20261127b">
+<link rel="stylesheet" href="/theme.css?v=20261130a">
 <script>
 /* 旧书签（/?year=2024&subj=1、/#q-2024-1-3 等）直接转到数学站 */
 (function () {
@@ -42,7 +42,7 @@
   --max: 1000px;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --paper: #161916;
     --surface: #1d211d;
     --ink: #e9e8e1;
@@ -51,8 +51,11 @@
     --line-soft: #262b26;
     --accent: #8fb4d6;
     --accent-soft: #22303b;
+    --accent-ink: #0a1218;
     --gold: #d2a453;
     --red: #d98a7c;
+    --green: #67b98f;
+    --green-soft: #182c21;
   }
 }
 * { box-sizing: border-box; }
@@ -77,10 +80,10 @@ a { color: inherit; text-decoration: none; }
   top: 0;
   z-index: 50;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 18px 0 14px;
+  padding: 15px 0 13px;
   border-bottom: 1px solid var(--line);
   background: var(--paper);
   font-size: 13px;
@@ -309,6 +312,7 @@ h1 {
 .card .meta {
   margin-top: auto;
   padding-top: 12px;
+  padding-right: 26px;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -401,7 +405,7 @@ footer .fl { display: flex; flex-wrap: wrap; gap: 16px; }
   .topbar .ghbtn { width: 24px; padding: 0; gap: 0; }
   .topbar .ghbtn span { display: none; }
 }
-@media (max-width: 480px) {
+@media (max-width: 720px) {
   .topbar {
     flex-wrap: wrap;
     align-items: center;
@@ -456,7 +460,7 @@ footer .fl { display: flex; flex-wrap: wrap; gap: 16px; }
   border-radius: 999px;
   border: 1px solid var(--accent);
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink, #fff);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -464,9 +468,9 @@ footer .fl { display: flex; flex-wrap: wrap; gap: 16px; }
 }
 .ck-btn:hover { opacity: .9; }
 .ck-btn.done {
-  background: color-mix(in srgb, #16a34a 14%, var(--surface));
-  border-color: color-mix(in srgb, #16a34a 45%, var(--line));
-  color: #15803d;
+  background: var(--green-soft, color-mix(in srgb, #16a34a 14%, var(--surface)));
+  border-color: color-mix(in srgb, var(--green, #16a34a) 45%, var(--line));
+  color: var(--green, #15803d);
 }
 .ck-streak {
   font-family: var(--mono);
@@ -530,9 +534,9 @@ footer .fl { display: flex; flex-wrap: wrap; gap: 16px; }
 .gfb-btn.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--accent-ink, #fff);
 }
-.gfb-btn.primary:hover { opacity: .92; color: #fff; }
+.gfb-btn.primary:hover { opacity: .92; color: var(--accent-ink, #fff); }
 .gfb-tip { font-size: 12px; color: var(--accent); }
 @media (max-width: 720px) {
   .guide-fb-grid { grid-template-columns: 1fr; }
@@ -602,7 +606,7 @@ footer .fl { display: flex; flex-wrap: wrap; gap: 16px; }
         <div class="ctop"><img class="cico" src="/img/icons/s/search.png" alt="" width="46" height="46" loading="lazy" decoding="async"><span class="tag">Knowledge Base</span></div>
         <h2>知识库</h2>
         <p>高数、线代、概率论的知识框架与解题方法，旁及英语作文模板与政治一页纸手册，支持全文搜索与按科目筛选。</p>
-        <div class="meta"><span><b data-stat="notes">259</b> 篇笔记</span><span>全文搜索</span><span>三科切换</span></div>
+        <div class="meta"><span><b data-stat="notes">260</b> 篇笔记</span><span>全文搜索</span><span>三科切换</span></div>
       </a>
       <a class="card" href="/exam/">
         <div class="ctop"><img class="cico" src="/img/icons/s/english-exam.png" alt="" width="46" height="46" loading="lazy" decoding="async"><span class="tag">English</span></div>
@@ -614,7 +618,7 @@ footer .fl { display: flex; flex-wrap: wrap; gap: 16px; }
         <div class="ctop"><img class="cico" src="/img/icons/s/vocab.png" alt="" width="46" height="46" loading="lazy" decoding="async"><span class="tag">Vocabulary</span></div>
         <h2>英语词汇</h2>
         <p>2027 红宝书全部词汇：必考词、基础词、超纲词逐词录入音标、真题词频、牛津释义、词根词缀与真题例句，中英文全文搜索，可卡片背诵、收生词本。</p>
-        <div class="meta"><span>6,529 词</span><span>2 万条例句</span><span>可搜索 / 背诵</span></div>
+        <div class="meta"><span>6,531 词</span><span>2 万条例句</span><span>可搜索 / 背诵</span></div>
       </a>
       <a class="card" href="/politics/">
         <div class="ctop"><img class="cico" src="/img/icons/s/politics.png" alt="" width="46" height="46" loading="lazy" decoding="async"><span class="tag">Politics</span></div>
@@ -760,47 +764,54 @@ footer .fl { display: flex; flex-wrap: wrap; gap: 16px; }
   function jget(k, fb) {
     try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; }
   }
-  var scores = jget('kaoyanMath.scores.v1', {});
-  var wrong = jget('kaoyanMath.wrong.v1', []);
-  var mathQ = 0;
-  if (scores && typeof scores === 'object') {
-    Object.keys(scores).forEach(function (k) {
-      var v = scores[k];
-      if (v && typeof v === 'object') mathQ += Object.keys(v).length;
-    });
-  }
-  var wrongN = Array.isArray(wrong) ? wrong.length : (wrong && typeof wrong === 'object' ? Object.keys(wrong).length : 0);
-  var engN = 0, polN = 0, vocabN = 0;
-  try {
-    for (var i = 0; i < localStorage.length; i++) {
-      var k = localStorage.key(i) || '';
-      if (k.indexOf('kaoyan-exam:') === 0 && k.indexOf('summary') < 0) engN++;
-      else if (k.indexOf('kaoyan-politics:') === 0) polN++;
+  function renderDash() {
+    var scores = jget('kaoyanMath.scores.v1', {});
+    var wrong = jget('kaoyanMath.wrong.v1', []);
+    var mathQ = 0;
+    if (scores && typeof scores === 'object') {
+      Object.keys(scores).forEach(function (k) {
+        var v = scores[k];
+        if (v && typeof v === 'object') {
+          if (v.sel && typeof v.sel === 'object') mathQ += Object.keys(v.sel).length;
+          if (v.big && typeof v.big === 'object') mathQ += Object.keys(v.big).length;
+          if (!v.sel && !v.big) mathQ += Object.keys(v).length;
+        }
+      });
     }
-    var vb = jget('kaoyan-vocab-book', null) || jget('kaoyanVocab.book.v1', null) || jget('vocab.favorites', null);
-    if (Array.isArray(vb)) vocabN = vb.length;
-    else if (vb && typeof vb === 'object') vocabN = Object.keys(vb).length;
-  } catch (e) {}
+    var wrongN = Array.isArray(wrong) ? wrong.length : (wrong && typeof wrong === 'object' ? Object.keys(wrong).length : 0);
+    var engN = 0, polN = 0, vocabN = 0;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i) || '';
+        if (k.indexOf('kaoyan-exam:') === 0 && k.indexOf('summary') < 0) engN++;
+        else if (k.indexOf('kaoyan-politics:') === 0) polN++;
+      }
+      var vb = jget('kaoyan-vocab.star.v1', null) || jget('kaoyan-vocab-book', null) || jget('kaoyanVocab.book.v1', null) || jget('vocab.favorites', null);
+      if (Array.isArray(vb)) vocabN = vb.length;
+      else if (vb && typeof vb === 'object') vocabN = Object.keys(vb).filter(function (x) { return vb[x]; }).length;
+    } catch (e) {}
 
-  var set = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
-  set('dsMathQ', mathQ);
-  set('dsWrong', wrongN);
-  set('dsEng', engN);
-  set('dsPol', polN);
-  set('dsVocab', vocabN);
+    set('dsMathQ', mathQ);
+    set('dsWrong', wrongN);
+    set('dsEng', engN);
+    set('dsPol', polN);
+    set('dsVocab', vocabN);
 
-  // 继续上次进度
-  var pos = jget('kaoyanMath.position.v1', null);
-  var resEl = document.getElementById('dsResume');
-  if (resEl && pos && typeof pos === 'object' && pos.view) {
-    var map = { m1: '数一', m2: '数二', m3: '数三', mock: '模拟卷', key: '重点题', supp: '补充真题', wrong: '错题本' };
-    var lbl = map[pos.view] || '数学';
-    var url = '/math/?view=' + encodeURIComponent(pos.view);
-    if (pos.year && pos.view !== 'mock') { url += '&year=' + encodeURIComponent(pos.year); lbl += ' ' + pos.year; }
-    if (pos.paper && pos.view === 'mock') { url += '&paper=' + encodeURIComponent(pos.paper); }
-    resEl.href = url;
-    resEl.textContent = '继续：' + lbl + ' →';
+    // 继续上次进度
+    var pos = jget('kaoyanMath.position.v1', null);
+    var resEl = document.getElementById('dsResume');
+    if (resEl && pos && typeof pos === 'object' && pos.view) {
+      var map = { m1: '数一', m2: '数二', m3: '数三', mock: '模拟卷', key: '重点题', supp: '补充真题', wrong: '错题本' };
+      var lbl = map[pos.view] || '数学';
+      var url = '/math/?view=' + encodeURIComponent(pos.view);
+      if (pos.year && pos.view !== 'mock') { url += '&year=' + encodeURIComponent(pos.year); lbl += ' ' + pos.year; }
+      if (pos.paper && pos.view === 'mock') { url += '&paper=' + encodeURIComponent(pos.paper); }
+      resEl.href = url;
+      resEl.textContent = '继续：' + lbl + ' →';
+    }
   }
+  var set = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+  renderDash();
 
   // 每日备考笺言（按日期轮换）
   var quotes = [
@@ -867,6 +878,8 @@ footer .fl { display: flex; flex-wrap: wrap; gap: 16px; }
     });
   }
   renderCk();
+  window.addEventListener('storage', function () { renderDash(); renderCk(); });
+  window.addEventListener('ky:synced', function () { renderDash(); renderCk(); });
 
   // 一键复制反馈邮箱
   var cpBtn = document.getElementById('homeCopyEmail');
