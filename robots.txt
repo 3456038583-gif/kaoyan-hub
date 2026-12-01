@@ -1,0 +1,14 @@
+# 考研资料总库 robots.txt
+# 允许正常网页收录，禁止爬虫批量抓取大体积 PDF 原卷、单词音频和后端接口
+
+User-agent: *
+Disallow: /pdfs/
+Disallow: /exam/pdf/
+Disallow: /vocab/audio/
+Disallow: /api/
+
+User-agent: GoogleOther
+Disallow: /pdfs/
+Disallow: /exam/pdf/
+Disallow: /vocab/audio/
+Disallow: /api/

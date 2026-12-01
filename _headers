@@ -2,9 +2,11 @@
 # 模拟卷单套 PDF（/pdfs/mock/）文件名不带哈希，重切后要能拿到新版，所以放宽到 7 天
 /pdfs/mock/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  X-Robots-Tag: noindex, nofollow
 
 /pdfs/*
   Cache-Control: public, max-age=31536000, immutable
+  X-Robots-Tag: noindex, nofollow
 
 /vendor/*
   Cache-Control: public, max-age=31536000, immutable
@@ -21,6 +23,7 @@
 
 /exam/pdf/*
   Cache-Control: public, max-age=2592000
+  X-Robots-Tag: noindex, nofollow
 
 # 数学 / 英语 / 政治题库数据（含 1.9MB 的 mockdata.js）：缓存 1 天 + 后台静默更新 7 天
 /mockdata.js
@@ -85,6 +88,7 @@
 # 单词发音：文件名由单词派生、内容不会变，长期缓存
 /vocab/audio/*
   Cache-Control: public, max-age=31536000, immutable
+  X-Robots-Tag: noindex, nofollow
 
 # 词库分片：文件名固定，靠 ?v= 版本号更新
 /vocab/data/*
