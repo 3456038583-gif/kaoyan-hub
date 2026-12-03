@@ -15,7 +15,7 @@
   function load() {
     if (idx || loading) return;
     loading = true;
-    fetch('/library/search.json', { cache: 'force-cache' })
+    fetch('/library/search.json?v=20261203i')
       .then((r) => r.json())
       .then((d) => {
         idx = Array.isArray(d) ? d : [];

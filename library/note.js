@@ -25,7 +25,7 @@
   const side = document.getElementById('libSide');
   const treeEl = document.getElementById('sideTree');
   if (treeEl) {
-    fetch('/library/nav.json')
+    fetch('/library/nav.json?v=20261203i')
       .then(r => r.json())
       .then(tree => { treeEl.innerHTML = renderNode(tree, 0); })
       .catch(() => {});

@@ -16,7 +16,7 @@
   function load() {
     if (index) return Promise.resolve(index);
     if (!loading) {
-      loading = fetch('/library/search.json')
+      loading = fetch('/library/search.json?v=20261203i')
         .then(r => r.json())
         .then(d => { index = d; return d; })
         .catch(() => { index = []; return index; });
