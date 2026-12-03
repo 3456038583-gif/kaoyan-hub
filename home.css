@@ -485,33 +485,37 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
-.hm-log-btn {
+.hm-seg {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 32px;
-  padding: 0 var(--space-sm);
+  padding: 2px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--line);
   background: var(--surface);
-  color: var(--ink);
+  gap: 2px;
+}
+
+.hm-seg button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
   font-family: var(--sans);
-  font-size: var(--text-xs);
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
 }
-.hm-log-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-.hm-log-btn:active { transform: translateY(1px); }
-.hm-log-btn.done {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent-soft-ink);
+.hm-seg button:hover { color: var(--ink); }
+.hm-seg button.on {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .hm-scroll {

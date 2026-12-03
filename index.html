@@ -13,8 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#141414">
-<link rel="stylesheet" href="/home.css?v=20261203c">
-<link rel="stylesheet" href="/theme.css?v=20261203c">
+<link rel="stylesheet" href="/home.css?v=20261203d">
+<link rel="stylesheet" href="/theme.css?v=20261203d">
 <script>
 /* 旧书签（/?year=2024&subj=1、/#q-2024-1-3 等）直接转到数学站 */
 (function () {
@@ -24,7 +24,7 @@
   }
 })();
 </script>
-<script src="/countdown.js?v=20261203c" defer></script>
+<script src="/countdown.js?v=20261203d" defer></script>
 <script id="ky-theme-init">(function(){try{var t=localStorage.getItem('kaoyan.theme.v1'),f=localStorage.getItem('kaoyan.fontsize.v1'),r=document.documentElement;if(t&&t!=='classic'){r.setAttribute('data-style',t);r.setAttribute('data-theme',(t==='glass'||t==='sage'||t==='eink')?'light':'dark');}if(f&&f!=='md')r.setAttribute('data-fontsize',f);}catch(e){}})();</script>
 </head>
 <body>
@@ -98,11 +98,16 @@
             <div class="hm-title-wrap">
               <span class="hm-title">学习热力图</span>
               <span class="hm-stats">
-                <span>近半年活跃 <b id="hmActive">0</b> 天</span>
-                <span>连续 <b id="hmStreak">0</b> 天</span>
+                <span>活跃 <b id="hmActive">0</b> 天</span>
+                <span>累计 <b id="hmTotalQ">0</b> 题</span>
+                <span><b id="hmTotalM">0</b> 分钟</span>
               </span>
             </div>
-            <button type="button" class="hm-log-btn" id="hmLogBtn">记录今日学习</button>
+            <div class="hm-seg" id="hmSeg" role="tablist" aria-label="热力图指标切换">
+              <button type="button" class="on" data-mode="all" role="tab" aria-selected="true">综合</button>
+              <button type="button" data-mode="q" role="tab" aria-selected="false">做题</button>
+              <button type="button" data-mode="m" role="tab" aria-selected="false">时长</button>
+            </div>
           </div>
           <div class="hm-scroll">
             <div class="hm-canvas">
@@ -110,11 +115,11 @@
               <div class="hm-days-axis" aria-hidden="true">
                 <span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span>日</span>
               </div>
-              <div class="hm-grid" id="hmGrid" role="grid" aria-label="近 24 周每日学习活跃度"></div>
+              <div class="hm-grid" id="hmGrid" role="grid" aria-label="近 24 周每日学习热力图"></div>
             </div>
           </div>
           <div class="hm-foot">
-            <span id="hmNote">刷题、背词、番茄钟完成自动点亮，支持云端同步</span>
+            <span id="hmNote">自动按各科做题数与有效学习时长计算，支持云端同步</span>
             <span class="hm-legend" aria-label="活跃强度图例">
               <span>少</span>
               <i class="hm-sw" data-lv="0"></i>
@@ -412,10 +417,11 @@
   var dayIdx = Math.floor(Date.now() / 86400000) % quotes.length;
   set('dsQuote', '「' + quotes[dayIdx] + '」');
 
-  // 学习热力图（聚合 kaoyan.activity.v1、kaoyan.checkin.v1 及各科答题时间戳，自动云端同步）
+  // 学习热力图（全自动统计：聚合 kaoyan.studylog.v1 每日做题数/有效时长 + 各科真题时间戳与历史打卡）
+  var LOG_KEY = 'kaoyan.studylog.v1';
   var CK_KEY = 'kaoyan.checkin.v1';
-  var ACT_KEY = 'kaoyan.activity.v1';
   var WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  var hmMode = 'all'; // 'all' | 'q' | 'm'
 
   function toDayKey(d) {
     var p = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -431,41 +437,89 @@
     var obj = jget(k, {});
     return (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
   }
-  function collectActivity() {
-    var counts = {};
-    var add = function (ds, n) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return;
-      counts[ds] = (counts[ds] || 0) + (n || 1);
+
+  function collectStudyData() {
+    var days = {}; // ds -> { q, m, ck }
+    var ensure = function (ds) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return null;
+      if (!days[ds]) days[ds] = { q: 0, m: 0, ck: false };
+      return days[ds];
     };
-    // 1. 保留历史打卡记录
-    var ck = loadObj(CK_KEY);
-    Object.keys(ck).forEach(function (ds) { if (ck[ds]) add(ds, 2); });
-    // 2. 自动记录与手动记录的每日活跃度
-    var act = loadObj(ACT_KEY);
-    Object.keys(act).forEach(function (ds) {
-      var v = Number(act[ds]) || 0;
-      if (v > 0) add(ds, v);
+
+    // 1. 每日自动统计账本（真实做题/背词条数 + 有效学习分钟数）
+    var log = loadObj(LOG_KEY);
+    Object.keys(log).forEach(function (ds) {
+      var rec = ensure(ds);
+      var v = log[ds];
+      if (!rec || !v || typeof v !== 'object') return;
+      rec.q += Math.max(0, Number(v.q) || 0);
+      rec.m += Math.max(0, Number(v.m) || 0);
     });
-    // 3. 扫描各科真题做题时间戳（只读）
+
+    // 2. 回填已有英语/政治真题答题记录（按试卷实际作答题数与提交时间戳，不重复叠加）
+    var histQ = {};
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i) || '';
-        if (k.indexOf('kaoyan-exam:') === 0 || k.indexOf('kaoyan-politics:') === 0) {
+        if ((k.indexOf('kaoyan-exam:') === 0 && k.indexOf('summary') < 0) ||
+            (k.indexOf('kaoyan-politics:') === 0 && k.indexOf('score') < 0)) {
           var v = jget(k, null);
           if (v && v.t && Number(v.t) > 1600000000000) {
-            add(toDayKey(new Date(Number(v.t))), 2);
+            var ds = toDayKey(new Date(Number(v.t)));
+            var qn = (v.picks && typeof v.picks === 'object') ? Object.keys(v.picks).length : 0;
+            if (qn > 0) histQ[ds] = (histQ[ds] || 0) + qn;
           }
         }
       }
     } catch (e) {}
-    return counts;
+    Object.keys(histQ).forEach(function (ds) {
+      var rec = ensure(ds);
+      if (rec) rec.q = Math.max(rec.q, histQ[ds]);
+    });
+
+    // 3. 兼容保留历史打卡记录（仅用于不丢老记录）
+    var ck = loadObj(CK_KEY);
+    Object.keys(ck).forEach(function (ds) {
+      if (ck[ds]) {
+        var rec = ensure(ds);
+        if (rec) rec.ck = true;
+      }
+    });
+    return days;
   }
-  function levelOf(cnt) {
-    if (!cnt || cnt <= 0) return 0;
-    if (cnt === 1) return 1;
-    if (cnt <= 3) return 2;
-    if (cnt <= 6) return 3;
+
+  function metricOf(rec, mode) {
+    if (!rec) return 0;
+    if (mode === 'q') return rec.q;
+    if (mode === 'm') return rec.m;
+    var score = rec.q + Math.floor(rec.m / 3);
+    return score > 0 ? score : (rec.ck ? 1 : 0);
+  }
+  function levelOf(val, mode) {
+    if (!val || val <= 0) return 0;
+    if (mode === 'q') {
+      if (val <= 5) return 1;
+      if (val <= 15) return 2;
+      if (val <= 30) return 3;
+      return 4;
+    }
+    if (mode === 'm') {
+      if (val < 20) return 1;
+      if (val < 60) return 2;
+      if (val < 120) return 3;
+      return 4;
+    }
+    if (val <= 8) return 1;
+    if (val <= 24) return 2;
+    if (val <= 50) return 3;
     return 4;
+  }
+  function fmtMins(m) {
+    if (m >= 60) {
+      var h = Math.floor(m / 60), r = m % 60;
+      return r ? (h + ' 小时 ' + r + ' 分钟') : (h + ' 小时');
+    }
+    return m + ' 分钟';
   }
 
   var hmTip = document.getElementById('hmTip');
@@ -480,12 +534,11 @@
   function hideTip() { if (hmTip) hmTip.hidden = true; }
 
   function renderHeatmap() {
-    var counts = collectActivity();
+    var days = collectStudyData();
     var today = dayFromOffset(0);
     var todayStr = toDayKey(today);
     var WEEKS = 24;
-    // 以周一为每列第一格：计算本周日（结束格），再向前推 WEEKS 周
-    var dowMon = (today.getDay() + 6) % 7; // 0=周一..6=周日
+    var dowMon = (today.getDay() + 6) % 7;
     var endSun = new Date(today);
     endSun.setDate(today.getDate() + (6 - dowMon));
     var startMon = new Date(endSun);
@@ -498,7 +551,7 @@
     var cellsHtml = '';
     var monthsHtml = '';
     var lastMonth = -1;
-    var activeDays = 0;
+    var activeDays = 0, sumQ = 0, sumM = 0;
 
     for (var w = 0; w < WEEKS; w++) {
       var colDate = new Date(startMon);
@@ -518,50 +571,43 @@
           cellsHtml += '<span class="hm-cell empty" aria-hidden="true"></span>';
           continue;
         }
-        var c = counts[ds] || 0;
-        if (c > 0) activeDays++;
-        var lv = levelOf(c);
+        var rec = days[ds] || { q: 0, m: 0, ck: false };
+        var val = metricOf(rec, hmMode);
+        if (val > 0) activeDays++;
+        sumQ += rec.q;
+        sumM += rec.m;
+        var lv = levelOf(val, hmMode);
         var isToday = ds === todayStr;
-        var tip = ds + ' ' + WEEKDAYS[cur.getDay()] + ' · ' + (c > 0 ? ('学习强度 ' + c + ' 分') : '暂无记录');
+        var detail = [];
+        if (rec.q > 0) detail.push('做题 ' + rec.q + ' 题');
+        if (rec.m > 0) detail.push('学习 ' + fmtMins(rec.m));
+        if (!detail.length && rec.ck) detail.push('历史打卡');
+        var tip = ds + ' ' + WEEKDAYS[cur.getDay()] + ' · ' + (detail.length ? detail.join('，') : '暂无学习记录');
         cellsHtml += '<button type="button" class="hm-cell' + (isToday ? ' today' : '') + '" data-date="' + ds + '" data-lv="' + lv + '" data-tip="' + tip + '" aria-label="' + tip + '"></button>';
       }
     }
     monthsEl.innerHTML = monthsHtml;
     grid.innerHTML = cellsHtml;
 
-    // 连续活跃天数
-    var streak = 0;
-    var todayCount = counts[todayStr] || 0;
-    for (var off = todayCount > 0 ? 0 : -1; off > -400; off--) {
-      if ((counts[toDayKey(dayFromOffset(off))] || 0) > 0) streak++;
-      else break;
-    }
     set('hmActive', activeDays);
-    set('hmStreak', streak);
-
-    var logBtn = document.getElementById('hmLogBtn');
-    if (logBtn) {
-      logBtn.classList.toggle('done', todayCount > 0);
-      logBtn.textContent = todayCount > 0 ? ('今日强度 ' + todayCount + ' · +1') : '记录今日学习';
-    }
+    set('hmTotalQ', sumQ);
+    set('hmTotalM', sumM);
   }
 
-  function logTodayStudy() {
-    var todayStr = toDayKey(dayFromOffset(0));
-    var ck = loadObj(CK_KEY);
-    if (!ck[todayStr]) {
-      ck[todayStr] = Date.now();
-      try { localStorage.setItem(CK_KEY, JSON.stringify(ck)); } catch (e) {}
-    } else {
-      var act = loadObj(ACT_KEY);
-      act[todayStr] = (Number(act[todayStr]) || 0) + 1;
-      try { localStorage.setItem(ACT_KEY, JSON.stringify(act)); } catch (e) {}
-    }
-    renderHeatmap();
+  var hmSeg = document.getElementById('hmSeg');
+  if (hmSeg) {
+    hmSeg.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-mode]');
+      if (!btn) return;
+      hmMode = btn.getAttribute('data-mode') || 'all';
+      hmSeg.querySelectorAll('button[data-mode]').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      renderHeatmap();
+    });
   }
-
-  var hmLogBtn = document.getElementById('hmLogBtn');
-  if (hmLogBtn) hmLogBtn.addEventListener('click', logTodayStudy);
 
   var hmGrid = document.getElementById('hmGrid');
   if (hmGrid) {
@@ -578,13 +624,8 @@
     });
     hmGrid.addEventListener('focusout', hideTip);
     hmGrid.addEventListener('click', function (e) {
-      var c = e.target.closest('.hm-cell[data-date]');
-      if (!c) return;
-      if (c.getAttribute('data-date') === toDayKey(dayFromOffset(0))) {
-        logTodayStudy();
-      } else {
-        showTip(c);
-      }
+      var c = e.target.closest('.hm-cell[data-tip]');
+      if (c) showTip(c);
     });
   }
   window.addEventListener('scroll', hideTip, { passive: true });
