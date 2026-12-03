@@ -20,12 +20,25 @@
 }
 .sitebar a { color: inherit; text-decoration: none; }
 .sb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--serif, "Noto Serif SC", "Songti SC", serif);
   font-weight: 700;
   font-size: 15px;
   letter-spacing: .02em;
   color: var(--ink, #141414);
   white-space: nowrap;
+  transition: color .15s;
+}
+.sb-brand:hover { color: var(--accent, #1b736c); }
+.brand-ico {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  flex: none;
+  display: block;
+  object-fit: cover;
 }
 .sb-links {
   display: flex;

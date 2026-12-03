@@ -13,8 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#141414">
-<link rel="stylesheet" href="/home.css?v=20261203a">
-<link rel="stylesheet" href="/theme.css?v=20261203b">
+<link rel="stylesheet" href="/home.css?v=20261203c">
+<link rel="stylesheet" href="/theme.css?v=20261203c">
 <script>
 /* 旧书签（/?year=2024&subj=1、/#q-2024-1-3 等）直接转到数学站 */
 (function () {
@@ -24,7 +24,7 @@
   }
 })();
 </script>
-<script src="/countdown.js?v=20261203b" defer></script>
+<script src="/countdown.js?v=20261203c" defer></script>
 <script id="ky-theme-init">(function(){try{var t=localStorage.getItem('kaoyan.theme.v1'),f=localStorage.getItem('kaoyan.fontsize.v1'),r=document.documentElement;if(t&&t!=='classic'){r.setAttribute('data-style',t);r.setAttribute('data-theme',(t==='glass'||t==='sage'||t==='eink')?'light':'dark');}if(f&&f!=='md')r.setAttribute('data-fontsize',f);}catch(e){}})();</script>
 </head>
 <body>
@@ -32,7 +32,7 @@
 
 <div class="topbar-wrap">
   <header class="topbar container">
-    <a class="brand" href="/">考研资料总库</a>
+    <a class="brand" href="/" title="回到考研资料总库首页"><img class="brand-ico" src="/img/icons/f/app-48.png" alt="" width="26" height="26"><span>考研资料总库</span></a>
     <a class="ghbtn" href="https://github.com/3456038583-gif/kaoyan-hub" target="_blank" rel="noopener noreferrer" title="GitHub 仓库" aria-label="GitHub 仓库"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
     <nav aria-label="站内导航">
       <a href="/math/">数学真题</a>
@@ -93,15 +93,39 @@
           </div>
         </div>
 
-        <div class="checkin-strip" id="checkinStrip" role="region" aria-label="今日学习打卡">
-          <div class="ck-left">
-            <button type="button" class="ck-btn" id="ckBtn">今日学习打卡</button>
-            <div class="ck-meta">
-              <span class="ck-streak" id="ckStreak">连续 0 天</span>
-              <span class="ck-sub" id="ckTotal">累计 0 天，登录后自动云端同步</span>
+        <div class="heatmap-block" id="studyHeatmap" role="region" aria-label="学习热力图">
+          <div class="hm-head">
+            <div class="hm-title-wrap">
+              <span class="hm-title">学习热力图</span>
+              <span class="hm-stats">
+                <span>近半年活跃 <b id="hmActive">0</b> 天</span>
+                <span>连续 <b id="hmStreak">0</b> 天</span>
+              </span>
+            </div>
+            <button type="button" class="hm-log-btn" id="hmLogBtn">记录今日学习</button>
+          </div>
+          <div class="hm-scroll">
+            <div class="hm-canvas">
+              <div class="hm-months" id="hmMonths" aria-hidden="true"></div>
+              <div class="hm-days-axis" aria-hidden="true">
+                <span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span>日</span>
+              </div>
+              <div class="hm-grid" id="hmGrid" role="grid" aria-label="近 24 周每日学习活跃度"></div>
             </div>
           </div>
-          <div class="ck-days" id="ckDays" title="最近 14 天学习打卡记录"></div>
+          <div class="hm-foot">
+            <span id="hmNote">刷题、背词、番茄钟完成自动点亮，支持云端同步</span>
+            <span class="hm-legend" aria-label="活跃强度图例">
+              <span>少</span>
+              <i class="hm-sw" data-lv="0"></i>
+              <i class="hm-sw" data-lv="1"></i>
+              <i class="hm-sw" data-lv="2"></i>
+              <i class="hm-sw" data-lv="3"></i>
+              <i class="hm-sw" data-lv="4"></i>
+              <span>多</span>
+            </span>
+          </div>
+          <div class="hm-tip" id="hmTip" role="tooltip" hidden></div>
         </div>
       </div>
     </div>
@@ -388,61 +412,185 @@
   var dayIdx = Math.floor(Date.now() / 86400000) % quotes.length;
   set('dsQuote', '「' + quotes[dayIdx] + '」');
 
-  // 今日学习打卡 & 近 14 天热力条（键名以 kaoyan 开头，登录后自动同步云端）
+  // 学习热力图（聚合 kaoyan.activity.v1、kaoyan.checkin.v1 及各科答题时间戳，自动云端同步）
   var CK_KEY = 'kaoyan.checkin.v1';
-  function dayStr(offset) {
-    var d = new Date();
-    d.setDate(d.getDate() + (offset || 0));
+  var ACT_KEY = 'kaoyan.activity.v1';
+  var WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+  function toDayKey(d) {
     var p = function (n) { return (n < 10 ? '0' : '') + n; };
     return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
   }
-  function loadCk() {
-    var obj = jget(CK_KEY, {});
+  function dayFromOffset(offset) {
+    var d = new Date();
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() + (offset || 0));
+    return d;
+  }
+  function loadObj(k) {
+    var obj = jget(k, {});
     return (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
   }
-  function renderCk() {
-    var ck = loadCk();
-    var today = dayStr(0);
-    var isDone = Boolean(ck[today]);
+  function collectActivity() {
+    var counts = {};
+    var add = function (ds, n) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return;
+      counts[ds] = (counts[ds] || 0) + (n || 1);
+    };
+    // 1. 保留历史打卡记录
+    var ck = loadObj(CK_KEY);
+    Object.keys(ck).forEach(function (ds) { if (ck[ds]) add(ds, 2); });
+    // 2. 自动记录与手动记录的每日活跃度
+    var act = loadObj(ACT_KEY);
+    Object.keys(act).forEach(function (ds) {
+      var v = Number(act[ds]) || 0;
+      if (v > 0) add(ds, v);
+    });
+    // 3. 扫描各科真题做题时间戳（只读）
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i) || '';
+        if (k.indexOf('kaoyan-exam:') === 0 || k.indexOf('kaoyan-politics:') === 0) {
+          var v = jget(k, null);
+          if (v && v.t && Number(v.t) > 1600000000000) {
+            add(toDayKey(new Date(Number(v.t))), 2);
+          }
+        }
+      }
+    } catch (e) {}
+    return counts;
+  }
+  function levelOf(cnt) {
+    if (!cnt || cnt <= 0) return 0;
+    if (cnt === 1) return 1;
+    if (cnt <= 3) return 2;
+    if (cnt <= 6) return 3;
+    return 4;
+  }
+
+  var hmTip = document.getElementById('hmTip');
+  function showTip(cell) {
+    if (!hmTip || !cell) return;
+    var r = cell.getBoundingClientRect();
+    hmTip.textContent = cell.getAttribute('data-tip') || '';
+    hmTip.style.left = (r.left + r.width / 2) + 'px';
+    hmTip.style.top = r.top + 'px';
+    hmTip.hidden = false;
+  }
+  function hideTip() { if (hmTip) hmTip.hidden = true; }
+
+  function renderHeatmap() {
+    var counts = collectActivity();
+    var today = dayFromOffset(0);
+    var todayStr = toDayKey(today);
+    var WEEKS = 24;
+    // 以周一为每列第一格：计算本周日（结束格），再向前推 WEEKS 周
+    var dowMon = (today.getDay() + 6) % 7; // 0=周一..6=周日
+    var endSun = new Date(today);
+    endSun.setDate(today.getDate() + (6 - dowMon));
+    var startMon = new Date(endSun);
+    startMon.setDate(endSun.getDate() - (WEEKS * 7 - 1));
+
+    var grid = document.getElementById('hmGrid');
+    var monthsEl = document.getElementById('hmMonths');
+    if (!grid || !monthsEl) return;
+
+    var cellsHtml = '';
+    var monthsHtml = '';
+    var lastMonth = -1;
+    var activeDays = 0;
+
+    for (var w = 0; w < WEEKS; w++) {
+      var colDate = new Date(startMon);
+      colDate.setDate(startMon.getDate() + w * 7);
+      var m = colDate.getMonth();
+      if (m !== lastMonth) {
+        monthsHtml += '<span>' + (m + 1) + '月</span>';
+        lastMonth = m;
+      } else {
+        monthsHtml += '<span></span>';
+      }
+      for (var d = 0; d < 7; d++) {
+        var cur = new Date(startMon);
+        cur.setDate(startMon.getDate() + w * 7 + d);
+        var ds = toDayKey(cur);
+        if (cur > today) {
+          cellsHtml += '<span class="hm-cell empty" aria-hidden="true"></span>';
+          continue;
+        }
+        var c = counts[ds] || 0;
+        if (c > 0) activeDays++;
+        var lv = levelOf(c);
+        var isToday = ds === todayStr;
+        var tip = ds + ' ' + WEEKDAYS[cur.getDay()] + ' · ' + (c > 0 ? ('学习强度 ' + c + ' 分') : '暂无记录');
+        cellsHtml += '<button type="button" class="hm-cell' + (isToday ? ' today' : '') + '" data-date="' + ds + '" data-lv="' + lv + '" data-tip="' + tip + '" aria-label="' + tip + '"></button>';
+      }
+    }
+    monthsEl.innerHTML = monthsHtml;
+    grid.innerHTML = cellsHtml;
+
+    // 连续活跃天数
     var streak = 0;
-    for (var i = isDone ? 0 : -1; i > -400; i--) {
-      if (ck[dayStr(i)]) streak++;
+    var todayCount = counts[todayStr] || 0;
+    for (var off = todayCount > 0 ? 0 : -1; off > -400; off--) {
+      if ((counts[toDayKey(dayFromOffset(off))] || 0) > 0) streak++;
       else break;
     }
-    var total = Object.keys(ck).filter(function (k) { return ck[k]; }).length;
-    var btn = document.getElementById('ckBtn');
-    if (btn) {
-      btn.classList.toggle('done', isDone);
-      btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
-      btn.textContent = isDone ? '今日已打卡' : '今日学习打卡';
-    }
-    set('ckStreak', '连续 ' + streak + ' 天');
-    set('ckTotal', '累计 ' + total + ' 天，登录后自动云端同步');
-    var box = document.getElementById('ckDays');
-    if (box) {
-      var html = '';
-      for (var j = -13; j <= 0; j++) {
-        var ds = dayStr(j);
-        var cls = 'ck-cell' + (ck[ds] ? ' on' : '') + (j === 0 ? ' today' : '');
-        html += '<span class="' + cls + '" title="' + ds + (ck[ds] ? ' 已打卡' : ' 未打卡') + '"></span>';
-      }
-      box.innerHTML = html;
+    set('hmActive', activeDays);
+    set('hmStreak', streak);
+
+    var logBtn = document.getElementById('hmLogBtn');
+    if (logBtn) {
+      logBtn.classList.toggle('done', todayCount > 0);
+      logBtn.textContent = todayCount > 0 ? ('今日强度 ' + todayCount + ' · +1') : '记录今日学习';
     }
   }
-  var ckBtn = document.getElementById('ckBtn');
-  if (ckBtn) {
-    ckBtn.addEventListener('click', function () {
-      var ck = loadCk();
-      var today = dayStr(0);
-      if (ck[today]) delete ck[today];
-      else ck[today] = Date.now();
+
+  function logTodayStudy() {
+    var todayStr = toDayKey(dayFromOffset(0));
+    var ck = loadObj(CK_KEY);
+    if (!ck[todayStr]) {
+      ck[todayStr] = Date.now();
       try { localStorage.setItem(CK_KEY, JSON.stringify(ck)); } catch (e) {}
-      renderCk();
+    } else {
+      var act = loadObj(ACT_KEY);
+      act[todayStr] = (Number(act[todayStr]) || 0) + 1;
+      try { localStorage.setItem(ACT_KEY, JSON.stringify(act)); } catch (e) {}
+    }
+    renderHeatmap();
+  }
+
+  var hmLogBtn = document.getElementById('hmLogBtn');
+  if (hmLogBtn) hmLogBtn.addEventListener('click', logTodayStudy);
+
+  var hmGrid = document.getElementById('hmGrid');
+  if (hmGrid) {
+    hmGrid.addEventListener('mouseover', function (e) {
+      var c = e.target.closest('.hm-cell[data-tip]');
+      if (c) showTip(c);
+    });
+    hmGrid.addEventListener('mouseout', function (e) {
+      if (e.target.closest('.hm-cell')) hideTip();
+    });
+    hmGrid.addEventListener('focusin', function (e) {
+      var c = e.target.closest('.hm-cell[data-tip]');
+      if (c) showTip(c);
+    });
+    hmGrid.addEventListener('focusout', hideTip);
+    hmGrid.addEventListener('click', function (e) {
+      var c = e.target.closest('.hm-cell[data-date]');
+      if (!c) return;
+      if (c.getAttribute('data-date') === toDayKey(dayFromOffset(0))) {
+        logTodayStudy();
+      } else {
+        showTip(c);
+      }
     });
   }
-  renderCk();
-  window.addEventListener('storage', function () { renderDash(); renderCk(); });
-  window.addEventListener('ky:synced', function () { renderDash(); renderCk(); });
+  window.addEventListener('scroll', hideTip, { passive: true });
+  renderHeatmap();
+  window.addEventListener('storage', function () { renderDash(); renderHeatmap(); });
+  window.addEventListener('ky:synced', function () { renderDash(); renderHeatmap(); });
 
   // 一键复制反馈邮箱
   var cpBtn = document.getElementById('homeCopyEmail');
