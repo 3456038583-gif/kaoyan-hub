@@ -188,10 +188,12 @@ a { color: var(--accent); }
 .prose pre.code code { background: none; padding: 0; }
 .prose img { max-width: 100%; height: auto; border-radius: 4px; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
-.prose mark { background: #f4e6a8; color: inherit; padding: 0 .1em; border-radius: 2px; }
+.prose mark { background: #f8ebad; color: #2b2100; padding: .04em .2em; border-radius: 3px; }
+:root[data-theme="dark"] .prose mark { background: rgba(215, 164, 91, .28); color: #ffebc2; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .prose mark { background: #5c5122; }
+  :root:not([data-theme="light"]) .prose mark { background: rgba(215, 164, 91, .28); color: #ffebc2; }
 }
+:root[data-style="eink"] .prose mark { background: #e5e5e5; color: #111; text-decoration: underline; text-underline-offset: 2px; }
 .prose .math-display {
   overflow-x: auto;
   overflow-y: hidden;
@@ -620,3 +622,269 @@ body.lib-index > .sitebar { max-width: 1200px; }
   color: var(--muted);
   text-align: center;
 }
+
+/* ── 英语作文模板 / 高亮 / 范文卡片系统（兼容六套主题） ─────────── */
+.tpl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  margin: 1em 0 1.4em;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tpl-legend strong { color: var(--ink); font-weight: 600; }
+
+.prose .hl-tpl {
+  background: #fde8e2;
+  color: #7d2416;
+  padding: .05em .22em;
+  border-radius: 3px;
+  border-bottom: 1.5px solid rgba(182, 69, 49, .45);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.prose .hl-slot {
+  display: inline;
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink, var(--accent));
+  border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  padding: .02em .34em;
+  border-radius: 4px;
+  font-family: var(--sans);
+  font-size: .92em;
+  font-weight: 500;
+}
+.prose .hl-link {
+  background: #e2f1ea;
+  color: #1c553e;
+  padding: .04em .22em;
+  border-radius: 3px;
+  font-weight: 600;
+}
+.prose .hl-key {
+  background: #f8ebad;
+  color: #362800;
+  padding: .04em .2em;
+  border-radius: 3px;
+  font-weight: 500;
+}
+
+:root[data-theme="dark"] .prose .hl-tpl {
+  background: rgba(224, 115, 95, .22);
+  color: #ffd6ce;
+  border-bottom-color: rgba(224, 115, 95, .65);
+}
+:root[data-theme="dark"] .prose .hl-slot {
+  background: rgba(111, 166, 214, .18);
+  color: #c2e0fa;
+  border-color: rgba(111, 166, 214, .55);
+}
+:root[data-theme="dark"] .prose .hl-link {
+  background: rgba(103, 185, 143, .22);
+  color: #baf0d2;
+}
+:root[data-theme="dark"] .prose .hl-key {
+  background: rgba(215, 164, 91, .28);
+  color: #ffebc2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .prose .hl-tpl {
+    background: rgba(224, 115, 95, .22);
+    color: #ffd6ce;
+    border-bottom-color: rgba(224, 115, 95, .65);
+  }
+  :root:not([data-theme="light"]) .prose .hl-slot {
+    background: rgba(111, 166, 214, .18);
+    color: #c2e0fa;
+    border-color: rgba(111, 166, 214, .55);
+  }
+  :root:not([data-theme="light"]) .prose .hl-link {
+    background: rgba(103, 185, 143, .22);
+    color: #baf0d2;
+  }
+  :root:not([data-theme="light"]) .prose .hl-key {
+    background: rgba(215, 164, 91, .28);
+    color: #ffebc2;
+  }
+}
+:root[data-style="eink"] .prose .hl-tpl {
+  background: #ececec;
+  color: #111;
+  border-bottom: 1.5px solid #111;
+  font-weight: 600;
+}
+:root[data-style="eink"] .prose .hl-slot {
+  background: #f6f6f4;
+  color: #111;
+  border: 1px dashed #222;
+}
+:root[data-style="eink"] .prose .hl-link {
+  background: transparent;
+  color: #111;
+  border: 1px solid #333;
+}
+:root[data-style="eink"] .prose .hl-key {
+  background: #e5e5e5;
+  color: #111;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* 范文/整篇模板卡片 */
+.essay-box {
+  margin: 1.15em 0 1.5em;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.essay-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 14px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.essay-head .eh-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--muted);
+}
+.essay-body {
+  padding: 14px 18px;
+  font-size: 15px;
+  line-height: 1.92;
+  color: var(--ink);
+}
+.essay-body p {
+  margin: .68em 0;
+  text-indent: 0;
+}
+.essay-body p:first-child { margin-top: 0; }
+.essay-body p:last-child { margin-bottom: 0; }
+.essay-body .salutation,
+.essay-body .signoff {
+  font-style: normal;
+  font-weight: 500;
+}
+.essay-body .signoff {
+  margin-top: .85em;
+  line-height: 1.6;
+}
+.essay-check {
+  padding: 8px 14px;
+  border-top: 1px dashed var(--line);
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* 真题配图白底相框（防止暗色模式下线条图看不清） */
+.prompt-fig {
+  margin: 1em auto;
+  max-width: 540px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px 8px;
+  text-align: center;
+}
+.prompt-fig img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 360px;
+  width: auto;
+  height: auto;
+  border-radius: 4px;
+}
+.prompt-fig figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #555;
+}
+
+/* 三大结构速览卡片 */
+.struct-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 1em 0 1.4em;
+}
+.struct-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.struct-card h4 {
+  margin: 0 0 6px !important;
+  font-size: 15px !important;
+  color: var(--ink);
+}
+.struct-card p {
+  margin: 4px 0 !important;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.struct-card .sc-tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+@media (max-width: 720px) {
+  .struct-grid { grid-template-columns: 1fr; }
+}
+
+/* 感情色彩标签 */
+.sent-pos, .sent-neu, .sent-neg {
+  display: inline-block;
+  font-size: 11.5px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sent-pos { background: #e1f3ea; color: #195d3e; }
+.sent-neu { background: #e8eff6; color: #26517a; }
+.sent-neg { background: #fbe7e3; color: #942e20; }
+:root[data-theme="dark"] .sent-pos { background: rgba(74, 222, 128, .18); color: #86efac; }
+:root[data-theme="dark"] .sent-neu { background: rgba(111, 166, 214, .2); color: #93c5fd; }
+:root[data-theme="dark"] .sent-neg { background: rgba(248, 113, 113, .2); color: #fca5a5; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sent-pos { background: rgba(74, 222, 128, .18); color: #86efac; }
+  :root:not([data-theme="light"]) .sent-neu { background: rgba(111, 166, 214, .2); color: #93c5fd; }
+  :root:not([data-theme="light"]) .sent-neg { background: rgba(248, 113, 113, .2); color: #fca5a5; }
+}
+:root[data-style="eink"] .sent-pos,
+:root[data-style="eink"] .sent-neu,
+:root[data-style="eink"] .sent-neg {
+  background: #f0f0f0;
+  color: #111;
+  border: 1px solid #444;
+}
+
+/* 句型高亮列表项间距优化 */
+.prose .sent-list li { margin: .48em 0; }
+.prose .sent-zh { display: block; font-size: .9em; color: var(--muted); margin-top: 2px; }
