@@ -59,13 +59,17 @@
   /* 本篇目录 */
   const prose = document.getElementById('prose');
   const toc = document.getElementById('toc');
+  const layout = document.querySelector('.lib-layout');
+  const tocAside = toc ? toc.closest('.note-toc') : null;
+  let hasToc = false;
   if (prose && toc) {
     const heads = [...prose.querySelectorAll('h2[id], h3[id]')];
     if (!heads.length) {
       /* 整篇没有小节标题时把右栏整个收掉，比留一个「—」干净 */
-      const card = toc.closest('.note-toc');
-      if (card) card.style.display = 'none';
+      if (tocAside) tocAside.style.display = 'none';
+      if (layout) layout.classList.add('no-toc');
     } else {
+      hasToc = true;
       toc.innerHTML = heads.map(h =>
         `<a class="${h.tagName === 'H3' ? 'h3' : 'h2'}" href="#${encodeURIComponent(decodeURIComponent(h.id))}">${esc(h.textContent.trim())}</a>`
       ).join('');
@@ -86,6 +90,102 @@
         }, { rootMargin: '-10% 0px -75% 0px' });
         heads.forEach(h => io.observe(h));
       }
+    }
+  }
+
+  /* 左右边栏拖拽调节宽度（持久化到 localStorage，双击恢复默认） */
+  if (layout && side) {
+    const STORE_KEY = 'kaoyan.lib.widths.v1';
+    const DEF_SIDE = 270;
+    const DEF_TOC = 250;
+    const MIN_PANE = 170;
+    const MAX_PANE = 480;
+    const MIN_MAIN = 420;
+
+    let widths = { side: DEF_SIDE, toc: DEF_TOC };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+      if (saved && typeof saved === 'object') {
+        if (Number.isFinite(saved.side)) widths.side = Math.min(MAX_PANE, Math.max(MIN_PANE, saved.side));
+        if (Number.isFinite(saved.toc)) widths.toc = Math.min(MAX_PANE, Math.max(MIN_PANE, saved.toc));
+      }
+    } catch (e) {}
+
+    const applyWidths = () => {
+      layout.style.setProperty('--side-w', Math.round(widths.side) + 'px');
+      layout.style.setProperty('--toc-w', Math.round(widths.toc) + 'px');
+    };
+    const saveWidths = () => {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(widths)); } catch (e) {}
+    };
+    applyWidths();
+
+    const makeResizer = (pane, label) => {
+      const el = document.createElement('div');
+      el.className = 'lib-resizer';
+      el.dataset.pane = pane;
+      el.setAttribute('role', 'separator');
+      el.setAttribute('aria-orientation', 'vertical');
+      el.setAttribute('aria-label', label);
+      el.setAttribute('title', '左右拖动调节宽度，双击恢复默认');
+      return el;
+    };
+
+    const mainEl = layout.querySelector('.note-main');
+    if (mainEl) {
+      const leftResizer = makeResizer('side', '拖动调节左侧目录宽度');
+      side.insertAdjacentElement('afterend', leftResizer);
+
+      let rightResizer = null;
+      if (hasToc && tocAside) {
+        rightResizer = makeResizer('toc', '拖动调节右侧本篇目录宽度');
+        mainEl.insertAdjacentElement('afterend', rightResizer);
+      }
+      layout.classList.add('has-resizers');
+
+      const attachDrag = (resizer, pane) => {
+        resizer.addEventListener('dblclick', () => {
+          widths[pane] = pane === 'side' ? DEF_SIDE : DEF_TOC;
+          applyWidths();
+          saveWidths();
+        });
+        resizer.addEventListener('pointerdown', e => {
+          if (e.button !== 0) return;
+          e.preventDefault();
+          const startX = e.clientX;
+          const startW = widths[pane];
+          const rect = layout.getBoundingClientRect();
+          const otherW = pane === 'side'
+            ? (hasToc && window.innerWidth > 1120 ? widths.toc : 0)
+            : widths.side;
+          const maxAvail = Math.max(MIN_PANE, Math.min(MAX_PANE, rect.width - otherW - MIN_MAIN - 60));
+
+          resizer.classList.add('dragging');
+          document.body.classList.add('lib-resizing');
+          try { resizer.setPointerCapture(e.pointerId); } catch (err) {}
+
+          const onMove = ev => {
+            const dx = ev.clientX - startX;
+            const next = pane === 'side' ? startW + dx : startW - dx;
+            widths[pane] = Math.min(maxAvail, Math.max(MIN_PANE, next));
+            applyWidths();
+          };
+          const onUp = () => {
+            resizer.classList.remove('dragging');
+            document.body.classList.remove('lib-resizing');
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+            window.removeEventListener('pointercancel', onUp);
+            saveWidths();
+          };
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+          window.addEventListener('pointercancel', onUp);
+        });
+      };
+
+      attachDrag(leftResizer, 'side');
+      if (rightResizer) attachDrag(rightResizer, 'toc');
     }
   }
 

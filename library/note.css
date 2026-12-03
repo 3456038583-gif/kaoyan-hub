@@ -48,22 +48,90 @@ body.lib-index, body.note-page {
 }
 a { color: var(--accent); }
 
-/* ── 阅读页骨架 ─────────────────────────────────────────────── */
+/* ── 阅读页骨架（全宽 + 可拖拽调节左右边栏） ───────────────── */
+body.note-page > .sitebar {
+  max-width: 100%;
+  padding-left: clamp(12px, 1.5vw, 24px);
+  padding-right: clamp(12px, 1.5vw, 24px);
+}
 .lib-layout {
+  --side-w: 270px;
+  --toc-w: 250px;
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr) 200px;
-  gap: 34px;
-  max-width: 1200px;
+  grid-template-columns: var(--side-w) minmax(0, 1fr) var(--toc-w);
+  gap: 24px;
+  max-width: 100%;
+  width: 100%;
   margin: 0 auto;
-  padding: 26px 0 90px;
+  padding: 22px clamp(8px, 1.2vw, 20px) 90px;
   align-items: start;
+}
+.lib-layout.has-resizers {
+  grid-template-columns: var(--side-w) 12px minmax(0, 1fr) 12px var(--toc-w);
+  gap: 0 8px;
+}
+.lib-layout.has-resizers.no-toc {
+  grid-template-columns: var(--side-w) 12px minmax(0, 1fr);
+}
+.lib-layout.no-toc:not(.has-resizers) {
+  grid-template-columns: var(--side-w) minmax(0, 1fr);
+}
+.lib-resizer {
+  position: sticky;
+  top: calc(var(--sb-h, 48px) + 16px);
+  height: calc(100vh - var(--sb-h, 48px) - 36px);
+  width: 12px;
+  cursor: col-resize;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lib-resizer::before {
+  content: "";
+  width: 2px;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--line);
+  opacity: .75;
+  transition: background .15s, width .15s, opacity .15s;
+}
+.lib-resizer::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  opacity: .25;
+  transition: background .15s, opacity .15s, height .15s;
+}
+.lib-resizer:hover::before,
+.lib-resizer.dragging::before {
+  width: 3px;
+  background: var(--accent);
+  opacity: 1;
+}
+.lib-resizer:hover::after,
+.lib-resizer.dragging::after {
+  background: var(--accent);
+  opacity: .9;
+  height: 48px;
+}
+body.lib-resizing,
+body.lib-resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
 }
 .lib-side {
   position: sticky;
   top: calc(var(--sb-h, 48px) + 16px);
   max-height: calc(100vh - var(--sb-h, 48px) - 32px);
   overflow: auto;
-  padding-right: 8px;
+  padding-right: 6px;
   font-size: 13px;
   scrollbar-width: thin;
 }
@@ -114,7 +182,10 @@ a { color: var(--accent); }
 .side-tree .leaf.on { color: var(--accent); font-weight: 600; border-left-color: var(--accent); }
 .side-group > .leaf { color: var(--ink); }
 
-.note-main { min-width: 0; }
+.note-main {
+  min-width: 0;
+  padding: 0 clamp(6px, 1.4vw, 22px);
+}
 .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
 .crumbs a { color: var(--muted); text-decoration: none; }
 .crumbs a:hover { color: var(--accent); }
@@ -524,11 +595,29 @@ body.lib-index > .sitebar { max-width: 1200px; }
 
 /* ── 响应式 ───────────────────────────────────────────────── */
 @media (max-width: 1120px) {
-  .lib-layout { grid-template-columns: 220px minmax(0, 1fr); }
-  .note-toc { display: none; }
+  .lib-layout,
+  .lib-layout.has-resizers,
+  .lib-layout.has-resizers.no-toc {
+    grid-template-columns: var(--side-w) 12px minmax(0, 1fr);
+    gap: 0 8px;
+  }
+  .lib-layout:not(.has-resizers) {
+    grid-template-columns: var(--side-w) minmax(0, 1fr);
+    gap: 20px;
+  }
+  .note-toc,
+  .lib-resizer[data-pane="toc"] { display: none; }
 }
 @media (max-width: 820px) {
-  .lib-layout { grid-template-columns: minmax(0, 1fr); padding-top: 14px; }
+  .lib-layout,
+  .lib-layout.has-resizers,
+  .lib-layout.has-resizers.no-toc {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-top: 14px;
+  }
+  .lib-resizer { display: none !important; }
+  .note-main { padding: 0; }
   .lib-side {
     position: fixed;
     inset: 0 auto 0 0;
@@ -550,7 +639,7 @@ body.lib-index > .sitebar { max-width: 1200px; }
   .pager .pg, .pager .next { max-width: none; text-align: left; }
 }
 @media print {
-  .sitebar, .lib-side, .note-toc, .pager, .backlinks { display: none; }
+  .sitebar, .lib-side, .note-toc, .lib-resizer, .pager, .backlinks { display: none; }
   .lib-layout { display: block; }
 }
 
@@ -948,6 +1037,55 @@ body.lib-index > .sitebar { max-width: 1200px; }
     grid-template-columns: 1fr;
   }
   .demo-pair .dp-fig img { max-height: 280px; }
+}
+
+/* 小作文真题英文原题卡片 */
+.prompt-card {
+  margin: .85em 0 1em;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3.5px solid var(--gold);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.prompt-card .pc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 14px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.prompt-card .pc-head a {
+  font-weight: 500;
+  text-decoration: none;
+}
+.prompt-card .pc-head a:hover { text-decoration: underline; }
+.prompt-card .pc-body {
+  padding: 12px 16px;
+  font-size: 14.3px;
+  line-height: 1.78;
+  color: var(--ink);
+}
+.prompt-card .pc-body p { margin: .42em 0; }
+.prompt-card .pc-body p:first-child { margin-top: 0; }
+.prompt-card .pc-body p:last-child { margin-bottom: 0; }
+.prompt-card .pc-mail {
+  margin: .55em 0;
+  padding: 10px 14px;
+  background: var(--paper);
+  border: 1px dashed var(--line-strong);
+  border-radius: 6px;
+}
+.prompt-card .pc-req {
+  font-size: 12.8px;
+  color: var(--muted);
+  margin-top: .55em !important;
 }
 
 /* ── 正文图片点击放大（Lightbox） ─────────────────────────────── */
