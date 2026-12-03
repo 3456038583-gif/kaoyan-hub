@@ -25,7 +25,7 @@
   const side = document.getElementById('libSide');
   const treeEl = document.getElementById('sideTree');
   if (treeEl) {
-    fetch('/library/nav.json?v=20261203i')
+    fetch('/library/nav.json?v=20261203k')
       .then(r => r.json())
       .then(tree => { treeEl.innerHTML = renderNode(tree, 0); })
       .catch(() => {});
@@ -285,6 +285,72 @@
         lbZoomBtn.textContent = '放大原图';
         lb.hidden = false;
         document.body.classList.add('lb-open');
+      });
+    }
+  }
+
+  /* 空白自测卷在线练笔框（实时英文词数 + localStorage 自动保存） */
+  if (prose) {
+    const pads = [...prose.querySelectorAll('.blank-pad[data-pad]')];
+    if (pads.length) {
+      const PAD_KEY = 'kaoyan.essay.blank.v1';
+      let store = {};
+      try {
+        const raw = JSON.parse(localStorage.getItem(PAD_KEY) || '{}');
+        if (raw && typeof raw === 'object') store = raw;
+      } catch (e) {}
+      const saveStore = () => {
+        try { localStorage.setItem(PAD_KEY, JSON.stringify(store)); } catch (e) {}
+      };
+      const countWords = s => {
+        const m = String(s || '').trim().match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g);
+        return m ? m.length : 0;
+      };
+
+      pads.forEach(box => {
+        const id = box.dataset.pad;
+        const minW = Number(box.dataset.min) || 100;
+        const maxW = Number(box.dataset.max) || 200;
+        box.innerHTML =
+          '<div class="bp-bar">' +
+            '<span>盲写练笔区 · 词数：<span class="bp-count">0</span> 词（建议 ' + minW + '–' + maxW + ' 词 · 自动保存）</span>' +
+            '<button type="button" class="bp-clear">清空</button>' +
+          '</div>' +
+          '<textarea spellcheck="false" placeholder="在此盲写英文作文（或对照题面在纸质答题卡上手写练习）…"></textarea>';
+        const ta = box.querySelector('textarea');
+        const cntEl = box.querySelector('.bp-count');
+        const clrBtn = box.querySelector('.bp-clear');
+
+        const syncCount = () => {
+          const n = countWords(ta.value);
+          cntEl.textContent = String(n);
+          cntEl.classList.toggle('ok', n >= minW && n <= maxW);
+          cntEl.classList.toggle('over', n > maxW);
+        };
+
+        if (typeof store[id] === 'string' && store[id]) {
+          ta.value = store[id];
+        }
+        syncCount();
+
+        let t = 0;
+        ta.addEventListener('input', () => {
+          syncCount();
+          clearTimeout(t);
+          t = setTimeout(() => {
+            if (ta.value.trim()) store[id] = ta.value;
+            else delete store[id];
+            saveStore();
+          }, 250);
+        });
+        clrBtn.addEventListener('click', () => {
+          if (!ta.value) return;
+          ta.value = '';
+          delete store[id];
+          saveStore();
+          syncCount();
+          ta.focus();
+        });
       });
     }
   }
