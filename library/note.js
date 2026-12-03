@@ -88,4 +88,104 @@
       }
     }
   }
+
+  /* 正文图片点击放大（Lightbox） */
+  if (prose) {
+    const imgs = [...prose.querySelectorAll('img')];
+    if (imgs.length) {
+      imgs.forEach(img => {
+        img.classList.add('zoomable');
+        if (!img.getAttribute('title')) img.setAttribute('title', '点击放大查看');
+      });
+
+      let lb = null;
+      let lbImg = null;
+      let lbCap = null;
+      let lbZoomBtn = null;
+      let lastFocus = null;
+
+      function ensureLightbox() {
+        if (lb) return;
+        lb = document.createElement('div');
+        lb.className = 'img-lightbox';
+        lb.setAttribute('role', 'dialog');
+        lb.setAttribute('aria-modal', 'true');
+        lb.setAttribute('aria-label', '图片放大预览');
+        lb.hidden = true;
+        lb.innerHTML =
+          '<div class="lb-bar">' +
+            '<span class="lb-hint">点击图片可切换原图大小 · 点击空白或按 Esc 关闭</span>' +
+            '<div class="lb-actions">' +
+              '<button type="button" class="lb-btn" data-act="zoom">放大原图</button>' +
+              '<button type="button" class="lb-btn lb-close" data-act="close" aria-label="关闭预览">×</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lb-stage">' +
+            '<div class="lb-frame"><img alt=""></div>' +
+          '</div>' +
+          '<div class="lb-cap"></div>';
+        document.body.appendChild(lb);
+        lbImg = lb.querySelector('.lb-frame img');
+        lbCap = lb.querySelector('.lb-cap');
+        lbZoomBtn = lb.querySelector('[data-act="zoom"]');
+
+        const toggleZoom = () => {
+          const on = lb.classList.toggle('is-zoomed');
+          lbZoomBtn.textContent = on ? '适应屏幕' : '放大原图';
+        };
+        const closeLb = () => {
+          if (!lb || lb.hidden) return;
+          lb.hidden = true;
+          lb.classList.remove('is-zoomed');
+          lbZoomBtn.textContent = '放大原图';
+          document.body.classList.remove('lb-open');
+          if (lastFocus && typeof lastFocus.focus === 'function') {
+            try { lastFocus.focus(); } catch (e) {}
+          }
+        };
+
+        lb.addEventListener('click', e => {
+          const btn = e.target.closest('button[data-act]');
+          if (btn) {
+            if (btn.dataset.act === 'close') closeLb();
+            else if (btn.dataset.act === 'zoom') toggleZoom();
+            return;
+          }
+          if (e.target === lbImg) {
+            toggleZoom();
+            return;
+          }
+          if (!e.target.closest('.lb-frame') && !e.target.closest('.lb-bar')) {
+            closeLb();
+          }
+        });
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && lb && !lb.hidden) {
+            e.preventDefault();
+            closeLb();
+          }
+        });
+      }
+
+      prose.addEventListener('click', e => {
+        const img = e.target.closest('img.zoomable');
+        if (!img || !prose.contains(img)) return;
+        if (img.closest('a')) return;
+        e.preventDefault();
+        ensureLightbox();
+        lastFocus = document.activeElement;
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || '';
+        const fig = img.closest('figure');
+        const figcap = fig ? fig.querySelector('figcaption') : null;
+        const capText = figcap ? figcap.textContent.trim() : (img.alt || '').trim();
+        lbCap.textContent = capText;
+        lbCap.hidden = !capText;
+        lb.classList.remove('is-zoomed');
+        lbZoomBtn.textContent = '放大原图';
+        lb.hidden = false;
+        document.body.classList.add('lb-open');
+      });
+    }
+  }
 })();
