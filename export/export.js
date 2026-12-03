@@ -55,9 +55,9 @@
       data: function (k) { return k !== 'kaoyan-jieti-nav.v1'; }
     },
     {
-      id: 'checkin', code: '卡', label: '每日打卡', href: '/',
-      desc: '首页学习打卡日历与连续打卡记录',
-      match: function (k) { return k === 'kaoyan.checkin.v1'; },
+      id: 'checkin', code: '热', label: '学习热力图', href: '/',
+      desc: '首页自动统计的每日做题量、有效学习时长与历史打卡记录',
+      match: function (k) { return k === 'kaoyan.studylog.v1' || k === 'kaoyan.checkin.v1'; },
       data: function () { return true; }
     }
   ];
@@ -264,9 +264,19 @@
       return n;
     }
     if (id === 'checkin') {
+      var days = {};
+      var log = keys['kaoyan.studylog.v1'];
+      if (isObj(log)) {
+        Object.keys(log).forEach(function (d) {
+          var rec = log[d];
+          if (isObj(rec) && ((Number(rec.q) || 0) > 0 || (Number(rec.m) || 0) > 0)) days[d] = 1;
+        });
+      }
       var ck = keys['kaoyan.checkin.v1'];
-      if (isObj(ck)) return Object.keys(ck).filter(function (d) { return !!ck[d]; }).length;
-      return 0;
+      if (isObj(ck)) {
+        Object.keys(ck).forEach(function (d) { if (ck[d]) days[d] = 1; });
+      }
+      return Object.keys(days).length;
     }
     Object.keys(keys).forEach(function (k) {
       var v = keys[k];
@@ -613,13 +623,28 @@
 
   function rowsOfCheckin(keys) {
     var rows = [];
-    var ck = keys['kaoyan.checkin.v1'];
-    if (isObj(ck)) {
-      Object.keys(ck).sort().forEach(function (day) {
-        if (!ck[day]) return;
-        rows.push(['每日打卡', '学习打卡', day, '', '', '', '', '', '', day, '已打卡']);
+    var dayMap = {};
+    var log = keys['kaoyan.studylog.v1'];
+    if (isObj(log)) {
+      Object.keys(log).forEach(function (day) {
+        var rec = log[day];
+        if (!isObj(rec)) return;
+        var q = Number(rec.q) || 0, m = Number(rec.m) || 0;
+        if (q > 0 || m > 0) dayMap[day] = { q: q, m: m };
       });
     }
+    var ck = keys['kaoyan.checkin.v1'];
+    if (isObj(ck)) {
+      Object.keys(ck).forEach(function (day) {
+        if (!ck[day]) return;
+        if (!dayMap[day]) dayMap[day] = { q: 0, m: 0, legacy: true };
+      });
+    }
+    Object.keys(dayMap).sort().forEach(function (day) {
+      var d = dayMap[day];
+      var note = d.legacy ? '历史打卡' : ('做题 ' + d.q + ' 题 · 时长 ' + d.m + ' 分钟');
+      rows.push(['学习热力图', '每日统计', day, '', '', '', d.q || '', d.m || '', '', day, note]);
+    });
     return rows;
   }
 

@@ -220,10 +220,16 @@ a {
 .topbar nav {
   display: flex;
   align-items: center;
-  gap: var(--space-lg);
+  gap: 20px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
   color: var(--muted);
 }
+.topbar nav::-webkit-scrollbar { display: none; }
 .topbar nav a {
+  flex: none;
   padding-block: var(--space-2xs);
   font-weight: 600;
   white-space: nowrap;
@@ -990,7 +996,36 @@ h1 {
 .footer-in a:hover { color: var(--accent); }
 
 /* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 1180px) {
+  .topbar { gap: 12px; }
+  .topbar nav { gap: 14px; font-size: 13.5px; }
+  .topbar .ghbtn { width: 32px; padding: 0; gap: 0; }
+  .topbar .ghbtn span { display: none; }
+}
+
 @media (max-width: 960px) {
+  .topbar {
+    flex-wrap: wrap;
+    min-height: auto;
+    gap: var(--space-xs) var(--space-sm);
+    padding-block: var(--space-xs);
+  }
+  .topbar .brand { order: 1; }
+  .topbar .ghbtn { order: 2; margin-right: 0; }
+  .topbar .ky-tools { order: 3; margin-left: auto; }
+  .topbar nav {
+    order: 4;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    padding: var(--space-xs) var(--space-md) var(--space-2xs) 0;
+    border-top: 1px solid var(--line);
+    gap: var(--space-md);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+  .topbar nav::-webkit-scrollbar { display: none; }
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
     min-height: auto;
@@ -1020,30 +1055,6 @@ h1 {
 }
 
 @media (max-width: 720px) {
-  .topbar {
-    flex-wrap: wrap;
-    min-height: auto;
-    gap: var(--space-xs) var(--space-sm);
-    padding-block: var(--space-xs);
-  }
-  .topbar .brand { order: 1; }
-  .topbar .ghbtn { order: 2; margin-right: 0; }
-  .topbar .ky-tools { order: 3; margin-left: auto; }
-  .topbar nav {
-    order: 4;
-    flex: 0 0 100%;
-    width: 100%;
-    min-width: 0;
-    padding: var(--space-xs) var(--space-md) var(--space-2xs) 0;
-    border-top: 1px solid var(--line);
-    gap: var(--space-md);
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-  }
-  .topbar nav::-webkit-scrollbar { display: none; }
-  .topbar .ghbtn span { display: none; }
-  .topbar .ghbtn { width: 32px; padding: 0; }
   .hero { padding-block: var(--space-xl); }
   .seal { width: 48px; height: 48px; font-size: 24px; }
   .dash-m {

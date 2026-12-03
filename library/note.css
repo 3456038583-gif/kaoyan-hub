@@ -405,8 +405,8 @@ a { color: var(--accent); }
 }
 .lib-fold-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 .lib-col[hidden] { display: none; }
-/* 首页内容宽 1000，顶栏跟着收窄，品牌字与刊头左对齐 */
-body.lib-index > .sitebar { max-width: 1000px; }
+/* 知识库首页顶栏与全站对齐（1200px），保证账号胶囊与导航项单行不挤占 */
+body.lib-index > .sitebar { max-width: 1200px; }
 .lib-mast { display: flex; align-items: center; gap: 16px; padding-bottom: 22px; }
 .lib-seal {
   width: 54px; height: 54px;

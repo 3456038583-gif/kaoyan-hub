@@ -4,13 +4,15 @@
   position: sticky;
   top: env(safe-area-inset-top, 0px);
   z-index: 50;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   max-width: var(--max, 1200px);
+  min-height: var(--sb-h);
   margin: 0 auto;
-  padding: 12px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--line, #dfdfd9);
   background: var(--paper, #fdfdfb);
   box-shadow: -50vw 0 0 var(--paper, #fdfdfb), 50vw 0 0 var(--paper, #fdfdfb);
@@ -23,6 +25,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex: none;
   font-family: var(--serif, "Noto Serif SC", "Songti SC", serif);
   font-weight: 700;
   font-size: 15px;
@@ -43,9 +46,16 @@
 .sb-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
+.sb-links::-webkit-scrollbar { display: none; }
 .sb-links a {
+  flex: none;
   color: var(--muted, #555555);
   padding: 4px 0;
   border-bottom: 2px solid transparent;
@@ -78,7 +88,7 @@
   white-space: nowrap;
   text-decoration: none;
   /* 紧挨站名，同时把右侧导航挤到最右 */
-  margin-left: -5px;
+  margin-left: -4px;
   margin-right: auto;
   align-self: center;
   transition: color .15s, border-color .15s, background .15s;
@@ -88,13 +98,17 @@
   color: var(--ink, #1b211d);
   border-color: var(--ink, #1b211d);
 }
-@media (max-width: 620px) {
-  .sitebar .ghbtn, .topbar .ghbtn { width: 24px; padding: 0; gap: 0; }
+
+/* 中等宽度桌面 / 小屏笔记本：收紧间距并折叠 GitHub 文字，确保单行不换行、不溢出 */
+@media (max-width: 1180px) {
+  .sitebar { gap: 10px; }
+  .sb-links { gap: 12px; font-size: 13.5px; }
+  .sitebar .ghbtn, .topbar .ghbtn { width: 26px; padding: 0; gap: 0; margin-left: -2px; }
   .sitebar .ghbtn span, .topbar .ghbtn span { display: none; }
 }
 
-/* 窄屏：拆成两行——第一行「站名 + GitHub + 右侧工具按钮」，第二行「100% 宽度的横向导航条」，彻底避免导航被挤扁 */
-@media (max-width: 720px) {
+/* 平板及窄屏：拆成两行——第一行「站名 + GitHub + 右侧工具按钮」，第二行「100% 宽度的横向导航条」，彻底避免导航被挤扁或换行 */
+@media (max-width: 960px) {
   :root { --sb-h: 82px; }
   .sitebar {
     box-sizing: border-box;
@@ -105,8 +119,8 @@
     padding: 8px 15px 6px;
     gap: 6px 10px;
   }
-  .sb-brand { font-size: 13.5px; letter-spacing: .04em; order: 1; }
-  .sitebar .ghbtn { order: 2; }
+  .sb-brand { font-size: 14px; letter-spacing: .03em; order: 1; }
+  .sitebar .ghbtn { order: 2; margin-right: 0; }
   .sitebar .ky-tools { order: 3; margin-left: auto; }
   .sb-links {
     order: 4;
