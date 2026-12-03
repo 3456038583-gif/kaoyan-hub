@@ -1,16 +1,15 @@
-/* 考研英语词汇 · 版式
-   纸面底色 + 衬线词头 + 等宽元信息，与总库其它板块保持一致 */
+/* 考研英语词汇 · 版式（Hallmark Ink 纸面系统） */
 :root {
-  --paper: #f5f4ee;
-  --surface: #fffdf8;
-  --surface-2: #faf8f1;
-  --ink: #1b211d;
-  --muted: #6d746c;
-  --line: #e0dfd4;
-  --line-soft: #eceae1;
-  --accent: #2f5d8a;
-  --accent-soft: #e6edf4;
-  --gold: #b5842f;
+  --paper: oklch(99.2% 0.002 100);
+  --surface: oklch(96.6% 0.003 100);
+  --surface-2: oklch(93.8% 0.004 100);
+  --ink: oklch(16% 0 0);
+  --muted: oklch(44% 0 0);
+  --line: oklch(88% 0.003 100);
+  --line-soft: oklch(93% 0.002 100);
+  --accent: oklch(46% 0.092 188);
+  --accent-soft: oklch(93% 0.045 190);
+  --gold: oklch(54% 0.095 75);
   --red: #a33a2c;
   --green: #2f7a55;
   --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;

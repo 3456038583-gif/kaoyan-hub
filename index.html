@@ -10,11 +10,11 @@
 <meta name="description" content="考研数学、英语、政治真题与英语词汇、知识库的统一下载与查阅入口；另提供做题记录导出备份与 macOS 桌面版。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0d2a4a">
-<link rel="stylesheet" href="/theme.css?v=20261130a">
+<meta name="theme-color" content="#141414">
+<link rel="stylesheet" href="/home.css?v=20261203a">
+<link rel="stylesheet" href="/theme.css?v=20261203a">
 <script>
 /* 旧书签（/?year=2024&subj=1、/#q-2024-1-3 等）直接转到数学站 */
 (function () {
@@ -24,531 +24,14 @@
   }
 })();
 </script>
-<style>
-:root {
-  --paper: #f5f4ee;
-  --surface: #fffdf8;
-  --ink: #1b211d;
-  --muted: #6d746c;
-  --line: #e0dfd4;
-  --line-soft: #eceae1;
-  --accent: #2f5d8a;
-  --accent-soft: #e6edf4;
-  --gold: #b5842f;
-  --red: #a33a2c;
-  --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
-  --sans: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --max: 1000px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #161916;
-    --surface: #1d211d;
-    --ink: #e9e8e1;
-    --muted: #9aa197;
-    --line: #2e332e;
-    --line-soft: #262b26;
-    --accent: #8fb4d6;
-    --accent-soft: #22303b;
-    --accent-ink: #0a1218;
-    --gold: #d2a453;
-    --red: #d98a7c;
-    --green: #67b98f;
-    --green-soft: #182c21;
-  }
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--paper);
-  background-image: radial-gradient(color-mix(in srgb, var(--line) 65%, transparent) 1px, transparent 1px);
-  background-size: 22px 22px;
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 15px;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration: none; }
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px 72px; }
-
-/* 顶栏 */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 15px 0 13px;
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
-  font-size: 13px;
-}
-.brand {
-  font-family: var(--serif);
-  font-weight: 700;
-  letter-spacing: .08em;
-  white-space: nowrap;
-}
-.brand::before {
-  content: "";
-  display: inline-block;
-  width: 6px; height: 6px;
-  margin-right: 7px;
-  border-radius: 50%;
-  background: var(--gold);
-  vertical-align: 2px;
-}
-.topbar nav { display: flex; gap: 18px; color: var(--muted); flex-wrap: wrap; }
-.topbar nav a:hover { color: var(--ink); }
-/* 站名右边的 GitHub 入口 */
-.topbar .ghbtn {
-  flex: none; display: inline-flex; align-items: center; justify-content: center;
-  gap: 5px; height: 24px; padding: 0 9px;
-  border: 1px solid var(--line); border-radius: 999px;
-  background: var(--surface); color: var(--muted);
-  font-size: 11px; line-height: 1; letter-spacing: .02em; white-space: nowrap;
-  margin-left: -5px; margin-right: auto; align-self: center;
-  transition: color .15s, border-color .15s;
-}
-.topbar .ghbtn svg { width: 13px; height: 13px; display: block; }
-.topbar .ghbtn:hover { color: var(--ink); border-color: var(--ink); }
-
-/* 刊头 */
-.masthead {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  padding: 54px 0 40px;
-}
-.seal {
-  flex: none;
-  width: 62px; height: 62px;
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--red);
-  border-radius: 12px;
-  color: var(--red);
-  font-family: var(--serif);
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1;
-  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--red);
-  opacity: .92;
-  transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s;
-}
-.masthead:hover .seal { transform: rotate(-4deg) scale(1.04); }
-
-/* 个人备考看板条 */
-.dash-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 18px;
-  padding: 13px 18px;
-  margin-bottom: 24px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  font-size: 12.5px;
-}
-.dash-metrics {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 20px;
-}
-.dash-m {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 5px;
-  color: var(--muted);
-  transition: color .15s;
-}
-.dash-m:hover { color: var(--accent); }
-.dash-m b {
-  font-family: var(--mono);
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-.dash-m.warn b { color: var(--red); }
-.dash-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-left: auto;
-  flex-wrap: wrap;
-}
-.dash-quote {
-  color: var(--muted);
-  font-family: var(--serif);
-  font-size: 12.5px;
-  letter-spacing: .02em;
-}
-.dash-resume {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--accent-ink, #fff);
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: filter .15s, transform .15s;
-}
-.dash-resume:hover { filter: brightness(1.08); transform: translateY(-1px); }
-.kicker {
-  margin: 0 0 6px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: .16em;
-  color: var(--muted);
-  text-transform: uppercase;
-}
-h1 {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(30px, 5vw, 44px);
-  font-weight: 700;
-  letter-spacing: .04em;
-  line-height: 1.2;
-}
-.sub {
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 14.5px;
-}
-
-/* 入口卡片 */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(272px, 1fr));
-  gap: 16px;
-  margin-bottom: 54px;
-}
-.card {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 22px 22px 20px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  transition: border-color .2s, transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s;
-  animation: cardRise .38s cubic-bezier(.22,1,.36,1) both;
-}
-.card:nth-child(2) { animation-delay: 40ms; }
-.card:nth-child(3) { animation-delay: 80ms; }
-.card:nth-child(4) { animation-delay: 120ms; }
-.card:nth-child(5) { animation-delay: 160ms; }
-.card:nth-child(6) { animation-delay: 200ms; }
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--accent) 11%, transparent), transparent 65%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .25s;
-}
-.card:hover::before { opacity: 1; }
-@keyframes cardRise {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.card::after {
-  content: "→";
-  position: absolute;
-  right: 20px; bottom: 18px;
-  color: var(--accent);
-  font-size: 17px;
-  opacity: .45;
-  transition: opacity .18s, transform .18s;
-}
-.card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px -18px rgba(20, 30, 25, .5);
-}
-.card:hover::after { opacity: 1; transform: translateX(3px); }
-.card .ctop { display: flex; align-items: center; gap: 11px; }
-.cico {
-  width: 46px; height: 46px;
-  flex: none;
-  display: block;
-  transition: transform .18s;
-}
-.card:hover .cico { transform: translateY(-1px) scale(1.045); }
-.card .tag {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .14em;
-  color: var(--gold);
-  text-transform: uppercase;
-}
-.card h2 {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 21px;
-  letter-spacing: .03em;
-}
-.card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13.5px;
-  line-height: 1.65;
-}
-.card .meta {
-  margin-top: auto;
-  padding-top: 12px;
-  padding-right: 26px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.meta span {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-radius: 3px;
-  padding: 2px 7px;
-  white-space: nowrap;
-}
-.meta b { font-weight: 600; }
-
-/* 知识库目录 */
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 18px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-}
-.section-head h2 {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 19px;
-  letter-spacing: .06em;
-}
-.section-head a { font-size: 12.5px; color: var(--muted); }
-.section-head a:hover { color: var(--accent); }
-
-.cols {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px 34px;
-}
-.col { break-inside: avoid; padding-bottom: 4px; }
-.col h3 {
-  margin: 0 0 6px;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: .03em;
-}
-.col h3 small {
-  margin-left: 8px;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 400;
-  color: var(--muted);
-  letter-spacing: 0;
-}
-.col ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.col li a { border-bottom: 1px solid transparent; }
-.col li a:hover { color: var(--accent); border-bottom-color: currentColor; }
-
-footer {
-  margin-top: 56px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  font-size: 12.5px;
-  color: var(--muted);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  justify-content: space-between;
-}
-footer a:hover { color: var(--accent); }
-footer .fl { display: flex; flex-wrap: wrap; gap: 16px; }
-
-@media (max-width: 760px) {
-  .cards { grid-template-columns: 1fr; }
-  .cols { grid-template-columns: 1fr; }
-  .masthead { padding: 40px 0 30px; gap: 16px; }
-  .seal { width: 52px; height: 52px; font-size: 25px; }
-  .wrap { padding: 0 18px 56px; }
-}
-@media (max-width: 620px) {
-  .topbar .ghbtn { width: 24px; padding: 0; gap: 0; }
-  .topbar .ghbtn span { display: none; }
-}
-@media (max-width: 720px) {
-  .topbar {
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 10px;
-    padding: 9px 0 6px;
-  }
-  .topbar .brand { order: 1; }
-  .topbar .ghbtn { order: 2; }
-  .topbar .ky-tools { order: 3; margin-left: auto; }
-  .topbar nav {
-    order: 4;
-    flex: 0 0 100%;
-    width: 100%;
-    min-width: 0;
-    margin-left: 0;
-    padding: 6px 20px 2px 0;
-    border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 16px;
-    font-size: 13.5px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent 100%);
-    mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent 100%);
-  }
-  .topbar nav a { flex: none; white-space: nowrap; padding: 3px 0; }
-  .topbar nav::-webkit-scrollbar { display: none; }
-}
-
-/* 今日备考打卡条（参考 WordPaper 连续打卡 Streak，数据存 kaoyan.checkin.v1 并自动云同步） */
-.checkin-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin: -10px 0 22px;
-  padding: 11px 16px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  font-size: 13px;
-}
-.ck-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.ck-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 13px;
-  border-radius: 999px;
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: var(--accent-ink, #fff);
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity .15s, background .15s;
-}
-.ck-btn:hover { opacity: .9; }
-.ck-btn.done {
-  background: var(--green-soft, color-mix(in srgb, #16a34a 14%, var(--surface)));
-  border-color: color-mix(in srgb, var(--green, #16a34a) 45%, var(--line));
-  color: var(--green, #15803d);
-}
-.ck-streak {
-  font-family: var(--mono);
-  font-size: 12.5px;
-  color: var(--ink);
-  font-weight: 600;
-}
-.ck-sub { font-size: 12px; color: var(--muted); }
-.ck-days { display: inline-flex; align-items: center; gap: 4px; }
-.ck-cell {
-  width: 11px;
-  height: 11px;
-  border-radius: 3px;
-  background: var(--line-soft);
-  border: 1px solid var(--line);
-  transition: transform .12s;
-}
-.ck-cell.on { background: var(--accent); border-color: var(--accent); }
-.ck-cell.today { outline: 1.5px solid var(--gold); outline-offset: 1px; }
-
-/* 底部使用指南与反馈区（无打赏） */
-.guide-fb-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin: 28px 0 10px;
-}
-.gfb-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 18px 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-}
-.gfb-card h3 {
-  margin: 0 0 5px;
-  font-family: var(--serif);
-  font-size: 16px;
-  color: var(--ink);
-}
-.gfb-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
-.gfb-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.gfb-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 12.5px;
-  font-weight: 500;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  color: var(--ink);
-  cursor: pointer;
-  transition: border-color .15s, color .15s;
-}
-.gfb-btn:hover { border-color: var(--accent); color: var(--accent); }
-.gfb-btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink, #fff);
-}
-.gfb-btn.primary:hover { opacity: .92; color: var(--accent-ink, #fff); }
-.gfb-tip { font-size: 12px; color: var(--accent); }
-@media (max-width: 720px) {
-  .guide-fb-grid { grid-template-columns: 1fr; }
-}
-</style>
-<script src="/countdown.js" defer></script>
+<script src="/countdown.js?v=20261203a" defer></script>
 <script id="ky-theme-init">(function(){try{var t=localStorage.getItem('kaoyan.theme.v1'),f=localStorage.getItem('kaoyan.fontsize.v1'),r=document.documentElement;if(t&&t!=='classic'){r.setAttribute('data-style',t);r.setAttribute('data-theme',(t==='glass'||t==='sage'||t==='eink')?'light':'dark');}if(f&&f!=='md')r.setAttribute('data-fontsize',f);}catch(e){}})();</script>
 </head>
 <body>
-<div class="wrap">
+<a class="skip-link" href="#main">跳到正文</a>
 
-  <header class="topbar">
+<div class="topbar-wrap">
+  <header class="topbar container">
     <a class="brand" href="/">考研资料总库</a>
     <a class="ghbtn" href="https://github.com/3456038583-gif/kaoyan-hub" target="_blank" rel="noopener noreferrer" title="GitHub 仓库" aria-label="GitHub 仓库"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
     <nav aria-label="站内导航">
@@ -557,187 +40,274 @@ footer .fl { display: flex; flex-wrap: wrap; gap: 16px; }
       <a href="/politics/">政治真题</a>
       <a href="/vocab/">英语词汇</a>
       <a href="/library/">知识库</a>
-      <a href="/export/">备份 · 桌面版</a>
+      <a href="/export/">备份与桌面版</a>
       <a href="/guide/">使用指南</a>
     </nav>
   </header>
+</div>
 
-  <header class="masthead">
-    <div class="seal" aria-hidden="true">研</div>
-    <div>
-      <p class="kicker">Postgraduate Entrance Exam · Archive</p>
-      <h1>考研资料总库</h1>
-      <p class="sub">数学真题 · 英语真题（含一刷 / 二刷速查） · 政治真题 · 英语词汇 · 知识库 · 备份与桌面版</p>
-    </div>
-  </header>
-
-  <main>
-    <section class="dash-strip" id="dashStrip" aria-label="备考进度看板">
-      <div class="dash-metrics">
-        <a class="dash-m" href="/math/" title="数学已记分题数"><b id="dsMathQ">0</b> <span>道数学已记分</span></a>
-        <a class="dash-m warn" href="/math/?view=wrong" title="查看数学错题本"><b id="dsWrong">0</b> <span>道错题待清</span></a>
-        <a class="dash-m" href="/exam/" title="英语已作答套数"><b id="dsEng">0</b> <span>套英语</span></a>
-        <a class="dash-m" href="/politics/" title="政治已作答套数"><b id="dsPol">0</b> <span>套政治</span></a>
-        <a class="dash-m" href="/vocab/" title="红宝书生词本"><b id="dsVocab">0</b> <span>个生词</span></a>
+<main id="main">
+  <section class="hero" aria-label="备考工作台概览">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-title-row">
+          <div class="seal" aria-hidden="true">研</div>
+          <h1>考研资料总库</h1>
+        </div>
+        <p class="hero-lead">数学、英语、政治历年真题与红宝书词汇、三科知识库，离线做题并与云端同步记录。</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" id="dsResume" href="/math/?view=mock">刷 61 套模拟卷</a>
+          <a class="btn btn--quiet" href="/library/">查阅知识库</a>
+        </div>
+        <p class="hero-quote" id="dsQuote"></p>
       </div>
-      <div class="dash-right">
-        <span class="dash-quote" id="dsQuote"></span>
-        <a class="dash-resume" id="dsResume" href="/math/?view=mock">刷 61 套模拟卷 →</a>
+
+      <div class="desk-ledger" aria-label="当前复习台账">
+        <div class="dash-strip" id="dashStrip" role="region" aria-label="备考进度看板">
+          <div class="dash-metrics">
+            <a class="dash-m" href="/math/" title="数学已记分题数">
+              <span class="dash-m-label">数学真题与模拟卷</span>
+              <span class="dash-m-sub">2010 至 2026 真题与 61 套模拟</span>
+              <span class="dash-m-num"><b id="dsMathQ">0</b> 道已记分</span>
+            </a>
+            <a class="dash-m warn" href="/math/?view=wrong" title="查看数学错题本">
+              <span class="dash-m-label">数学错题本</span>
+              <span class="dash-m-sub">按题型与年份集中清扫</span>
+              <span class="dash-m-num"><b id="dsWrong">0</b> 道待清</span>
+            </a>
+            <a class="dash-m" href="/exam/" title="英语已作答套数">
+              <span class="dash-m-label">英语一、英语二真题</span>
+              <span class="dash-m-sub">38 套真题与一刷二刷速查</span>
+              <span class="dash-m-num"><b id="dsEng">0</b> 套已答</span>
+            </a>
+            <a class="dash-m" href="/politics/" title="政治已作答套数">
+              <span class="dash-m-label">政治真题与肖八</span>
+              <span class="dash-m-sub">17 年真题与 8 套肖八解析</span>
+              <span class="dash-m-num"><b id="dsPol">0</b> 套已答</span>
+            </a>
+            <a class="dash-m" href="/vocab/" title="红宝书生词本">
+              <span class="dash-m-label">2027 红宝书词库</span>
+              <span class="dash-m-sub">6,531 词与 2 万条真题例句</span>
+              <span class="dash-m-num"><b id="dsVocab">0</b> 个生词</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="checkin-strip" id="checkinStrip" role="region" aria-label="今日学习打卡">
+          <div class="ck-left">
+            <button type="button" class="ck-btn" id="ckBtn">今日学习打卡</button>
+            <div class="ck-meta">
+              <span class="ck-streak" id="ckStreak">连续 0 天</span>
+              <span class="ck-sub" id="ckTotal">累计 0 天，登录后自动云端同步</span>
+            </div>
+          </div>
+          <div class="ck-days" id="ckDays" title="最近 14 天学习打卡记录"></div>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="checkin-strip" id="checkinStrip" aria-label="今日学习打卡">
-      <div class="ck-left">
-        <button type="button" class="ck-btn" id="ckBtn">今日学习打卡</button>
-        <span class="ck-streak" id="ckStreak">连续 0 天</span>
-        <span class="ck-sub" id="ckTotal">累计 0 天 · 登录后自动同步云端</span>
+  <section class="section-workbenches" aria-labelledby="sec-wb">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="sec-wb">六大备考板块</h2>
+        <div class="sec-head-aside">
+          <p>按科目进入独立刷题与查阅工作台，做题成绩、错题本与生词本自动留存。</p>
+        </div>
       </div>
-      <div class="ck-days" id="ckDays" title="最近 14 天学习打卡记录"></div>
-    </section>
 
-    <div class="cards">
-      <a class="card" href="/math/">
-        <div class="ctop"><img class="cico" src="/img/icons/s/math.png" alt="" width="46" height="46" loading="lazy" decoding="async"><span class="tag">Mathematics</span></div>
-        <h2>数学真题 · 模拟卷</h2>
-        <p>2010—2026 年数一 / 数二 / 数三真题 + 61 套 2027 预测模拟卷（李林 / 张宇 / 崔命），逐题 LaTeX 还原、考场沉浸模式、单题笔记与 PDF 翻阅。</p>
-        <div class="meta"><span>17 年真题</span><span>61 套模拟卷</span><span>1,342 模拟题</span></div>
-      </a>
-      <a class="card" href="/library/">
-        <div class="ctop"><img class="cico" src="/img/icons/s/search.png" alt="" width="46" height="46" loading="lazy" decoding="async"><span class="tag">Knowledge Base</span></div>
-        <h2>知识库</h2>
-        <p>高数、线代、概率论的知识框架与解题方法，旁及英语作文模板与政治一页纸手册，支持全文搜索与按科目筛选。</p>
-        <div class="meta"><span><b data-stat="notes">260</b> 篇笔记</span><span>全文搜索</span><span>三科切换</span></div>
-      </a>
-      <a class="card" href="/exam/">
-        <div class="ctop"><img class="cico" src="/img/icons/s/english-exam.png" alt="" width="46" height="46" loading="lazy" decoding="async"><span class="tag">English</span></div>
-        <h2>英语真题</h2>
-        <p>英语一 2006—2026、英语二 2010—2026 真题逐题还原，每题标注难度，文章配全文精翻，附原卷解析 PDF；同一板块内含一刷、二刷答案速查与成绩记录。</p>
-        <div class="meta"><span>38 套</span><span>逐题还原</span><span>含一刷 / 二刷速查</span></div>
-      </a>
-      <a class="card" href="/vocab/">
-        <div class="ctop"><img class="cico" src="/img/icons/s/vocab.png" alt="" width="46" height="46" loading="lazy" decoding="async"><span class="tag">Vocabulary</span></div>
-        <h2>英语词汇</h2>
-        <p>2027 红宝书全部词汇：必考词、基础词、超纲词逐词录入音标、真题词频、牛津释义、词根词缀与真题例句，中英文全文搜索，可卡片背诵、收生词本。</p>
-        <div class="meta"><span>6,531 词</span><span>2 万条例句</span><span>可搜索 / 背诵</span></div>
-      </a>
-      <a class="card" href="/politics/">
-        <div class="ctop"><img class="cico" src="/img/icons/s/politics.png" alt="" width="46" height="46" loading="lazy" decoding="async"><span class="tag">Politics</span></div>
-        <h2>政治真题</h2>
-        <p>2010—2026 年考研政治真题，单选 / 多选 / 材料分析三类题型逐题还原，点选即判、自动算分；另收 2027 肖秀荣八套卷，逐题附官方解析。</p>
-        <div class="meta"><span>17 年 + 肖八 8 套</span><span>客观题自动判分</span><span>逐题解析</span></div>
-      </a>
-      <a class="card" href="/export/">
-        <div class="ctop"><img class="cico" src="/img/icons/s/app.png" alt="" width="46" height="46" loading="lazy" decoding="async"><span class="tag">Backup · Desktop</span></div>
-        <h2>备份与桌面版</h2>
-        <p>做题记录、分数、生词本导出成一份 JSON，换设备导回去接着用；也能下载 macOS 桌面 App，把整个总库装进 Mac，断网照样刷题背词。</p>
-        <div class="meta"><span>JSON 导出</span><span>Apple 芯片</span><span>断网可用</span></div>
-      </a>
+      <div class="cards">
+        <a class="card" href="/math/">
+          <div class="ctop">
+            <img class="cico" src="/img/icons/s/math.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <h3>数学真题与模拟卷</h3>
+          </div>
+          <p>2010 至 2026 年数一、数二、数三真题与 61 套 2027 预测模拟卷（李林、张宇、超越等），逐题 LaTeX 还原、考场沉浸模式、单题笔记与 PDF 翻阅。</p>
+          <div class="meta"><span>17 年真题</span><span>61 套模拟卷</span><span>1,342 模拟题</span></div>
+        </a>
+
+        <a class="card" href="/library/">
+          <div class="ctop">
+            <img class="cico" src="/img/icons/s/search.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <h3>知识库</h3>
+          </div>
+          <p>高数、线代、概率论的知识框架与解题方法，旁及英语作文模板与政治一页纸手册，支持全文搜索与按科目筛选。</p>
+          <div class="meta"><span><b data-stat="notes">260</b> 篇笔记</span><span>全文搜索</span><span>三科切换</span></div>
+        </a>
+
+        <a class="card" href="/exam/">
+          <div class="ctop">
+            <img class="cico" src="/img/icons/s/english-exam.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <h3>英语真题</h3>
+          </div>
+          <p>英语一 2006 至 2026、英语二 2010 至 2026 真题逐题还原，每题标注难度，文章配全文精翻，附原卷解析 PDF；同一板块内含一刷、二刷答案速查与成绩记录。</p>
+          <div class="meta"><span>38 套</span><span>逐题还原</span><span>含一刷二刷速查</span></div>
+        </a>
+
+        <a class="card" href="/vocab/">
+          <div class="ctop">
+            <img class="cico" src="/img/icons/s/vocab.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <h3>英语词汇</h3>
+          </div>
+          <p>2027 红宝书全部词汇：必考词、基础词、超纲词逐词录入音标、真题词频、牛津释义、词根词缀与真题例句，中英文全文搜索，可卡片背诵、收生词本。</p>
+          <div class="meta"><span>6,531 词</span><span>2 万条例句</span><span>搜索与背诵</span></div>
+        </a>
+
+        <a class="card" href="/politics/">
+          <div class="ctop">
+            <img class="cico" src="/img/icons/s/politics.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <h3>政治真题</h3>
+          </div>
+          <p>2010 至 2026 年考研政治真题，单选、多选与材料分析三类题型逐题还原，点选即判、自动算分；另收 2027 肖秀荣八套卷，逐题附官方解析。</p>
+          <div class="meta"><span>17 年与肖八 8 套</span><span>客观题自动判分</span><span>逐题解析</span></div>
+        </a>
+
+        <a class="card" href="/export/">
+          <div class="ctop">
+            <img class="cico" src="/img/icons/s/app.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <h3>备份与桌面版</h3>
+          </div>
+          <p>做题记录、分数、生词本导出成一份 JSON，换设备导回去接着用；也能下载 macOS 桌面 App，把整个总库装进 Mac，断网照样刷题背词。</p>
+          <div class="meta"><span>JSON 导出</span><span>Apple 芯片</span><span>断网可用</span></div>
+        </a>
+      </div>
     </div>
+  </section>
 
-    <div class="section-head">
-      <h2>知识库目录</h2>
-      <a href="/library/">进入知识库 →</a>
-    </div>
-
-    <div class="cols">
-      <section class="col">
-        <h3>高等数学 <small><span data-stat="gaoshu">141</span> 篇</small></h3>
-        <ul>
-          <li><a href="/library/#gaoshu">1 函数 极限与连续</a></li>
-          <li><a href="/library/#gaoshu">2 一元函数微分学</a></li>
-          <li><a href="/library/#gaoshu">3 微分中值定理</a></li>
-          <li><a href="/library/#gaoshu">4 一元函数积分学</a></li>
-          <li><a href="/library/#gaoshu">5 空间解析几何与场论</a></li>
-          <li><a href="/library/#gaoshu">6 多元函数微分学</a></li>
-          <li><a href="/library/#gaoshu">7 二重积分</a></li>
-          <li><a href="/library/#gaoshu">8 微分方程</a></li>
-          <li><a href="/library/#gaoshu">9 无穷级数</a></li>
-          <li><a href="/library/#gaoshu">10 线面积分</a></li>
-        </ul>
-      </section>
-
-      <section class="col">
-        <h3>线性代数 <small><span data-stat="xiandai">72</span> 篇</small></h3>
-        <ul>
-          <li><a href="/library/#xiandai">1 行列式</a></li>
-          <li><a href="/library/#xiandai">2 矩阵</a></li>
-          <li><a href="/library/#xiandai">3 向量组</a></li>
-          <li><a href="/library/#xiandai">4 线性方程组</a></li>
-          <li><a href="/library/#xiandai">5 特征值与特征向量</a></li>
-          <li><a href="/library/#xiandai">6 二次型</a></li>
-        </ul>
-      </section>
-
-      <section class="col">
-        <h3>概率论与数理统计 <small><span data-stat="gailv">37</span> 篇</small></h3>
-        <ul>
-          <li><a href="/library/#gailv">1 随机事件与概率</a></li>
-          <li><a href="/library/#gailv">2 一维随机变量</a></li>
-          <li><a href="/library/#gailv">3 二维随机变量</a></li>
-          <li><a href="/library/#gailv">4 数字特征</a></li>
-          <li><a href="/library/#gailv">5 大数定律与中心极限定理</a></li>
-          <li><a href="/library/#gailv">6 数理统计的基本概念</a></li>
-          <li><a href="/library/#gailv">7 参数估计</a></li>
-          <li><a href="/library/#gailv">8 假设检验</a></li>
-        </ul>
-      </section>
-
-      <section class="col">
-        <h3>英语一 · 模板与说明 <small><span data-stat="yingyi">3</span> + <span data-stat="moban">5</span> 篇</small></h3>
-        <ul>
-          <li><a href="/library/#yingyi">大小作文模板</a></li>
-          <li><a href="/library/#yingyi">2026 作文预测</a></li>
-          <li><a href="/library/#moban">基础知识模板</a></li>
-          <li><a href="/library/#moban">方法模板</a></li>
-          <li><a href="/library/#moban">错题模板</a></li>
-          <li><a href="/library/#moban">同类题目汇总模板</a></li>
-        </ul>
-      </section>
-      <section class="col">
-        <h3>政治 · 一页纸 <small>两册</small></h3>
-        <ul>
-          <li><a href="/library/政治/一页纸.html">知识点手册（网页版 · 35 页）</a></li>
-          <li><a href="/library/政治/解题手册">解题方法手册（网页版 · 67 页）</a></li>
-          <li><a href="/pdfs/politics/27-jieti.pdf">解题手册 PDF</a></li>
-          <li><a href="/politics/">2010—2026 政治真题</a></li>
-          <li><a href="/politics/xiao8-1">2027 肖八模拟卷（8 套）</a></li>
-          <li><a href="/library/#politics">知识库 · 政治分区</a></li>
-        </ul>
-      </section>
-    </div>
-    <div class="section-head">
-      <h2>使用指南与反馈</h2>
-      <a href="/guide/">查看完整指南 →</a>
-    </div>
-
-    <div class="guide-fb-grid">
-      <article class="gfb-card">
-        <div>
-          <h3>使用指南与快捷键</h3>
-          <p>第一次来？3 分钟了解六大板块、考场防剧透模式、<code>⌘K</code> 全局搜索、跨站账号云同步与常见问题。</p>
+  <section class="section-catalogue" aria-labelledby="sec-lib">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="sec-lib">知识库目录</h2>
+        <div class="sec-head-aside">
+          <p>按学科章节直接定位笔记、作文模板与政治一页纸手册。</p>
+          <a class="sec-link" href="/library/">进入知识库</a>
         </div>
-        <div class="gfb-actions">
-          <a class="gfb-btn primary" href="/guide/">打开使用指南 →</a>
-          <a class="gfb-btn" href="/guide/#shortcuts">快捷键速查</a>
-          <a class="gfb-btn" href="/guide/#faq">常见问题</a>
-        </div>
-      </article>
-      <article class="gfb-card">
-        <div>
-          <h3>意见与反馈</h3>
-          <p>遇到题目/解析勘误、页面问题，或有好用的复习功能建议，欢迎直接写信或提 Issue 告诉我。</p>
-        </div>
-        <div class="gfb-actions">
-          <a class="gfb-btn primary" href="mailto:feikntn111@gmail.com?subject=%E8%80%83%E7%A0%94%E8%B5%84%E6%96%99%E6%80%BB%E5%BA%93%20%E5%8F%8D%E9%A6%88">写封邮件 ↗</a>
-          <button type="button" class="gfb-btn" id="homeCopyEmail" data-copy="feikntn111@gmail.com">复制邮箱</button>
-          <a class="gfb-btn" href="https://github.com/3456038583-gif/kaoyan-hub/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issue ↗</a>
-          <span class="gfb-tip" id="homeCopyTip" role="status" aria-live="polite"></span>
-        </div>
-      </article>
-    </div>
-  </main>
+      </div>
 
-  <footer>
+      <div class="cols">
+        <section class="col">
+          <h3>高等数学 <small><span data-stat="gaoshu">141</span> 篇</small></h3>
+          <ul>
+            <li><a href="/library/#gaoshu">1 函数 极限与连续</a></li>
+            <li><a href="/library/#gaoshu">2 一元函数微分学</a></li>
+            <li><a href="/library/#gaoshu">3 微分中值定理</a></li>
+            <li><a href="/library/#gaoshu">4 一元函数积分学</a></li>
+            <li><a href="/library/#gaoshu">5 空间解析几何与场论</a></li>
+            <li><a href="/library/#gaoshu">6 多元函数微分学</a></li>
+            <li><a href="/library/#gaoshu">7 二重积分</a></li>
+            <li><a href="/library/#gaoshu">8 微分方程</a></li>
+            <li><a href="/library/#gaoshu">9 无穷级数</a></li>
+            <li><a href="/library/#gaoshu">10 线面积分</a></li>
+          </ul>
+        </section>
+
+        <section class="col">
+          <h3>线性代数 <small><span data-stat="xiandai">72</span> 篇</small></h3>
+          <ul>
+            <li><a href="/library/#xiandai">1 行列式</a></li>
+            <li><a href="/library/#xiandai">2 矩阵</a></li>
+            <li><a href="/library/#xiandai">3 向量组</a></li>
+            <li><a href="/library/#xiandai">4 线性方程组</a></li>
+            <li><a href="/library/#xiandai">5 特征值与特征向量</a></li>
+            <li><a href="/library/#xiandai">6 二次型</a></li>
+          </ul>
+        </section>
+
+        <section class="col">
+          <h3>概率论与数理统计 <small><span data-stat="gailv">37</span> 篇</small></h3>
+          <ul>
+            <li><a href="/library/#gailv">1 随机事件与概率</a></li>
+            <li><a href="/library/#gailv">2 一维随机变量</a></li>
+            <li><a href="/library/#gailv">3 二维随机变量</a></li>
+            <li><a href="/library/#gailv">4 数字特征</a></li>
+            <li><a href="/library/#gailv">5 大数定律与中心极限定理</a></li>
+            <li><a href="/library/#gailv">6 数理统计的基本概念</a></li>
+            <li><a href="/library/#gailv">7 参数估计</a></li>
+            <li><a href="/library/#gailv">8 假设检验</a></li>
+          </ul>
+        </section>
+
+        <section class="col">
+          <h3>英语一模板与说明 <small><span data-stat="yingyi">3</span> + <span data-stat="moban">5</span> 篇</small></h3>
+          <ul>
+            <li><a href="/library/#yingyi">大小作文模板</a></li>
+            <li><a href="/library/#yingyi">2026 作文预测</a></li>
+            <li><a href="/library/#moban">基础知识模板</a></li>
+            <li><a href="/library/#moban">方法模板</a></li>
+            <li><a href="/library/#moban">错题模板</a></li>
+            <li><a href="/library/#moban">同类题目汇总模板</a></li>
+          </ul>
+        </section>
+
+        <section class="col">
+          <h3>政治一页纸 <small>两册</small></h3>
+          <ul>
+            <li><a href="/library/政治/一页纸.html">知识点手册（网页版 35 页）</a></li>
+            <li><a href="/library/政治/解题手册">解题方法手册（网页版 67 页）</a></li>
+            <li><a href="/library/政治/判断题">墓碑词判断题自测</a></li>
+            <li><a href="/pdfs/politics/27-jieti.pdf">解题手册 PDF</a></li>
+            <li><a href="/politics/">2010 至 2026 政治真题</a></li>
+            <li><a href="/politics/xiao8-1">2027 肖八模拟卷（8 套）</a></li>
+            <li><a href="/library/#politics">知识库政治分区</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-closing" aria-labelledby="sec-guide">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="sec-guide">使用指南与反馈</h2>
+        <div class="sec-head-aside">
+          <p>快捷键、云端同步配置与题目解析勘误入口。</p>
+          <a class="sec-link" href="/guide/">查看完整指南</a>
+        </div>
+      </div>
+
+      <div class="guide-fb-grid">
+        <article class="gfb-card">
+          <div>
+            <h3>使用指南与快捷键</h3>
+            <p>第一次来？3 分钟了解六大板块、考场防剧透模式、<code>⌘K</code> 全局搜索、跨站账号云同步与常见问题。</p>
+          </div>
+          <div class="gfb-actions">
+            <a class="gfb-btn primary" href="/guide/">打开使用指南</a>
+            <a class="gfb-btn" href="/guide/#shortcuts">快捷键速查</a>
+            <a class="gfb-btn" href="/guide/#faq">常见问题</a>
+          </div>
+        </article>
+
+        <article class="gfb-card">
+          <div>
+            <h3>离线备份与桌面版</h3>
+            <p>支持将数学成绩、错题本、英语与政治答题记录及红宝书生词本一键导出为 JSON，或下载 macOS 桌面端断网复习。</p>
+          </div>
+          <div class="gfb-actions">
+            <a class="gfb-btn primary" href="/export/">数据导出备份</a>
+            <a class="gfb-btn" href="/export/#mac">macOS 桌面版</a>
+          </div>
+        </article>
+
+        <article class="gfb-card">
+          <div>
+            <h3>意见与反馈</h3>
+            <p>遇到题目或解析勘误、页面问题，或有好用的复习功能建议，欢迎直接写信或提 Issue 告诉我。</p>
+          </div>
+          <div class="gfb-actions">
+            <a class="gfb-btn primary" href="mailto:feikntn111@gmail.com?subject=%E8%80%83%E7%A0%94%E8%B5%84%E6%96%99%E6%80%BB%E5%BA%93%20%E5%8F%8D%E9%A6%88">写封邮件</a>
+            <button type="button" class="gfb-btn" id="homeCopyEmail" data-copy="feikntn111@gmail.com">复制邮箱</button>
+            <a class="gfb-btn" href="https://github.com/3456038583-gif/kaoyan-hub/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issue</a>
+            <span class="gfb-tip" id="homeCopyTip" role="status" aria-live="polite"></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-in">
     <span>内容为个人复习整理，仅供学习参考。</span>
     <span class="fl">
       <a href="/guide/">使用指南</a>
@@ -746,24 +316,17 @@ footer .fl { display: flex; flex-wrap: wrap; gap: 16px; }
       <a href="https://github.com/3456038583-gif/kaoyan-hub">GitHub 仓库</a>
       <a href="https://github.com/3456038583-gif/kaoyan-math-site-hd">高清原卷</a>
     </span>
-  </footer>
+  </div>
+</footer>
 
-</div>
 <script>
 (function () {
-  // 卡片光标跟随微高光
-  document.querySelectorAll('.card').forEach(function (c) {
-    c.addEventListener('pointermove', function (e) {
-      var r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-
   // 实时读取 localStorage 渲染备考看板（只读，不改动任何用户数据）
   function jget(k, fb) {
     try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; }
   }
+  var set = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+
   function renderDash() {
     var scores = jget('kaoyanMath.scores.v1', {});
     var wrong = jget('kaoyanMath.wrong.v1', []);
@@ -807,10 +370,9 @@ footer .fl { display: flex; flex-wrap: wrap; gap: 16px; }
       if (pos.year && pos.view !== 'mock') { url += '&year=' + encodeURIComponent(pos.year); lbl += ' ' + pos.year; }
       if (pos.paper && pos.view === 'mock') { url += '&paper=' + encodeURIComponent(pos.paper); }
       resEl.href = url;
-      resEl.textContent = '继续：' + lbl + ' →';
+      resEl.textContent = '继续：' + lbl;
     }
   }
-  var set = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
   renderDash();
 
   // 每日备考笺言（按日期轮换）
@@ -851,17 +413,18 @@ footer .fl { display: flex; flex-wrap: wrap; gap: 16px; }
     var btn = document.getElementById('ckBtn');
     if (btn) {
       btn.classList.toggle('done', isDone);
-      btn.textContent = isDone ? '✓ 今日已打卡' : '今日学习打卡';
+      btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+      btn.textContent = isDone ? '今日已打卡' : '今日学习打卡';
     }
     set('ckStreak', '连续 ' + streak + ' 天');
-    set('ckTotal', '累计 ' + total + ' 天 · 登录后自动云端同步');
+    set('ckTotal', '累计 ' + total + ' 天，登录后自动云端同步');
     var box = document.getElementById('ckDays');
     if (box) {
       var html = '';
       for (var j = -13; j <= 0; j++) {
         var ds = dayStr(j);
         var cls = 'ck-cell' + (ck[ds] ? ' on' : '') + (j === 0 ? ' today' : '');
-        html += '<span class="' + cls + '" title="' + ds + (ck[ds] ? ' · 已打卡' : ' · 未打卡') + '"></span>';
+        html += '<span class="' + cls + '" title="' + ds + (ck[ds] ? ' 已打卡' : ' 未打卡') + '"></span>';
       }
       box.innerHTML = html;
     }
@@ -889,7 +452,7 @@ footer .fl { display: flex; flex-wrap: wrap; gap: 16px; }
       var val = cpBtn.getAttribute('data-copy');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(val).then(function () {
-          if (cpTip) cpTip.textContent = '✓ 邮箱已复制';
+          if (cpTip) cpTip.textContent = '邮箱已复制';
           setTimeout(function () { if (cpTip) cpTip.textContent = ''; }, 2400);
         }).catch(function () { window.prompt('反馈邮箱：', val); });
       } else { window.prompt('反馈邮箱：', val); }

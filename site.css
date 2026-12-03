@@ -1,5 +1,5 @@
-/* 全站顶部导航条：只作用于 .sitebar，避免与各页原有样式冲突 */
-:root { --sb-h: 48px; }          /* 导航条高度，供各页二级吸顶栏让位 */
+/* 全站顶部导航条：Ink 纸面细线结构，作用于 .sitebar */
+:root { --sb-h: 52px; }          /* 导航条高度，供各页二级吸顶栏让位 */
 .sitebar {
   position: sticky;
   top: env(safe-area-inset-top, 0px);
@@ -10,47 +10,39 @@
   gap: 16px;
   max-width: var(--max, 1200px);
   margin: 0 auto;
-  padding: 11px 0 10px;
-  border-bottom: 1px solid var(--line, #e0dfd4);
-  background: var(--paper, #f5f4ee);
-  box-shadow: -50vw 0 0 var(--paper, #f5f4ee), 50vw 0 0 var(--paper, #f5f4ee);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line, #dfdfd9);
+  background: var(--paper, #fdfdfb);
+  box-shadow: -50vw 0 0 var(--paper, #fdfdfb), 50vw 0 0 var(--paper, #fdfdfb);
   font-family: var(--sans, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.4;
 }
 .sitebar a { color: inherit; text-decoration: none; }
 .sb-brand {
   font-family: var(--serif, "Noto Serif SC", "Songti SC", serif);
   font-weight: 700;
-  font-size: 14px;
-  letter-spacing: .08em;
-  color: var(--ink, #1b211d);
+  font-size: 15px;
+  letter-spacing: .02em;
+  color: var(--ink, #141414);
   white-space: nowrap;
-}
-.sb-brand::before {
-  content: "";
-  display: inline-block;
-  width: 6px; height: 6px;
-  margin-right: 7px;
-  border-radius: 50%;
-  background: var(--gold, #b5842f);
-  vertical-align: 2px;
 }
 .sb-links {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
 }
 .sb-links a {
-  color: var(--muted, #6d746c);
-  padding: 3px 0;
+  color: var(--muted, #555555);
+  padding: 4px 0;
   border-bottom: 2px solid transparent;
+  font-weight: 600;
   white-space: nowrap;
   transition: color .15s, border-color .15s;
 }
-.sb-links a:hover { color: var(--ink, #1b211d); }
+.sb-links a:hover { color: var(--ink, #141414); border-bottom-color: var(--line, #dfdfd9); }
 .sb-links a.on {
-  color: var(--accent, #2f5d8a);
+  color: var(--accent, #1b736c);
   border-bottom-color: currentColor;
   font-weight: 600;
 }

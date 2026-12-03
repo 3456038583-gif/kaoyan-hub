@@ -1,4 +1,4 @@
-@import url("sheet.css?v=20261117a");
+@import url("sheet.css?v=20261203a");
 
 /* 判断对错练习：叠在解题手册的卡片流上 */
 .tf-say { font-size: 19px; letter-spacing: .01em; }
@@ -35,7 +35,7 @@
 .tfb {
   appearance: none; cursor: pointer; font-family: var(--sans); font-size: 13.5px;
   padding: 4px 15px; border-radius: 999px; border: 1px solid #e2ddcd;
-  background: #fbfaf5; color: #5b645c; transition: all .13s;
+  background: #fbfaf5; color: #5b645c; transition: border-color .13s, background-color .13s, color .13s;
 }
 .tfb:hover:not(:disabled) { border-color: #b9c8bd; background: #fff; color: #2c342e; }
 .tfb.on[data-k="T"],
@@ -71,7 +71,7 @@
 .tfbar button {
   appearance: none; cursor: pointer; font-family: var(--sans); font-size: 13.5px;
   padding: 6px 15px; border-radius: 6px; border: 1px solid var(--line, #e0dbcc);
-  background: #fff; color: #6f766d; transition: all .14s;
+  background: #fff; color: #6f766d; transition: border-color .14s, background-color .14s, color .14s;
 }
 .tfbar button:hover:not(:disabled) { border-color: #3f6ba8; color: #3f6ba8; }
 .tfbar .tfsub { background: #3f6ba8; border-color: #3f6ba8; color: #fff; }

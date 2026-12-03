@@ -13,9 +13,10 @@
 .nav-toggle {
   position: fixed; left: 18px; bottom: 18px; z-index: 41;
   display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
-  font-family: var(--sans); font-size: 13px; color: #2b3f33;
-  background: rgba(255, 255, 255, .96); border: 1px solid var(--line); border-radius: 999px;
-  box-shadow: 0 6px 20px rgba(30, 40, 32, .12); cursor: pointer; transition: all .14s;
+  font-family: var(--sans); font-size: 13px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(20, 24, 22, .12); cursor: pointer;
+  transition: color .14s, border-color .14s, background-color .14s;
 }
 .nav-toggle:hover { color: var(--accent); border-color: var(--accent); }
 @media (max-width: 720px) { .nav-toggle { left: 10px; bottom: 10px; padding: 6px 11px; font-size: 12.5px; } }
@@ -23,12 +24,12 @@
 .op-side { position: sticky; top: 62px; align-self: start; }
 .op-side-in {
   max-height: calc(100vh - 78px); overflow: auto; overscroll-behavior: contain;
-  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 10px 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 10px 16px;
 }
 .op-side-in::-webkit-scrollbar { width: 6px; }
 .op-side-in::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
 .op-side-h { display: flex; align-items: center; justify-content: space-between; margin: 0 8px 10px; }
-.op-side-t { margin: 0; font-family: var(--sans); font-size: 12.5px; font-weight: 600; letter-spacing: .2em; color: var(--muted); }
+.op-side-t { margin: 0; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--muted); }
 .op-side-hide {
   appearance: none; border: 0; background: none; cursor: pointer; padding: 2px 5px;
   font-family: var(--sans); font-size: 13px; line-height: 1; color: var(--muted); border-radius: 5px;
@@ -58,14 +59,14 @@
 .op-btn {
   appearance: none; cursor: pointer; font-size: 13.5px; padding: 7px 14px; border-radius: 5px;
   border: 1px solid var(--line); background: var(--surface); color: var(--muted);
-  transition: all .15s; text-decoration: none; display: inline-block; font-family: var(--sans);
+  transition: color .15s, border-color .15s, background-color .15s; text-decoration: none; display: inline-block; font-family: var(--sans);
 }
 .op-btn:hover { color: var(--accent); border-color: var(--accent); }
-.op-btn.solid { background: #3f6ba8; border-color: #3f6ba8; color: #fff; }
-.op-btn.solid:hover { filter: brightness(1.08); color: #fff; }
+.op-btn.solid { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.op-btn.solid:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink, #fff); }
 
 /* 目录 */
-.op-toc { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px clamp(16px, 3vw, 34px) 26px; margin: 8px 0 24px; }
+.op-toc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px clamp(16px, 3vw, 34px) 26px; margin: 8px 0 24px; }
 .toc-title { margin: 0 0 14px; font-family: var(--sans); font-size: 13px; font-weight: 500; color: #3f6ba8; letter-spacing: .12em; }
 .toc-main { margin: 0 0 6px; font-family: var(--sans); font-size: 30px; font-weight: 700; letter-spacing: .06em; }
 .toc-lead { margin: 0 0 18px; padding-bottom: 14px; border-bottom: 2px solid #dbe4f0; font-size: 14.5px; line-height: 1.85; color: var(--muted); }
@@ -224,12 +225,12 @@ mark { padding: 0 1px; border-radius: 2px; color: inherit; }
 .qbtns button {
   appearance: none; cursor: pointer; font-family: var(--sans); font-size: 14px;
   padding: 7px 16px; border-radius: 6px; border: 1px solid var(--line);
-  background: #fff; color: var(--muted); transition: all .14s;
+  background: var(--paper); color: var(--ink); transition: color .14s, border-color .14s, background-color .14s;
 }
 .qbtns button:hover { border-color: var(--accent); color: var(--accent); }
-.qbtns .qsub { background: #3f6ba8; border-color: #3f6ba8; color: #fff; }
-.qbtns .qsub:hover:not(:disabled) { filter: brightness(1.08); color: #fff; }
-.qbtns .qsub:disabled { background: #f3f2ec; border-color: var(--line); color: #a8b0a8; cursor: default; }
+.qbtns .qsub { background: var(--accent); border-color: var(--accent); color: var(--accent-ink, #fff); }
+.qbtns .qsub:hover:not(:disabled) { filter: brightness(1.06); color: var(--accent-ink, #fff); }
+.qbtns .qsub:disabled { background: var(--surface); border-color: var(--line); color: var(--muted); opacity: .55; cursor: not-allowed; }
 .qres { margin-top: 13px; padding: 12px 14px 13px; border-radius: 9px; background: #f7f9f6; border: 1px solid #e2e8e2; }
 .qline { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin: 0 0 9px; font-size: 13.5px; }
 .qtag { font-family: var(--sans); font-size: 12px; letter-spacing: .08em; color: #7d8a80; }
@@ -248,9 +249,9 @@ mark { padding: 0 1px; border-radius: 2px; color: inherit; }
 .qcard.done-no .qmark::after { content: "✗"; color: #a33a2c; }
 .quiz-hud {
   position: fixed; right: 18px; bottom: 18px; z-index: 40; display: flex; gap: 10px; align-items: center;
-  padding: 8px 14px; font-family: var(--sans); font-size: 13.5px; color: #2b3f33;
-  background: rgba(255, 255, 255, .96); border: 1px solid var(--line); border-radius: 999px;
-  box-shadow: 0 6px 20px rgba(30, 40, 32, .12);
+  padding: 8px 14px; font-family: var(--sans); font-size: 13.5px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(20, 24, 22, .12);
 }
 .quiz-hud b { font-family: var(--mono); font-size: 13px; }
 .quiz-hud button {
@@ -299,8 +300,7 @@ mark { padding: 0 1px; border-radius: 2px; color: inherit; }
 .t36{color:#775b8d;font-size:18.9px;font-weight:400}
 .t37{color:#a56b3a;font-size:18.9px;font-weight:400}
 .t38{color:#3e8084;font-size:18.9px;font-weight:400}
-.t39{color:#3e8084;font-size:19.9px;font-weight:400}
-.t40{color:#9a5c73;font-size:18.9px;font-weight:400}
-.t41{color:#777047;font-size:18.9px;font-weight:400}
-.t42{color:#4d7596;font-size:18.9px;font-weight:400}
-.t43{color:#202b25;font-size:17.6px;font-weight:400}
+.t39{color:#9a5c73;font-size:18.9px;font-weight:400}
+.t40{color:#777047;font-size:18.9px;font-weight:400}
+.t41{color:#4d7596;font-size:18.9px;font-weight:400}
+.t42{color:#202b25;font-size:17.6px;font-weight:400}

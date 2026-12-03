@@ -1,17 +1,18 @@
-/* ── 知识库：阅读页 + 首页 ─────────────────────────────────── */
+/* ── 知识库：阅读页 + 首页（Hallmark Ink 纸面系统） ─────────────── */
 :root {
-  --paper: #f5f4ee;
-  --surface: #fffdf8;
-  --surface-2: #f0efe6;
-  --ink: #1b211d;
-  --muted: #6d746c;
-  --line: #e0dfd4;
-  --line-strong: #bcbcae;
-  --accent: #2f5d8a;
-  --accent-soft: #e2ebf3;
-  --gold: #b5842f;
-  --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
-  --sans: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --paper: oklch(99.2% 0.002 100);
+  --surface: oklch(96.6% 0.003 100);
+  --surface-2: oklch(93.8% 0.004 100);
+  --ink: oklch(16% 0 0);
+  --muted: oklch(44% 0 0);
+  --line: oklch(88% 0.003 100);
+  --line-strong: oklch(16% 0 0);
+  --accent: oklch(46% 0.092 188);
+  --accent-soft: oklch(93% 0.045 190);
+  --accent-soft-ink: oklch(26% 0.048 190);
+  --gold: oklch(54% 0.095 75);
+  --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --sans: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   color-scheme: light;
 }

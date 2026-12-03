@@ -1,15 +1,15 @@
-/* 数据备份 · 导出与恢复 */
+/* 数据备份 · 导出与恢复（Hallmark Ink 纸面系统） */
 :root {
-  --paper: #f5f4ee;
-  --surface: #fffdf8;
-  --ink: #1b211d;
-  --muted: #6d746c;
-  --line: #e0dfd4;
-  --line-soft: #eceae1;
-  --accent: #2f5d8a;
-  --accent-ink: #ffffff;
-  --accent-soft: #e6edf4;
-  --gold: #b5842f;
+  --paper: oklch(99.2% 0.002 100);
+  --surface: oklch(96.6% 0.003 100);
+  --ink: oklch(16% 0 0);
+  --muted: oklch(44% 0 0);
+  --line: oklch(88% 0.003 100);
+  --line-soft: oklch(93% 0.002 100);
+  --accent: oklch(46% 0.092 188);
+  --accent-ink: oklch(99.2% 0.002 100);
+  --accent-soft: oklch(93% 0.045 190);
+  --gold: oklch(54% 0.095 75);
   --red: #a33a2c;
   --green: #4a7a54;
   --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
