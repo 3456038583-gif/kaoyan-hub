@@ -1,14 +1,19 @@
 {
-  "version": "1.0.7",
-  "build": 8,
-  "date": "2026-11-28",
-  "file": "KaoyanHub-1.0.7-arm64.dmg",
-  "size": 203355028,
+  "version": "1.0.8",
+  "build": 9,
+  "date": "2026-12-05",
+  "file": "KaoyanHub-1.0.8-arm64.dmg",
+  "size": 204058285,
   "minMacOS": "11.0",
   "arch": "arm64",
-  "url": "https://github.com/3456038583-gif/kaoyan-hub/releases/download/v1.0.7/KaoyanHub-1.0.7-arm64.dmg",
-  "page": "https://github.com/3456038583-gif/kaoyan-hub/releases/tag/v1.0.7",
+  "url": "https://github.com/3456038583-gif/kaoyan-hub/releases/download/v1.0.8/KaoyanHub-1.0.8-arm64.dmg",
+  "page": "https://github.com/3456038583-gif/kaoyan-hub/releases/tag/v1.0.8",
   "notes": [
+    {
+      "version": "1.0.8",
+      "date": "2026-12-05",
+      "note": "新增 2027 肖四四套卷、附录分析题背诵（20 题提纲+挖空默写）与时政 17 题专练；新增英语一写作中心（2006–2026 真题+交互模板）与知识库大/小作文冲刺讲义、无剧透练习纸及图片灯箱；首页升级 Hallmark Ink 视觉、6 主题星墨动效背景、24 周学习热力图与每日吉签；数学模拟卷改版为扇形叠纸样式，番茄钟支持 1–360 分钟自定义"
+    },
     {
       "version": "1.0.7",
       "date": "2026-11-28",
@@ -43,11 +48,6 @@
       "version": "1.0.1",
       "date": "2026-11-25",
       "note": "英语速查并入英语真题板块：板块标签置于年份之上，四个板块各配色；试卷 PDF 改为先预览再下载；政治页统一为同一套板块条"
-    },
-    {
-      "version": "1.0.0",
-      "date": "2026-11-25",
-      "note": ""
     }
   ]
 }
