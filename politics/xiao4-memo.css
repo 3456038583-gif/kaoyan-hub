@@ -1,0 +1,499 @@
+/* 肖四附录 · 分析题背诵提纲 & 时政补漏加练包
+   全量复用站点设计变量（--paper / --surface / --ink / --muted / --line / --accent / --accent-soft / --accent-ink），
+   自动兼容 6 套主题（classic / dark / glass / glass-dark / sage / eink）。 */
+
+.xm-wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 26px 20px 84px;
+}
+
+.xm-mast {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 22px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.xm-mast .ex-seal {
+  background: var(--accent);
+  color: var(--accent-ink, #fff);
+  flex: 0 0 auto;
+}
+.xm-mast .ex-seal::after { content: none; }
+.xm-mast-main { flex: 1 1 auto; min-width: 0; }
+.xm-mast-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.xm-pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.xm-pdf-btn:hover {
+  background: var(--accent);
+  color: var(--accent-ink, #fff);
+  border-color: var(--accent);
+}
+
+/* 顶部主切换：附录一 / 附录二 */
+.xm-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.xm-tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+}
+.xm-tab:hover { color: var(--ink); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.xm-tab.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink, #fff);
+}
+.xm-tab-badge {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: inherit;
+  opacity: .88;
+}
+.xm-tab.on .xm-tab-badge {
+  background: color-mix(in srgb, var(--accent-ink, #fff) 18%, transparent);
+  opacity: 1;
+}
+
+/* 进度条 + 工具控制栏 */
+.xm-controls {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.xm-prog-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.xm-prog-text {
+  font-size: 13.5px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.xm-prog-text b {
+  font-family: var(--mono);
+  color: var(--accent);
+}
+.xm-prog-bar {
+  flex: 1 1 160px;
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  overflow: hidden;
+}
+.xm-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  width: 0%;
+  transition: width .25s ease;
+}
+
+.xm-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.xm-filter-lab {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-right: 4px;
+  white-space: nowrap;
+}
+.xm-chip {
+  appearance: none;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .14s;
+}
+.xm-chip:hover { color: var(--ink); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.xm-chip.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink, #fff);
+  font-weight: 600;
+}
+.xm-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--line);
+  margin: 0 4px;
+}
+
+/* 背诵模式分段按钮 */
+.xm-modes {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.xm-mode-btn {
+  appearance: none;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .14s;
+}
+.xm-mode-btn:hover { color: var(--ink); }
+.xm-mode-btn.on {
+  background: var(--accent);
+  color: var(--accent-ink, #fff);
+}
+.xm-mode-hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+/* 提纲卡片 */
+.xm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.xm-empty {
+  text-align: center;
+  padding: 44px 20px;
+  color: var(--muted);
+  font-size: 14.5px;
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+
+.xm-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color .16s;
+}
+.xm-card.done {
+  border-color: color-mix(in srgb, var(--green, #2e6b52) 48%, var(--line));
+}
+.xm-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 13px 18px;
+  background: color-mix(in srgb, var(--accent-soft) 52%, var(--surface));
+  border-bottom: 1px solid var(--line);
+}
+.xm-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.xm-card-badge {
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .01em;
+}
+.xm-subj-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+}
+.xm-card-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.xm-tbtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .14s;
+}
+.xm-tbtn:hover { color: var(--accent); border-color: var(--accent); }
+.xm-tbtn.ok {
+  color: var(--green, #2e6b52);
+  border-color: var(--green, #2e6b52);
+  background: var(--green-soft, #e4efe9);
+}
+.xm-done-btn.is-done {
+  background: var(--green, #2e6b52);
+  border-color: var(--green, #2e6b52);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 小问区块 */
+.xm-sub {
+  border-top: 1px solid var(--line);
+}
+.xm-sub:first-child { border-top: 0; }
+.xm-sub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 18px;
+  background: color-mix(in srgb, var(--ink) 2.5%, var(--paper));
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  user-select: none;
+}
+.xm-sub-head h3 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.xm-sub-toggle {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+.xm-sub.collapsed .xm-sub-body { display: none; }
+.xm-sub.collapsed .xm-sub-head { border-bottom: 0; }
+
+/* 编号要点行（还原原书 ❶ ❷ ❸ 表格节奏） */
+.xm-pt {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  border-top: 1px dashed var(--line);
+}
+.xm-pt:first-child { border-top: 0; }
+.xm-pt-num {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 14px;
+  border-right: 1px dashed var(--line);
+  background: color-mix(in srgb, var(--ink) 1.5%, transparent);
+}
+.xm-pt-num span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink, #fff);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+.xm-pt-text {
+  padding: 12px 18px;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.88;
+  color: var(--ink);
+}
+.xm-pt-text p {
+  margin: 0 0 8px;
+}
+.xm-pt-text p:last-child { margin-bottom: 0; }
+
+/* 关键词高亮 & 挖空模式 */
+.xm-kw {
+  font-weight: 700;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent-soft) 72%, transparent);
+  padding: 0 3px;
+  border-radius: 3px;
+}
+.xm-cloze {
+  display: inline;
+  appearance: none;
+  border: 1px dashed color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: color-mix(in srgb, var(--accent) 16%, var(--paper));
+  color: transparent;
+  font: inherit;
+  font-weight: 700;
+  padding: 0 5px;
+  margin: 0 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.xm-cloze:hover {
+  background: color-mix(in srgb, var(--accent) 26%, var(--paper));
+}
+.xm-cloze.open {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 80%, transparent);
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  user-select: text;
+}
+
+/* 附录二：时政补漏加练包 */
+.xm-supp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin-bottom: 18px;
+}
+.xm-supp-stat {
+  font-size: 14px;
+  color: var(--ink);
+}
+.xm-supp-stat b { font-family: var(--mono); color: var(--accent); }
+.xm-supp-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.xm-note-box {
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--line));
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 6px 0;
+}
+.xm-note-title {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.xm-note-item {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.xm-note-item:first-of-type { margin-top: 0; }
+.xm-note-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  margin-top: 4px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-ink, #fff);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+.xm-note-body {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--ink);
+}
+.xm-note-body p { margin: 0 0 7px; }
+.xm-note-body p:last-child { margin-bottom: 0; }
+
+.xm-supp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 移动端适配 */
+@media (max-width: 640px) {
+  .xm-wrap { padding: 18px 14px 68px; }
+  .xm-mast { gap: 12px; }
+  .xm-card-head { padding: 11px 14px; }
+  .xm-sub-head { padding: 10px 14px; }
+  .xm-pt { grid-template-columns: 30px minmax(0, 1fr); }
+  .xm-pt-num { padding-top: 12px; }
+  .xm-pt-num span { width: 19px; height: 19px; font-size: 11px; }
+  .xm-pt-text { padding: 10px 13px; font-size: 15px; line-height: 1.8; }
+}
