@@ -1,4 +1,4 @@
-/* 考研政治真题 · 逐题练习 */
+/* 考研政治 · 逐题练习 */
 (function () {
   const P = window.__PPAPER__;
   if (!P) return;
@@ -28,23 +28,32 @@
     try { localStorage.setItem(KEY, JSON.stringify({ picks, submitted, t: Date.now() })); } catch (e) {}
   };
 
-  /* 记住上次打开的真题年份（仅限真题，避免肖八 2027 覆盖真题年份） */
+  /* 记住上次打开的真题年份（仅限真题，避免肖八/肖四 2027 覆盖真题年份） */
   const isX8 = String(P.id).indexOf('xiao8-') === 0;
+  const isX4 = String(P.id).indexOf('xiao4-') === 0;
   try {
-    if (!isX8 && /^\d{4}$/.test(String(P.id))) {
+    if (!isX8 && !isX4 && /^\d{4}$/.test(String(P.id))) {
       localStorage.setItem('kaoyanPolitics.position.v1', JSON.stringify({ y: Number(P.id) }));
     }
   } catch (e) { /* 禁用存储时仅本次会话有效 */ }
 
-  /* 肖八：记住上次做的那一套，左侧「肖八模拟」入口下次直接回到那一套 */
+  /* 肖八 / 肖四：记住上次做的那一套，左侧模拟入口下次直接回到那一套 */
   try {
-    const SX = 'kaoyanPolitics.xiao8.v1';
+    const SX8 = 'kaoyanPolitics.xiao8.v1';
     if (isX8) {
-      localStorage.setItem(SX, String(P.id));
+      localStorage.setItem(SX8, String(P.id));
     } else {
-      const last = localStorage.getItem(SX);
-      const a = document.querySelector('.pmodgroup a[href^="/politics/xiao8-"]');
-      if (last && a) a.setAttribute('href', '/politics/' + last);
+      const last8 = localStorage.getItem(SX8);
+      const a8 = document.querySelector('.pmodgroup a[href^="/politics/xiao8-"]');
+      if (last8 && a8) a8.setAttribute('href', '/politics/' + last8);
+    }
+    const SX4 = 'kaoyanPolitics.xiao4.v1';
+    if (isX4) {
+      localStorage.setItem(SX4, String(P.id));
+    } else {
+      const last4 = localStorage.getItem(SX4);
+      const a4 = document.querySelector('.pmodgroup a[href^="/politics/xiao4-"]');
+      if (last4 && a4) a4.setAttribute('href', '/politics/' + last4);
     }
   } catch (e) { /* 忽略 */ }
   const isSub = (n) => !!submitted[n];

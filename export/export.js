@@ -11,20 +11,20 @@
      match：这个键属于哪一块；data：是不是学习记录（false 视为界面偏好） */
   var SECTIONS = [
     {
-      id: 'math', code: '数', label: '数学真题', href: '/math/',
+      id: 'math', code: '数', label: '考研数学', href: '/math/',
       desc: '数一 / 数二 / 数三 逐卷记分、错题本、模拟卷、计时',
       match: function (k) { return k.indexOf('kaoyanMath.') === 0; },
       data: function (k) { return /^kaoyanMath\.(scores|wrong|mocks|timers|yearDone|notes)\.v1$/.test(k); }
     },
     {
-      id: 'exam', code: '英', label: '英语真题', href: '/exam/',
+      id: 'exam', code: '英', label: '考研英语', href: '/exam/',
       desc: '英语一 2006—2026、英语二 2010—2026 的作答与得分',
       match: function (k) { return /^(kaoyan-exam:|kaoyan-exam-sum:|kaoyanExam\.)/.test(k); },
       data: function (k) { return /^(kaoyan-exam:|kaoyan-exam-sum:)/.test(k); }
     },
     {
-      id: 'politics', code: '政', label: '政治真题', href: '/politics/',
-      desc: '2010—2026 真题与肖八的作答、得分、成绩台账',
+      id: 'politics', code: '政', label: '考研政治', href: '/politics/',
+      desc: '2010—2026 真题、肖八与肖四的作答、得分、成绩台账',
       match: function (k) {
         return /^(kaoyan-politics:|kaoyan-politics-sum:|kaoyan-politics-scorelog\.v1|kaoyanPolitics\.)/.test(k);
       },

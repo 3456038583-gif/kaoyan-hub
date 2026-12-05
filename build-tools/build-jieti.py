@@ -445,9 +445,9 @@ def build():
 <nav class="sitebar" aria-label="站点导航">
   <a class="sb-brand" href="/">考研资料总库</a>
   <div class="sb-links">
-    <a href="/math/">数学真题</a>
-    <a href="/exam/">英语真题</a>
-    <a href="/politics/">政治真题</a>
+    <a href="/math/">考研数学</a>
+    <a href="/exam/">考研英语</a>
+    <a href="/politics/">考研政治</a>
     <a href="/english/">英语速查</a>
     <a href="/library/" class="on">知识库</a>
   </div>

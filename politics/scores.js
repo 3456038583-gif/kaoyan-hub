@@ -27,7 +27,7 @@
   for (let y = 2010; y <= 2026; y++) REAL.push({ pid: 'real-' + y, name: y + ' 年', tag: '真题', href: '/politics/' + y });
   const MOCK = [];
   for (let i = 1; i <= 8; i++) MOCK.push({ pid: 'xiao8-' + i, name: '肖八 · 第 ' + i + ' 套', tag: '模拟', href: '/politics/xiao8-' + i });
-  for (let i = 1; i <= 4; i++) MOCK.push({ pid: 'xiao4-' + i, name: '肖四 · 第 ' + i + ' 套', tag: '模拟' });
+  for (let i = 1; i <= 4; i++) MOCK.push({ pid: 'xiao4-' + i, name: '肖四 · 第 ' + i + ' 套', tag: '模拟', href: '/politics/xiao4-' + i });
 
   function cleanLog(l) {
     if (!l || typeof l.p !== 'string' || !l.p) return null;
@@ -182,7 +182,7 @@
     const list = listOf(g);
     let head = '';
     if (g === 'real') head = '<p class="sl-lead">2010–2026 共 17 套真题，做完一套填一次。作文分析题不算在这里，只记选择题 50 分。</p>';
-    else if (g === 'mock') head = '<p class="sl-lead">肖八 8 套、肖四 4 套，按卷记录。肖四目前还没有在线题目，只在这里记分数。</p>';
+    else if (g === 'mock') head = '<p class="sl-lead">肖八 8 套、肖四 4 套，按卷记录；点试卷标题可在线逐题作答。</p>';
     else head = '<p class="sl-lead">自己加的卷子（徐六、腿四、米鹏等）都在这里，删除试卷会连带删掉它的成绩。</p>';
 
     const addForm = g === 'custom'

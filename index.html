@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png">
 <title>考研资料总库</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="考研数学、英语、政治真题与英语词汇、知识库的统一下载与查阅入口；另提供做题记录导出备份与 macOS 桌面版。">
+<meta name="description" content="考研数学、英语、政治真题与模拟卷、红宝书词汇、三科知识库的统一查阅与刷题入口；另提供做题记录导出备份与 macOS 桌面版。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
   }
 })();
 </script>
-<script src="/countdown.js?v=20261203e" defer></script>
+<script src="/countdown.js?v=20261205a" defer></script>
 <script id="ky-theme-init">(function(){try{var t=localStorage.getItem('kaoyan.theme.v1'),f=localStorage.getItem('kaoyan.fontsize.v1'),r=document.documentElement;if(t&&t!=='classic'){r.setAttribute('data-style',t);r.setAttribute('data-theme',(t==='glass'||t==='sage'||t==='eink')?'light':'dark');}if(f&&f!=='md')r.setAttribute('data-fontsize',f);}catch(e){}})();</script>
 </head>
 <body>
@@ -35,9 +35,9 @@
     <a class="brand" href="/" title="回到考研资料总库首页"><img class="brand-ico" src="/img/icons/f/app-48.png" alt="" width="26" height="26"><span>考研资料总库</span></a>
     <a class="ghbtn" href="https://github.com/3456038583-gif/kaoyan-hub" target="_blank" rel="noopener noreferrer" title="GitHub 仓库" aria-label="GitHub 仓库"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
     <nav aria-label="站内导航">
-      <a href="/math/">数学真题</a>
-      <a href="/exam/">英语真题</a>
-      <a href="/politics/">政治真题</a>
+      <a href="/math/">考研数学</a>
+      <a href="/exam/">考研英语</a>
+      <a href="/politics/">考研政治</a>
       <a href="/vocab/">英语词汇</a>
       <a href="/library/">知识库</a>
       <a href="/export/">备份与桌面版</a>
@@ -55,7 +55,7 @@
           <button type="button" class="seal" id="heroSeal" title="点击「研」字印章，抽一支今日上岸签" aria-label="点击研字印章，抽今日上岸签">研</button>
           <h1>考研资料总库</h1>
         </div>
-        <p class="hero-lead">数学、英语、政治历年真题与红宝书词汇、三科知识库，离线做题并与云端同步记录。</p>
+        <p class="hero-lead">考研数学、英语、政治真题与模拟卷、红宝书词汇及三科知识库，离线做题并与云端同步记录。</p>
         <div class="hero-actions">
           <a class="btn btn--primary" id="dsResume" href="/math/?view=mock">刷 61 套模拟卷</a>
           <a class="btn btn--quiet" href="/library/">查阅知识库</a>
@@ -69,7 +69,7 @@
         <div class="dash-strip" id="dashStrip" role="region" aria-label="备考进度看板">
           <div class="dash-metrics">
             <a class="dash-m" href="/math/" title="数学已记分题数">
-              <span class="dash-m-label">数学真题与模拟卷</span>
+              <span class="dash-m-label">考研数学</span>
               <span class="dash-m-sub">2010 至 2026 真题与 61 套模拟</span>
               <span class="dash-m-num"><b id="dsMathQ">0</b> 道已记分</span>
             </a>
@@ -79,13 +79,13 @@
               <span class="dash-m-num"><b id="dsWrong">0</b> 道待清</span>
             </a>
             <a class="dash-m" href="/exam/" title="英语已作答套数">
-              <span class="dash-m-label">英语一、英语二真题</span>
-              <span class="dash-m-sub">38 套真题与一刷二刷速查</span>
+              <span class="dash-m-label">考研英语</span>
+              <span class="dash-m-sub">38 套真题、作文模板与速查</span>
               <span class="dash-m-num"><b id="dsEng">0</b> 套已答</span>
             </a>
             <a class="dash-m" href="/politics/" title="政治已作答套数">
-              <span class="dash-m-label">政治真题与肖八</span>
-              <span class="dash-m-sub">17 年真题与 8 套肖八解析</span>
+              <span class="dash-m-label">考研政治</span>
+              <span class="dash-m-sub">17 年真题、肖八 8 套与肖四 4 套</span>
               <span class="dash-m-num"><b id="dsPol">0</b> 套已答</span>
             </a>
             <a class="dash-m" href="/vocab/" title="红宝书生词本">
@@ -169,7 +169,7 @@
         <a class="card" href="/math/">
           <div class="ctop">
             <img class="cico" src="/img/icons/s/math.png" alt="" width="44" height="44" loading="lazy" decoding="async">
-            <h3>数学真题与模拟卷</h3>
+            <h3>考研数学</h3>
           </div>
           <p>2010 至 2026 年数一、数二、数三真题与 61 套 2027 预测模拟卷（李林、张宇、超越等），逐题 LaTeX 还原、考场沉浸模式、单题笔记与 PDF 翻阅。</p>
           <div class="meta"><span>17 年真题</span><span>61 套模拟卷</span><span>1,342 模拟题</span></div>
@@ -187,10 +187,10 @@
         <a class="card" href="/exam/">
           <div class="ctop">
             <img class="cico" src="/img/icons/s/english-exam.png" alt="" width="44" height="44" loading="lazy" decoding="async">
-            <h3>英语真题</h3>
+            <h3>考研英语</h3>
           </div>
           <p>英语一 2006 至 2026、英语二 2010 至 2026 真题逐题还原，每题标注难度，文章配全文精翻，附原卷解析 PDF；同一板块内含英语一历年大小作文整合与互动模板工作台、一刷二刷速查与成绩记录。</p>
-          <div class="meta"><span>38 套</span><span>含英一作文整合与模板</span><span>一刷二刷速查</span></div>
+          <div class="meta"><span>38 套真题</span><span>英一作文与模板</span><span>一刷二刷速查</span></div>
         </a>
 
         <a class="card" href="/vocab/">
@@ -205,10 +205,10 @@
         <a class="card" href="/politics/">
           <div class="ctop">
             <img class="cico" src="/img/icons/s/politics.png" alt="" width="44" height="44" loading="lazy" decoding="async">
-            <h3>政治真题</h3>
+            <h3>考研政治</h3>
           </div>
-          <p>2010 至 2026 年考研政治真题，单选、多选与材料分析三类题型逐题还原，点选即判、自动算分；另收 2027 肖秀荣八套卷，逐题附官方解析。</p>
-          <div class="meta"><span>17 年与肖八 8 套</span><span>客观题自动判分</span><span>逐题解析</span></div>
+          <p>2010 至 2026 年考研政治真题，单选、多选与材料分析三类题型逐题还原，点选即判、自动算分；另收 2027 肖秀荣八套卷与终极预测四套卷，逐题附官方解析。</p>
+          <div class="meta"><span>17 年真题</span><span>肖八 8 套 · 肖四 4 套</span><span>逐题解析</span></div>
         </a>
 
         <a class="card" href="/export/">
@@ -298,6 +298,7 @@
             <li><a href="/pdfs/politics/27-jieti.pdf">解题手册 PDF</a></li>
             <li><a href="/politics/">2010 至 2026 政治真题</a></li>
             <li><a href="/politics/xiao8-1">2027 肖八模拟卷（8 套）</a></li>
+            <li><a href="/politics/xiao4-1">2027 肖四终极预测（4 套）</a></li>
             <li><a href="/library/#politics">知识库政治分区</a></li>
           </ul>
         </section>
@@ -670,6 +671,6 @@
   }
 })();
 </script>
-<script src="/hero-fx.js?v=20261204a" defer></script>
+<script src="/hero-fx.js?v=20261205a" defer></script>
 </body>
 </html>
