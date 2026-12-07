@@ -35,7 +35,7 @@
       sym: '∫ eˣdx',
       stamp: '上岸',
       href: '/math/?view=mock',
-      cta: '去刷 61 套模拟卷'
+      cta: '去刷 80 套模拟卷'
     },
     {
       no: '第 〇二 签',
