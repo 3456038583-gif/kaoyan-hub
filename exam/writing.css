@@ -497,7 +497,7 @@ body {
   border-radius: 14px;
   overflow: hidden;
   box-shadow: var(--shadow-card);
-  scroll-margin-top: 132px;
+  scroll-margin-top: calc(var(--sb-h, 48px) + var(--pbar-h, 98px) + 14px);
 }
 .y-card.is-adapted {
   border-color: var(--adapt-border);
@@ -894,6 +894,9 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16' fill='none' stroke='%2365716a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 11px center;
+}
+:root[data-theme="dark"] .studio-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16' fill='none' stroke='%23a6b6c8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
 }
 .studio-select:hover { border-color: var(--line-strong); }
 

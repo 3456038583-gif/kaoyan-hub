@@ -950,6 +950,20 @@ h1 {
   align-items: center;
   gap: var(--space-md);
 }
+.card .ctop::after {
+  content: "→";
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--muted);
+  opacity: 0.45;
+  transition: transform 220ms var(--ease-out), color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+}
+.card:hover .ctop::after {
+  transform: translateX(4px);
+  color: var(--accent);
+  opacity: 1;
+}
 
 .cico {
   width: 44px;

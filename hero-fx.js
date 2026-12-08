@@ -902,6 +902,8 @@
     void fortuneBar.offsetWidth;
     fortuneBar.classList.add('pop');
     if (fortuneBtn) fortuneBtn.textContent = '查看今日上岸签';
+    var qEl = document.getElementById('dsQuote');
+    if (qEl) qEl.hidden = true;
   }
 
   function triggerSealEffect(originEl, label) {
