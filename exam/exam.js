@@ -659,7 +659,7 @@
       /* 排序题的方框就是答题卡：提交/显示答案后没填的空直接把正解填进去，答错显示 错→正 */
       const sheet = b.closest('.nt-sheet');
       const showAns = !!sheet && !p && m && (allRevealed || sub) ? m.answer : '';
-      const isWrong = !!(sub && p && m && p !== m.answer);
+      const isWrong = !!((sub || allRevealed) && p && m && p !== m.answer);
       b.classList.toggle('done', !!p && !isWrong);
       b.classList.toggle('mark', isWrong);
       b.classList.toggle('ans', !!showAns);
@@ -684,10 +684,15 @@
     $('#scPct').className = 'sb-pct' + (st.objDone ? (pct >= 60 ? ' good' : ' bad') : '');
     document.body.classList.add('show-score');
     try {
-      localStorage.setItem(
-        'kaoyan-exam-sum:' + P.id,
-        JSON.stringify({ id: P.id, title: P.title, score: st.score, full: objFull, right: st.right, objDone: st.objDone, objTotal: objQTotal, done: st.done, total: objQTotal, t: Date.now() })
-      );
+      const sumKey = 'kaoyan-exam-sum:' + P.id;
+      if (st.done > 0 || st.objDone > 0) {
+        localStorage.setItem(
+          sumKey,
+          JSON.stringify({ id: P.id, title: P.title, score: st.score, full: objFull, right: st.right, objDone: st.objDone, objTotal: objQTotal, done: st.done, total: objQTotal, t: Date.now() })
+        );
+      } else if (localStorage.getItem(sumKey) !== null) {
+        localStorage.removeItem(sumKey);
+      }
     } catch (e) {}
     if (statMask && !statMask.hidden) renderStat();
   }

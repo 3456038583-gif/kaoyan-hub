@@ -230,7 +230,8 @@
   function syncPalette() {
     var root = document.documentElement;
     var cs = getComputedStyle(root);
-    var style = root.getAttribute('data-style') || 'classic';
+    var rawStyle = root.getAttribute('data-style') || '';
+    var style = rawStyle || 'classic';
     var theme = root.getAttribute('data-theme') || '';
     var prefDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     palette.ink = parseColorRGB(cs.getPropertyValue('--ink'), [26, 26, 26]);
@@ -239,7 +240,7 @@
     palette.gold = parseColorRGB(cs.getPropertyValue('--gold'), [176, 126, 48]);
     palette.paper = parseColorRGB(cs.getPropertyValue('--paper'), [252, 251, 248]);
     palette.isEink = style === 'eink';
-    palette.isDark = (style === 'dark' || style === 'glass-dark' || theme === 'dark' || (!style && !theme && prefDark));
+    palette.isDark = (style === 'dark' || style === 'glass-dark' || theme === 'dark' || (!rawStyle && !theme && prefDark));
   }
 
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -250,8 +251,9 @@
     savedPause = localStorage.getItem(PREF_PAUSE_KEY) || '';
   } catch (e) {}
 
+  var initStyle = document.documentElement.getAttribute('data-style') || '';
   var mode = MODES.indexOf(savedMode) >= 0 ? savedMode : 'orbit';
-  var paused = savedPause === '1' || (savedPause === '' && reducedMotion);
+  var paused = savedPause === '1' || (savedPause === '' && (reducedMotion || initStyle === 'eink'));
   var visible = true;
   var interactCount = 0;
 
@@ -324,10 +326,16 @@
     }
   }
 
-  function resize() {
+  var lastResizeW = 0, lastResizeH = 0, resizeTimer = 0;
+  function resize(forceInit) {
     var rect = hero.getBoundingClientRect();
-    W = Math.max(300, Math.round(rect.width));
-    H = Math.max(260, Math.round(rect.height));
+    var nw = Math.max(300, Math.round(rect.width));
+    var nh = Math.max(260, Math.round(rect.height));
+    if (!forceInit && nw === lastResizeW && Math.abs(nh - lastResizeH) < 80) return;
+    lastResizeW = nw;
+    lastResizeH = nh;
+    W = nw;
+    H = nh;
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
@@ -751,9 +759,7 @@
     pointer.down = true;
     // Ignore direct clicks on interactive links/buttons so we don't duplicate actions
     if (ev.target.closest('a, button, input, .hm-cell')) return;
-    if (paused) {
-      setPaused(false);
-    }
+    if (paused) return;
     var bless = mode === 'ink' ? BLESSINGS[Math.floor(Math.random() * BLESSINGS.length)] : '';
     spawnRipple(p.x, p.y, { text: bless });
   });
@@ -778,8 +784,8 @@
     mode = nextMode;
     try { localStorage.setItem(PREF_MODE_KEY, mode); } catch (e) {}
     applyModeUI();
-    if (paused) setPaused(false);
-    spawnRipple(W * 0.28, H * 0.42, { maxR: 170, sparks: 14 });
+    if (paused) renderStaticFrame();
+    else spawnRipple(W * 0.28, H * 0.42, { maxR: 170, sparks: 14 });
   }
 
   var toggleBtn = document.getElementById('heroFxToggle');
@@ -846,6 +852,7 @@
 
   var lastFortuneIdx = -1;
   var currentFortune = null;
+  var currentFortuneDate = '';
   var shakingTimer = 0;
   var toastTimer = 0;
   var lastTriggerEl = null;
@@ -898,16 +905,17 @@
   }
 
   function triggerSealEffect(originEl, label) {
-    if (paused) setPaused(false);
-    var hr = hero.getBoundingClientRect();
-    var ox = W * 0.16, oy = H * 0.34;
-    if (originEl) {
-      var er = originEl.getBoundingClientRect();
-      ox = er.left - hr.left + er.width / 2;
-      oy = er.top - hr.top + er.height / 2;
+    if (!paused) {
+      var hr = hero.getBoundingClientRect();
+      var ox = W * 0.16, oy = H * 0.34;
+      if (originEl) {
+        var er = originEl.getBoundingClientRect();
+        ox = er.left - hr.left + er.width / 2;
+        oy = er.top - hr.top + er.height / 2;
+      }
+      var bless = label || BLESSINGS[Math.floor(Math.random() * BLESSINGS.length)];
+      spawnRipple(ox, oy, { seal: true, tone: 'red', sparks: 20, maxR: 220, text: bless });
     }
-    var bless = label || BLESSINGS[Math.floor(Math.random() * BLESSINGS.length)];
-    spawnRipple(ox, oy, { seal: true, tone: 'red', sparks: 20, maxR: 220, text: bless });
     if (sealBtn) {
       sealBtn.classList.remove('stamped');
       void sealBtn.offsetWidth;
@@ -917,6 +925,7 @@
 
   function renderSlip(f) {
     currentFortune = f;
+    currentFortuneDate = todayIso();
     if (!modal) return;
     if (fmSlipNo) fmSlipNo.textContent = f.no;
     if (fmSlipDate) fmSlipDate.textContent = todayDot();
@@ -1028,6 +1037,11 @@
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
 
+    // 跨午夜 00:00 后自动失效昨日缓存签文，避免旧签配新日期
+    if (currentFortune && currentFortuneDate && currentFortuneDate !== todayIso()) {
+      currentFortune = null;
+      currentFortuneDate = '';
+    }
     if (modeOpt === 'show' && currentFortune) {
       renderSlip(currentFortune);
     } else {
@@ -1043,6 +1057,7 @@
     if (!modal || modal.hidden) return;
     if (shakingTimer) { clearTimeout(shakingTimer); shakingTimer = 0; }
     if (fmShakerWrap) fmShakerWrap.classList.remove('is-shaking');
+    if (fmDrawNow) { fmDrawNow.disabled = false; fmDrawNow.textContent = '摇动签筒'; }
     modal.hidden = true;
     document.body.style.overflow = '';
     if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
@@ -1073,6 +1088,12 @@
   }
 
   function saveFortunePoster() {
+    if (!currentFortune) return;
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    ready.then(renderAndExportPoster).catch(renderAndExportPoster);
+  }
+
+  function renderAndExportPoster() {
     if (!currentFortune) return;
     syncPalette();
     var f = currentFortune;
@@ -1174,9 +1195,13 @@
     c.font = '700 22px ' + serif;
     c.fillText('解  签', Wp / 2, 560);
 
-    // 宜 / 忌 cards
+    // 宜 / 忌 cards (adaptive height to prevent 3-line overflow)
     var drawYj = function (y, tag, text, toneRgb) {
-      var bx = 96, bw = Wp - 192, bh = 128;
+      var bx = 96, bw = Wp - 192;
+      c.font = '500 26px ' + sans;
+      var lines = wrapCanvasText(c, text, bw - 134);
+      var lineH = 36;
+      var bh = Math.max(122, lines.length * lineH + 46);
       c.fillStyle = rgba(toneRgb, palette.isDark ? 0.14 : 0.08);
       c.fillRect(bx, y, bw, bh);
       c.strokeStyle = rgba(toneRgb, 0.34);
@@ -1184,32 +1209,33 @@
       c.strokeRect(bx, y, bw, bh);
 
       c.fillStyle = rgba(toneRgb, 1);
-      c.fillRect(bx + 26, y + 36, 56, 56);
+      c.fillRect(bx + 26, y + (bh - 56) / 2, 56, 56);
       c.fillStyle = bg;
       c.font = '700 30px ' + serif;
       c.textAlign = 'center';
       c.textBaseline = 'middle';
-      c.fillText(tag, bx + 54, y + 65);
+      c.fillText(tag, bx + 54, y + bh / 2 + 1);
 
       c.fillStyle = ink;
       c.font = '500 26px ' + sans;
       c.textAlign = 'left';
       c.textBaseline = 'top';
-      var lines = wrapCanvasText(c, text, bw - 134);
-      var startY = lines.length === 1 ? y + 49 : y + 31;
+      var totalH = lines.length * lineH - 8;
+      var startY = y + (bh - totalH) / 2;
       for (var li = 0; li < lines.length; li++) {
-        c.fillText(lines[li], bx + 106, startY + li * 36);
+        c.fillText(lines[li], bx + 106, startY + li * lineH);
       }
+      return y + bh;
     };
-    drawYj(612, '宜', f.yi, palette.accent);
-    drawYj(766, '忌', f.ji, palette.red);
+    var yAfterYi = drawYj(604, '宜', f.yi, palette.accent);
+    var yAfterJi = drawYj(yAfterYi + 22, '忌', f.ji, palette.red);
 
     // Meta line
     c.fillStyle = muted;
     c.font = '600 23px ' + sans;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.fillText('幸运科：' + f.subj + '   ·   吉时：' + f.slot + '   ·   幸运符：' + f.sym, Wp / 2, 956);
+    c.fillText('幸运科：' + f.subj + '   ·   吉时：' + f.slot + '   ·   幸运符：' + f.sym, Wp / 2, Math.max(948, yAfterJi + 54));
 
     // Footer + vermilion seal
     c.strokeStyle = line;
@@ -1244,14 +1270,32 @@
     c.fillText(f.stamp || '上岸', 0, 2);
     c.restore();
 
-    try {
+    var fileName = '考研上岸签-' + f.rank + '-' + todayIso().replace(/-/g, '') + '.png';
+    var downloadBlobOrUrl = function (href, revokeAfter) {
+      var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent);
+      if (isIOS) {
+        window.open(href, '_blank', 'noopener');
+        showFmToast('已在新标签打开签图，长按图片即可保存');
+        return;
+      }
       var a = document.createElement('a');
-      a.download = '考研上岸签-' + f.rank + '-' + todayIso().replace(/-/g, '') + '.png';
-      a.href = cvs.toDataURL('image/png');
+      a.download = fileName;
+      a.href = href;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      if (revokeAfter) setTimeout(function () { URL.revokeObjectURL(href); }, 5000);
       showFmToast('签图已保存为 PNG');
+    };
+    try {
+      if (cvs.toBlob) {
+        cvs.toBlob(function (blob) {
+          if (!blob) { downloadBlobOrUrl(cvs.toDataURL('image/png'), false); return; }
+          downloadBlobOrUrl(URL.createObjectURL(blob), true);
+        }, 'image/png');
+      } else {
+        downloadBlobOrUrl(cvs.toDataURL('image/png'), false);
+      }
     } catch (e) {
       showFmToast('保存失败，请截图留念');
     }
@@ -1285,6 +1329,7 @@
   if (savedTodayIdx >= 0) {
     lastFortuneIdx = savedTodayIdx;
     currentFortune = FORTUNES[savedTodayIdx];
+    currentFortuneDate = todayIso();
     updateHeroFortuneBar(currentFortune);
   }
 
@@ -1367,6 +1412,11 @@
   // Adapt immediately whenever user switches any of the 6 themes
   var mo = new MutationObserver(function () {
     syncPalette();
+    if (palette.isEink && !paused && savedPause !== '0') {
+      paused = true;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      applyPauseUI();
+    }
     if (paused) renderStaticFrame();
   });
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-style', 'data-theme'] });
@@ -1376,11 +1426,14 @@
     if (dm.addEventListener) dm.addEventListener('change', function () { syncPalette(); if (paused) renderStaticFrame(); });
   }
 
-  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { resize(false); }, 150);
+  }, { passive: true });
 
   syncPalette();
   applyModeUI();
   applyPauseUI();
-  resize();
+  resize(true);
   startLoop();
 })();

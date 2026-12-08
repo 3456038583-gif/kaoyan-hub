@@ -54,7 +54,8 @@
     qFilter: 0,      // 0 | 34..38
     setFilter: 0,    // 0 | 1..4
     onlyUndone: false,
-    mode: 'read'     // 'read' | 'cloze' | 'hide'
+    mode: 'read',    // 'read' | 'cloze' | 'hide'
+    suppRevealAll: false
   };
 
   const outline = D.outline || [];
@@ -237,6 +238,7 @@
     const multi = q.kind === 'multi';
     const pick = suppStore.picks[q.n] || '';
     const sub = !!suppStore.submitted[q.n];
+    const rev = sub || !!state.suppRevealAll;
     const ans = sortPick(q.answer);
     const isOk = sub && pick && sortPick(pick) === ans;
 
@@ -245,11 +247,11 @@
       const chosen = pick.indexOf(k) >= 0;
       const inAns = ans.indexOf(k) >= 0;
       const cls = ['opt'];
-      if (chosen) cls.push('chosen');
-      if (sub) {
+      if (chosen && !rev) cls.push('pick');
+      if (rev) {
         if (chosen && inAns) cls.push('right');
         else if (chosen && !inAns) cls.push('wrong');
-        else if (!chosen && inAns) cls.push('miss');
+        else if (!chosen && inAns) cls.push(sub ? 'miss' : 'right');
       }
       return `<button type="button" class="${cls.join(' ')}" data-n="${q.n}" data-k="${k}"${sub ? ' disabled' : ''}>
         <span class="k">${k}</span><span class="t">${esc(txt)}</span>
@@ -261,17 +263,19 @@
       verdict = isOk
         ? '<span class="q-verdict ok">✓ 回答正确</span>'
         : `<span class="q-verdict bad">✗ 正确答案 <b>${esc(ans)}</b></span>`;
+    } else if (state.suppRevealAll) {
+      verdict = `<span class="q-verdict">参考答案 <b>${esc(ans)}</b>（预览模式，未计入作答）</span>`;
     }
 
-    return `<div class="q${multi ? ' q-multi' : ''}${pick ? ' has-pick' : ''}${sub ? (isOk ? ' ok' : ' bad') : ''}" data-n="${q.n}" id="sq-${q.n}">
+    return `<div class="q${multi ? ' q-multi' : ''}${pick ? ' has-pick' : ''}${rev ? ' revealed' : ''}${sub ? (isOk ? ' ok submitted' : ' bad submitted') : ''}" data-n="${q.n}" id="sq-${q.n}">
       <div class="q-top">
         <span class="q-num">${q.n}</span>
         <span class="q-tag">${multi ? '多选' : '单选'}</span>
-        ${sub ? `<span class="q-ansval">答案 <b>${esc(ans)}</b></span>` : ''}
+        ${rev ? `<span class="q-ansval">答案 <b>${esc(ans)}</b></span>` : ''}
       </div>
       <p class="q-stem">${esc(q.stem)}</p>
       <div class="opts">${opts}</div>
-      ${sub && q.ana ? `<div class="q-ana" style="display:block"><b>简析</b>${esc(q.ana)}</div>` : ''}
+      ${rev && q.ana ? `<div class="q-ana" style="display:block"><b>简析</b>${esc(q.ana)}</div>` : ''}
       <div class="q-foot">
         <button class="q-submit" type="button" data-sub="${q.n}" ${!pick || sub ? 'disabled' : ''}>${sub ? '已提交' : '提交'}</button>
         <button class="q-redo" type="button" data-redo="${q.n}" ${sub ? '' : 'hidden'}>重做</button>
@@ -303,7 +307,7 @@
         </div>
         <div class="xm-supp-acts">
           <button type="button" class="xm-tbtn" id="xmSuppSubAll">提交全部已选题</button>
-          <button type="button" class="xm-tbtn" id="xmSuppShowAll">显示全部答案</button>
+          <button type="button" class="xm-tbtn${state.suppRevealAll ? ' on' : ''}" id="xmSuppShowAll">${state.suppRevealAll ? '隐藏全部答案' : '显示全部答案'}</button>
           <button type="button" class="xm-tbtn" id="xmSuppReset">清空重做</button>
         </div>
       </div>
@@ -446,20 +450,25 @@
       return;
     }
     if (e.target.closest('#xmSuppShowAll')) {
-      (supp.questions || []).forEach((q) => {
-        if (!suppStore.picks[q.n]) suppStore.picks[q.n] = q.answer;
-        suppStore.submitted[q.n] = 1;
-      });
-      saveSupp();
+      state.suppRevealAll = !state.suppRevealAll;
       renderSupp();
       return;
     }
     if (e.target.closest('#xmSuppReset')) {
       if (!window.confirm('清空全部 17 道时政补漏加练题的作答记录？')) return;
       suppStore = { picks: {}, submitted: {} };
+      state.suppRevealAll = false;
       saveSupp();
       renderSupp();
       return;
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const nextTab = location.hash === '#supp' ? 'supp' : 'outline';
+    if (nextTab !== state.tab) {
+      state.tab = nextTab;
+      if (typeof render === 'function') render();
     }
   });
 

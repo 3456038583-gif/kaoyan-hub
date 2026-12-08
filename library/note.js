@@ -345,6 +345,7 @@
         });
         clrBtn.addEventListener('click', () => {
           if (!ta.value) return;
+          if (!window.confirm('确认清空当前这篇作文练习的已写内容？此操作不可撤销。')) return;
           ta.value = '';
           delete store[id];
           saveStore();

@@ -18,13 +18,13 @@
     },
     {
       id: 'exam', code: '英', label: '考研英语', href: '/exam/',
-      desc: '英语一 2006—2026、英语二 2010—2026 的作答与得分',
-      match: function (k) { return /^(kaoyan-exam:|kaoyan-exam-sum:|kaoyanExam\.)/.test(k); },
-      data: function (k) { return /^(kaoyan-exam:|kaoyan-exam-sum:)/.test(k); }
+      desc: '英语一 2006—2026、英语二 2010—2026 的作答、得分与写作练习',
+      match: function (k) { return /^(kaoyan-exam:|kaoyan-exam-sum:|kaoyanExam\.|kaoyan-writing\.v1$)/.test(k); },
+      data: function (k) { return /^(kaoyan-exam:|kaoyan-exam-sum:|kaoyan-writing\.v1$)/.test(k); }
     },
     {
       id: 'politics', code: '政', label: '考研政治', href: '/politics/',
-      desc: '2010—2026 真题、肖八与肖四的作答、得分、成绩台账',
+      desc: '2010—2026 真题、肖八、肖四与背诵提纲/时政补漏作答、成绩台账',
       match: function (k) {
         return /^(kaoyan-politics:|kaoyan-politics-sum:|kaoyan-politics-scorelog\.v1|kaoyanPolitics\.)/.test(k);
       },
@@ -36,7 +36,7 @@
       id: 'english', code: '速', label: '英语一刷 / 二刷', href: '/exam/',
       desc: '一刷 / 二刷的完形、阅读、新题型得分与计时',
       match: function (k) {
-        return /^(kaoyan-eng1-|kaoyanEnglish\.|kaoyan-set$|kaoyan-y1-year$|kaoyan-y2-year$)/.test(k);
+        return /^(kaoyan-eng1-|kaoyanEnglish\.|kaoyan-set$|kaoyan-[ry][12]-year$)/.test(k);
       },
       data: function (k) {
         return /^(kaoyan-eng1-scores-v1|kaoyan-eng1-timers-v1|kaoyanEnglish\.yearDone\.v1)$/.test(k);
@@ -46,12 +46,12 @@
       id: 'vocab', code: '词', label: '英语词汇', href: '/vocab/',
       desc: '红宝书生词本、已掌握词汇、艾宾浩斯复习进度与计划',
       match: function (k) { return k.indexOf('kaoyan-vocab.') === 0; },
-      data: function (k) { return /^kaoyan-vocab\.(star|known|srs|plan)\.v1$/.test(k); }
+      data: function (k) { return /^kaoyan-vocab\.(star|known|srs|plan|days|perf)\.v[12]$/.test(k); }
     },
     {
       id: 'library', code: '库', label: '知识库', href: '/library/',
-      desc: '解题手册作答、判断题卡片自测进度',
-      match: function (k) { return k.indexOf('kaoyan-jieti-') === 0; },
+      desc: '解题手册作答、判断题卡片自测、英语作文空白卷练习',
+      match: function (k) { return k.indexOf('kaoyan-jieti-') === 0 || k === 'kaoyan.essay.blank.v1'; },
       data: function (k) { return k !== 'kaoyan-jieti-nav.v1'; }
     },
     {
@@ -69,11 +69,14 @@
     if (!k || k.indexOf('kaoyan') !== 0) return true;
     if (/[\x00-\x1f\x7f]/.test(k)) return true;
     if (k.indexOf('kaoyanSync.') === 0) return true;
-    if (k === 'kaoyan.polPet.pos.v1' || k === 'kaoyan.sync.banner' || k === 'kaoyanMath.scoreVer') return true;
+    if (k === 'kaoyan.polPet.pos.v1' || k === 'kaoyan.sync.banner' || k === 'kaoyanEng.sync.banner' || k === 'kaoyanMath.scoreVer') return true;
     return false;
   }
   function isGlobalPrefKey(k) {
-    return /^kaoyan\.(theme|fontsize|focus)\.v1$/.test(k);
+    return /^kaoyan\.(theme|fontsize|focus|fortune)\.v1$/.test(k)
+      || k === 'kaoyan.lib.widths.v1'
+      || k === 'kaoyan.polPet.fold.v1'
+      || k.indexOf('kaoyan.herofx.') === 0;
   }
 
   /* ───────────────── 小工具 ───────────────── */
@@ -225,15 +228,26 @@
         if (k.indexOf('kaoyan-exam:') === 0) set[k.slice('kaoyan-exam:'.length)] = 1;
         else if (k.indexOf('kaoyan-exam-sum:') === 0) set[k.slice('kaoyan-exam-sum:'.length)] = 1;
       });
-      return Object.keys(set).length;
+      n = Object.keys(set).length;
+      var wr = keys['kaoyan-writing.v1'];
+      if (isObj(wr)) {
+        n += Array.isArray(wr.drafts) ? wr.drafts.length : 0;
+        n += countKeys(wr.done);
+      }
+      return n;
     }
     if (id === 'politics') {
       var set2 = {};
       Object.keys(keys).forEach(function (k) {
+        if (k === 'kaoyan-politics:xiao4-memo.v1' || k === 'kaoyan-politics:xiao4-supp.v1') return;
         if (k.indexOf('kaoyan-politics:') === 0) set2[k.slice('kaoyan-politics:'.length)] = 1;
         else if (k.indexOf('kaoyan-politics-sum:') === 0) set2[k.slice('kaoyan-politics-sum:'.length)] = 1;
       });
       n = Object.keys(set2).length;
+      var xm = keys['kaoyan-politics:xiao4-memo.v1'];
+      if (isObj(xm) && isObj(xm.done)) n += countKeys(xm.done);
+      var xs = keys['kaoyan-politics:xiao4-supp.v1'];
+      if (isObj(xs) && isObj(xs.picks)) n += countKeys(xs.picks);
       var sl = keys['kaoyan-politics-scorelog.v1'];
       if (isObj(sl)) {
         n += Array.isArray(sl.logs) ? sl.logs.length : 0;
@@ -253,14 +267,16 @@
     if (id === 'vocab') {
       n += countKeys(keys['kaoyan-vocab.star.v1']);
       n += countKeys(keys['kaoyan-vocab.known.v1']);
-      n += countKeys(keys['kaoyan-vocab.srs.v1']);
-      if (isObj(keys['kaoyan-vocab.plan.v1'])) n += 1;
+      n += countKeys(keys['kaoyan-vocab.srs.v2'] || keys['kaoyan-vocab.srs.v1']);
+      n += countKeys(keys['kaoyan-vocab.days.v2']);
+      if (isObj(keys['kaoyan-vocab.plan.v2']) || isObj(keys['kaoyan-vocab.plan.v1'])) n += 1;
       return n;
     }
     if (id === 'library') {
       n += countKeys(keys['kaoyan-jieti-tfcard.v1']);
       n += countKeys(keys['kaoyan-jieti-ans.v1']);
       n += countKeys(keys['kaoyan-jieti-ans.v1:tf']);
+      n += countKeys(keys['kaoyan.essay.blank.v1']);
       return n;
     }
     if (id === 'checkin') {
@@ -488,16 +504,34 @@
       var v = keys[k];
       if (!isObj(v) || !v.id) return;
       rows.push(['政治真题', '真题', v.title || (v.year ? v.year + ' 年' : v.id), v.score, v.full,
-        v.right, v.objDone, v.total, '', fmtD(v.t), '']);
+        v.right, v.objDone, v.objTotal || 33, '', fmtD(v.t), '']);
     });
     Object.keys(keys).forEach(function (k) {
       if (k.indexOf('kaoyan-politics:') !== 0) return;
+      if (k === 'kaoyan-politics:xiao4-memo.v1') {
+        var vm = keys[k];
+        if (isObj(vm) && isObj(vm.done)) {
+          var doneN = Object.keys(vm.done).filter(function (id2) { return vm.done[id2]; }).length;
+          if (doneN) rows.push(['政治真题', '肖四大题背诵', '20 题背诵提纲', '', '', '', doneN, 20, '', fmtD(vm.t), '已标记背诵']);
+        }
+        return;
+      }
+      if (k === 'kaoyan-politics:xiao4-supp.v1') {
+        var vs = keys[k];
+        if (isObj(vs) && isObj(vs.picks)) {
+          var pickN = Object.keys(vs.picks).length;
+          var subN = isObj(vs.submitted) ? Object.keys(vs.submitted).length : 0;
+          if (pickN || subN) rows.push(['政治真题', '肖四时政补漏', '17 题加练包', '', '', '', pickN, 17, '', fmtD(vs.t), '已提交 ' + subN + ' 题']);
+        }
+        return;
+      }
       var id = k.slice('kaoyan-politics:'.length);
       if (keys['kaoyan-politics-sum:' + id]) return;
       var v = keys[k];
       if (!isObj(v)) return;
       var picks = isObj(v.picks) ? v.picks : {};
       var subs = isObj(v.submittedSec) ? v.submittedSec : {};
+      if (!Object.keys(picks).length && !Object.keys(subs).length) return;
       rows.push(['政治真题', '真题 · 未提交', id, '', '', '', Object.keys(picks).length, '',
         '', fmtD(v.t), Object.keys(subs).length + ' 个部分已提交']);
     });
@@ -590,6 +624,15 @@
           '第 ' + no + ' 题', '', '', '', '', '', '', '', r.ok ? '答对' : '答错']);
       });
     });
+    var eb = keys['kaoyan.essay.blank.v1'];
+    if (isObj(eb)) {
+      Object.keys(eb).sort().forEach(function (id) {
+        var txt = String(eb[id] || '').trim();
+        if (!txt) return;
+        var wc = txt.split(/\s+/).filter(Boolean).length;
+        rows.push(['知识库', '作文空白卷', id, '', '', '', wc, '', '', '', wc + ' 词']);
+      });
+    }
     return rows;
   }
 
@@ -609,7 +652,7 @@
         rows.push(['英语词汇', '已掌握', w, '', '', '', '', '', '', '', '已标记']);
       });
     }
-    var srs = keys['kaoyan-vocab.srs.v1'];
+    var srs = keys['kaoyan-vocab.srs.v2'] || keys['kaoyan-vocab.srs.v1'];
     if (isObj(srs)) {
       Object.keys(srs).sort().forEach(function (w) {
         var s = srs[w];
@@ -831,36 +874,41 @@
     var res = { added: 0, merged: 0, replaced: 0, kept: 0, failed: 0 };
     var sections = pack.sections || {};
 
-    Object.keys(sections).forEach(function (sid) {
-      var box = sections[sid];
-      var keys = (box && box.keys) || {};
-      Object.keys(keys).forEach(function (k) {
-        if (isIgnoredKey(k)) { res.failed++; return; }
-        var incoming = keys[k];
-        if (incoming === undefined || incoming === null) return;
-        var cur = readKey(k);
+    window.__kySyncApplying = true;
+    try {
+      Object.keys(sections).forEach(function (sid) {
+        var box = sections[sid];
+        var keys = (box && box.keys) || {};
+        Object.keys(keys).forEach(function (k) {
+          if (isIgnoredKey(k)) { res.failed++; return; }
+          var incoming = keys[k];
+          if (incoming === undefined || incoming === null) return;
+          var cur = readKey(k);
 
-        try {
-          if (mode === 'replace') {
-            localStorage.setItem(k, serializeStorageValue(incoming));
-            res.replaced++;
-            return;
+          try {
+            if (mode === 'replace') {
+              localStorage.setItem(k, serializeStorageValue(incoming));
+              res.replaced++;
+              return;
+            }
+            if (cur === undefined) {
+              localStorage.setItem(k, serializeStorageValue(incoming));
+              res.added++;
+              return;
+            }
+            var merged = TIMER_KEYS[k] ? mergeTimers(cur, incoming) : deepMerge(cur, incoming);
+            var before = serializeStorageValue(cur), after = serializeStorageValue(merged);
+            localStorage.setItem(k, after);
+            if (before === after) res.kept++;
+            else res.merged++;
+          } catch (e) {
+            res.failed++;
           }
-          if (cur === undefined) {
-            localStorage.setItem(k, serializeStorageValue(incoming));
-            res.added++;
-            return;
-          }
-          var merged = TIMER_KEYS[k] ? mergeTimers(cur, incoming) : deepMerge(cur, incoming);
-          var before = serializeStorageValue(cur), after = serializeStorageValue(merged);
-          localStorage.setItem(k, after);
-          if (before === after) res.kept++;
-          else res.merged++;
-        } catch (e) {
-          res.failed++;
-        }
+        });
       });
-    });
+    } finally {
+      window.__kySyncApplying = false;
+    }
     try {
       if (window.__kyApplyTheme && localStorage.getItem('kaoyan.theme.v1')) {
         window.__kyApplyTheme(localStorage.getItem('kaoyan.theme.v1'), { silent: true });

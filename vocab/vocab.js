@@ -516,7 +516,7 @@
   function todayQuota() { return Math.max(0, plan.size - dayLog(today()).new); }
   function dueTomorrow() {
     var t = addDays(today(), 1);
-    return ROWS.filter(function (r) { var s = srs[r[0]]; return s && s.d <= t; }).length;
+    return ROWS.filter(function (r) { var s = srs[r[0]]; return s && s.d <= t && !known[r[0]]; }).length;
   }
   function planStats(all) {
     var due = duePool(all).length;
@@ -1067,7 +1067,9 @@
         if (e.key === 'Escape') { closeStudy(); return; }
         if ($('#vsMain').hidden) return;          // 计划页 / 完成页不响应背诵快捷键
         var lk = e.key.toLowerCase();
-        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!S.reveal) reveal(); }
+        if (e.key === ' ' || e.key === 'Enter') {
+          if (!S.reveal) { e.preventDefault(); reveal(); }
+        }
         else if (lk === 'r' || lk === 'p') {
           var playBtn = $('#vsCard [data-play]');
           if (playBtn) { e.preventDefault(); play(playBtn.dataset.play, playBtn); }

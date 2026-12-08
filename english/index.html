@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#0d2a4a">
 <title>英一两刷答案速查</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
@@ -3393,7 +3392,7 @@ window.addEventListener("resize", () => {
 const MIG_VERSION = 1;
 const MIG_BANNER = "kaoyanEng.sync.banner";
 const MIG_HUB = new URLSearchParams(location.search).get("hub") || "https://kaoyan.feikntn111.com/english/";
-const MIG_KEYS = [SCORE_KEY, ENG_DONE_KEY, "kaoyan-set", "kaoyan-y1-year", "kaoyan-y2-year"];
+const MIG_KEYS = [SCORE_KEY, ENG_DONE_KEY, "kaoyan-set", "kaoyan-r1-year", "kaoyan-r2-year"];
 
 const migB64 = str => {
   const bytes = new TextEncoder().encode(str);
@@ -3451,9 +3450,10 @@ function migApply(pack) {
   let scores = 0;
   let prefs = 0;
   try { if (data[SCORE_KEY]) scores = migMergeScores(JSON.parse(data[SCORE_KEY])); } catch (e) { /* 跳过坏数据 */ }
-  for (const k of ["kaoyan-y1-year", "kaoyan-y2-year"]) {
+  for (const k of ["kaoyan-r1-year", "kaoyan-r2-year", "kaoyan-y1-year", "kaoyan-y2-year"]) {
     const v = data[k];
-    if (typeof v === "string" && !localStorage.getItem(k)) { localStorage.setItem(k, v); prefs++; }
+    const dest = k.replace("kaoyan-y", "kaoyan-r");
+    if (typeof v === "string" && !localStorage.getItem(dest)) { localStorage.setItem(dest, v); prefs++; }
   }
   try {
     const incoming = data[ENG_DONE_KEY] ? JSON.parse(data[ENG_DONE_KEY]) : null;

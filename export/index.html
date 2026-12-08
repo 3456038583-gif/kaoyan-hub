@@ -240,7 +240,7 @@
       var cmd = (document.getElementById('xattrCmd') || {}).textContent || 'xattr -dr com.apple.quarantine /Applications/KaoyanHub.app';
       function ok() {
         copyXattr.textContent = '已复制 ✓';
-        if (window.__kyToast) window.__kyToast('已复制终端命令', 'ok');
+        if (window.__kyToast) window.__kyToast('已复制终端命令');
         setTimeout(function () { copyXattr.textContent = '复制命令'; }, 2200);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {

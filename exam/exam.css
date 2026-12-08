@@ -360,6 +360,7 @@ body.show-zh .passage .zh,
 }
 .q-ansval b { font-weight: 600; }
 .q.revealed .q-ansval,
+.q.submitted .q-ansval,
 body.show-ans .q-ansval { display: inline-block; }
 .q-stem { margin: 0 0 9px; font-family: var(--en); font-size: 15.5px; line-height: 1.62; }
 
@@ -369,6 +370,7 @@ body.show-ans .q-ansval { display: inline-block; }
 .opts.letter-opts .opt .k { margin-right: 0; }
 .opt {
   display: flex; gap: 9px; align-items: flex-start;
+  width: 100%; border: 0; background: transparent; color: inherit; text-align: left;
   padding: 4px 7px; border-radius: 3px; cursor: pointer;
   font-family: var(--en); font-size: 15px; line-height: 1.55;
   transition: background .14s;
@@ -380,12 +382,14 @@ body.show-ans .q-ansval { display: inline-block; }
   width: 1.55em; height: 1.55em; display: grid; place-items: center;
   border-radius: 50%; margin-top: .12em;
 }
-.opt.pick { background: var(--accent-soft); }
-.opt.pick .k { color: var(--accent-ink, #fff); background: var(--accent); border-color: var(--accent); }
+.opt.pick, .opt.chosen { background: var(--accent-soft); }
+.opt.pick .k, .opt.chosen .k { color: var(--accent-ink, #fff); background: var(--accent); border-color: var(--accent); }
 .opt.right { background: var(--green-soft); }
 .opt.right .k { color: var(--accent-ink, #fff); background: var(--green); border-color: var(--green); }
 .opt.wrong { background: var(--red-soft); }
 .opt.wrong .k { color: var(--accent-ink, #fff); background: var(--red); border-color: var(--red); }
+.opt.miss { background: var(--green-soft); outline: 1px dashed var(--green); }
+.opt.miss .k { color: var(--green); border-color: var(--green); }
 
 .q-ref {
   display: none; margin-top: 9px; padding: 9px 11px;
@@ -396,7 +400,8 @@ body.show-ans .q-ansval { display: inline-block; }
 .q-ref b { font-family: var(--mono); font-size: 11.5px; color: var(--gold); display: block; margin-bottom: 2px; }
 body.show-ans .q-ref,
 body.show-zh .q-ref,
-.q.revealed .q-ref { display: block; }
+.q.revealed .q-ref,
+.q.submitted .q-ref { display: block; }
 
 /* 答案订正说明：只有带 note 字段的题才出现 */
 .q-note {

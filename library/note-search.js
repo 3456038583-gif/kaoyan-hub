@@ -78,6 +78,7 @@
   box.addEventListener('focus', load);
 
   box.addEventListener('keydown', (e) => {
+    if (e.isComposing || e.keyCode === 229) return;
     if (e.key === 'Escape') {
       box.value = '';
       run('');

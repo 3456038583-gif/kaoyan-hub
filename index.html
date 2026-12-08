@@ -399,7 +399,7 @@
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i) || '';
         if (k.indexOf('kaoyan-exam:') === 0 && k.indexOf('summary') < 0) engN++;
-        else if (k.indexOf('kaoyan-politics:') === 0) polN++;
+        else if (k.indexOf('kaoyan-politics:') === 0 && k.indexOf('score') < 0) polN++;
       }
       var vb = jget('kaoyan-vocab.star.v1', null) || jget('kaoyan-vocab-book', null) || jget('kaoyanVocab.book.v1', null) || jget('vocab.favorites', null);
       if (Array.isArray(vb)) vocabN = vb.length;
@@ -415,14 +415,19 @@
     // 继续上次进度
     var pos = jget('kaoyanMath.position.v1', null);
     var resEl = document.getElementById('dsResume');
-    if (resEl && pos && typeof pos === 'object' && pos.view) {
-      var map = { m1: '数一', m2: '数二', m3: '数三', mock: '模拟卷', key: '重点题', supp: '补充真题', wrong: '错题本' };
-      var lbl = map[pos.view] || '数学';
-      var url = '/math/?view=' + encodeURIComponent(pos.view);
-      if (pos.year && pos.view !== 'mock') { url += '&year=' + encodeURIComponent(pos.year); lbl += ' ' + pos.year; }
-      if (pos.paper && pos.view === 'mock') { url += '&paper=' + encodeURIComponent(pos.paper); }
-      resEl.href = url;
-      resEl.textContent = '继续：' + lbl;
+    if (resEl) {
+      if (pos && typeof pos === 'object' && pos.view) {
+        var map = { m1: '数一', m2: '数二', m3: '数三', mock: '模拟卷', key: '重点题', supp: '补充真题', wrong: '错题本' };
+        var lbl = map[pos.view] || '数学';
+        var url = '/math/?view=' + encodeURIComponent(pos.view);
+        if (pos.year && pos.view !== 'mock') { url += '&year=' + encodeURIComponent(pos.year); lbl += ' ' + pos.year; }
+        if (pos.paper && pos.view === 'mock') { url += '&paper=' + encodeURIComponent(pos.paper); }
+        resEl.href = url;
+        resEl.textContent = '继续：' + lbl;
+      } else {
+        resEl.href = '/math/';
+        resEl.textContent = '开始刷真题';
+      }
     }
   }
   renderDash();
@@ -437,7 +442,9 @@
     '公式记在手上，更要记在推导里。',
     '坚持到最后一天的人，已经赢了一半。'
   ];
-  var dayIdx = Math.floor(Date.now() / 86400000) % quotes.length;
+  var nowLocal = new Date();
+  var localDayNum = Math.floor(new Date(nowLocal.getFullYear(), nowLocal.getMonth(), nowLocal.getDate()).getTime() / 86400000);
+  var dayIdx = ((localDayNum % quotes.length) + quotes.length) % quotes.length;
   set('dsQuote', '「' + quotes[dayIdx] + '」');
 
   // 学习热力图（全自动统计：聚合 kaoyan.studylog.v1 每日做题数/有效时长 + 各科真题时间戳与历史打卡）

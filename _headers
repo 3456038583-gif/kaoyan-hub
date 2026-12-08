@@ -1,14 +1,92 @@
-# 原卷 PDF 与 KaTeX 体积大且几乎不变，交给浏览器长期缓存
-# 模拟卷单套 PDF（/pdfs/mock/）文件名不带哈希，重切后要能拿到新版，所以放宽到 7 天
-/pdfs/mock/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
-  X-Robots-Tag: noindex, nofollow
+# 全站基础安全响应头
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
 
+# 公共脚本与样式默认缓存：5 分钟 + 24 小时后台静默更新（置于特例规则之前，便于子规则使用 ! 覆盖）
+/*.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/*.css
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+# 各子模块脚本与样式：缓存 1 小时 + 24 小时后台静默更新
+/exam/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/exam/*.css
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/politics/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/politics/*.css
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/vocab/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/vocab/*.css
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/export/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/export/*.css
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+# 数学 / 英语 / 政治题库数据（含 2.5MB 的 mockdata.js）：缓存 1 天 + 后台静默更新 7 天
+/mockdata.js
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/data*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/meta*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/keymap.js
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/supp.js
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/exam/data/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/politics/data/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# 原卷 PDF 与 KaTeX 体积大且几乎不变，交给浏览器长期缓存
 /pdfs/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
   X-Robots-Tag: noindex, nofollow
 
+# 模拟卷单套 PDF（/pdfs/mock/）文件名不带哈希，重切后要能拿到新版，覆盖上面的 immutable
+/pdfs/mock/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  X-Robots-Tag: noindex, nofollow
+
 /vendor/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 # 题目配图与站点图标
@@ -25,59 +103,6 @@
   Cache-Control: public, max-age=2592000
   X-Robots-Tag: noindex, nofollow
 
-# 数学 / 英语 / 政治题库数据（含 1.9MB 的 mockdata.js）：缓存 1 天 + 后台静默更新 7 天
-/mockdata.js
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/data*.js
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/meta*.js
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/keymap.js
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/supp.js
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/exam/data/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/politics/data/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-# 公共脚本与样式：缓存 5 分钟 + 24 小时后台静默更新（改样式能快速生效）
-/*.js
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-
-/*.css
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-
-/exam/*.js
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-
-/exam/*.css
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-
-/politics/*.js
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-
-/politics/*.css
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-
-/vocab/*.js
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-
-/vocab/*.css
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-
-/export/*.js
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-
-/export/*.css
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-
 # 知识库索引随每次构建变化，短缓存 + SWR
 /library/nav.json
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
@@ -92,4 +117,5 @@
 
 # 词库分片：文件名固定，靠 ?v= 版本号更新
 /vocab/data/*
+  ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800

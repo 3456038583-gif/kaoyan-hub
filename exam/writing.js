@@ -1039,6 +1039,9 @@
         studio.altIdx = { ...(d.altIdx || {}) };
         studio.swaps = { ...(d.swaps || {}) };
         studio.slots = { ...(d.slots || {}) };
+        studio.history = [];
+        studio.future = [];
+        updateUndoBtns();
         renderStudio();
         showToast(`已载入草稿：${d.name}`);
       });
@@ -1119,13 +1122,33 @@
   renderStudio();
   renderCorpus('connectors');
 
-  if (location.hash === '#templates') {
-    switchWorkspace('templates', false);
-  } else if (location.hash === '#charts') {
-    examState.mode = 'charts';
-    $$('#viewModes .w-chip').forEach((b) => b.classList.toggle('on', b.dataset.mode === 'charts'));
-    renderSubFilters();
-    renderYearJump();
-    renderExams();
+  function applyHashRoute() {
+    if (location.hash === '#templates') {
+      switchWorkspace('templates', false);
+    } else if (location.hash === '#charts') {
+      switchWorkspace('exams', false);
+      examState.mode = 'charts';
+      $$('#viewModes .w-chip').forEach((b) => b.classList.toggle('on', b.dataset.mode === 'charts'));
+      renderSubFilters();
+      renderYearJump();
+      renderExams();
+    } else if (location.hash === '' || location.hash === '#exams') {
+      switchWorkspace('exams', false);
+    }
   }
+  applyHashRoute();
+  window.addEventListener('hashchange', applyHashRoute);
+
+  // 工作台撤销/重做快捷键（在文本输入框内让位给浏览器原生撤销）
+  document.addEventListener('keydown', (e) => {
+    if (!(e.metaKey || e.ctrlKey) || e.altKey || e.key.toLowerCase() !== 'z') return;
+    const t = e.target;
+    const tag = (t && t.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || (t && t.isContentEditable)) return;
+    const tplPane = $('#wsTemplates');
+    if (!tplPane || tplPane.hidden) return;
+    e.preventDefault();
+    if (e.shiftKey) $('#btnRedo').click();
+    else $('#btnUndo').click();
+  });
 })();

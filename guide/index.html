@@ -944,13 +944,19 @@ kbd {
       syncThemePills(t);
     });
   });
-  window.addEventListener('ky:theme', function (e) { syncThemePills(e && e.detail && e.detail.theme); });
+  window.addEventListener('ky:theme', function (e) {
+    var t = typeof (e && e.detail) === 'string' ? e.detail : (e && e.detail && e.detail.theme);
+    syncThemePills(t);
+  });
   syncThemePills();
 
   var tryCmd = document.getElementById('tryCmdBtn');
   if (tryCmd) tryCmd.addEventListener('click', function () { if (window.__kyOpenCmd) window.__kyOpenCmd(); });
   var tryFocus = document.getElementById('tryFocusBtn');
-  if (tryFocus) tryFocus.addEventListener('click', function () { if (window.__kyToggleFocus) window.__kyToggleFocus(true); });
+  if (tryFocus) tryFocus.addEventListener('click', function () {
+    if (window.__kyOpenFocus) window.__kyOpenFocus();
+    else if (window.__kyToggleFocus) window.__kyToggleFocus(true);
+  });
 
   // 4. 复制反馈邮箱
   var btn = document.getElementById('copyEmailBtn');
@@ -965,7 +971,7 @@ kbd {
           clearTimeout(tipTimer);
           tipTimer = setTimeout(function () { tip.textContent = ''; }, 3200);
         }
-        if (window.__kyToast) window.__kyToast('已复制反馈邮箱：' + val, 'ok');
+        if (window.__kyToast) window.__kyToast('已复制反馈邮箱：' + val);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(val).then(done).catch(function () { window.prompt('反馈邮箱：', val); });

@@ -425,10 +425,15 @@
     document.body.classList.add('show-score');
     paintFloat(st);
     try {
-      localStorage.setItem(
-        'kaoyan-politics-sum:' + P.id,
-        JSON.stringify({ id: P.id, year: P.year, title: P.title, score: st.score, full: objFull, right: st.right, objDone: st.objDone, done: st.done, total: allQ.length, t: Date.now() })
-      );
+      const sumKey = 'kaoyan-politics-sum:' + P.id;
+      if (st.done > 0 || st.objDone > 0) {
+        localStorage.setItem(
+          sumKey,
+          JSON.stringify({ id: P.id, year: P.year, title: P.title, score: st.score, full: objFull, right: st.right, objDone: st.objDone, objTotal: objQ.length, done: st.done, total: allQ.length, t: Date.now() })
+        );
+      } else if (localStorage.getItem(sumKey) !== null) {
+        localStorage.removeItem(sumKey);
+      }
     } catch (e) {}
     if (statMask && !statMask.hidden) renderStat();
   }

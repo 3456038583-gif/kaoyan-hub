@@ -16,3 +16,4 @@ README.md
 wrangler.jsonc
 /worker
 /migrations
+/build-tools
