@@ -13,10 +13,10 @@
   gap: 26px; align-items: start;
 }
 .op-main { min-width: 0; }
-.op-side { position: sticky; top: 14px; align-self: start; }
+.op-side { position: sticky; top: calc(var(--sb-h, 48px) + 14px); align-self: start; }
 .op-side-in {
-  max-height: calc(100vh - 28px); overflow: auto; overscroll-behavior: contain;
-  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  max-height: calc(100vh - var(--sb-h, 48px) - 28px); overflow: auto; overscroll-behavior: contain;
+  background: var(--surface, #fff); border: 1px solid var(--line); border-radius: 12px;
   padding: 14px 10px 16px;
 }
 .op-side-in::-webkit-scrollbar { width: 6px; }
@@ -71,7 +71,7 @@
 
 /* 文章页（前言 / 注意事项 / 诗词） */
 .op-prose {
-  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface, #fff); border: 1px solid var(--line); border-radius: 12px;
   padding: 26px clamp(18px, 4vw, 44px) 30px; margin: 22px 0;
   font-family: var(--serif);
 }
@@ -100,7 +100,7 @@
 
 /* 目录 */
 .op-toc {
-  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface, #fff); border: 1px solid var(--line); border-radius: 12px;
   padding: 26px clamp(18px, 4vw, 44px) 30px; margin: 22px 0;
 }
 .toc-title { margin: 0 0 26px; font-family: var(--sans); font-size: 12px; font-weight: 500; color: #bd3f3f; letter-spacing: .12em; }
@@ -170,7 +170,7 @@ u { text-underline-offset: 3px; }
     display: inline-flex; align-items: center; gap: 6px;
     margin: 10px 0 0; padding: 7px 14px; cursor: pointer;
     font-family: var(--sans); font-size: 13px; font-weight: 600;
-    color: var(--accent); background: #fff;
+    color: var(--accent); background: var(--surface, #fff);
     border: 1px solid var(--line); border-radius: 7px;
   }
 }

@@ -294,6 +294,7 @@ body.lib-resizing * {
   white-space: pre-wrap;
   word-break: break-word;
 }
+:root[data-theme="dark"] .prose .math-error { color: #d98a7c; background: #3a2622; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .prose .math-error { color: #d98a7c; background: #3a2622; }
 }
@@ -390,7 +391,25 @@ body.lib-resizing * {
 .callout-question { --cc: #a06a1f; --cb: #f6edd9; }
 .callout-warning, .callout-caution, .callout-attention { --cc: #a33a2c; --cb: #f6e6e2; }
 .callout-danger, .callout-failure, .callout-bug { --cc: #a33a2c; --cb: #f6e6e2; }
+:root[data-theme="dark"] .callout { --cc: #95a099; --cb: #1c221e; }
+:root[data-theme="dark"] .callout-tip,
+:root[data-theme="dark"] .callout-success { --cc: #67b98f; --cb: #16281f; }
+:root[data-theme="dark"] .callout-note,
+:root[data-theme="dark"] .callout-info { --cc: #6fa6d6; --cb: #18242f; }
+:root[data-theme="dark"] .callout-abstract,
+:root[data-theme="dark"] .callout-summary { --cc: #74c0b8; --cb: #142825; }
+:root[data-theme="dark"] .callout-quote { --cc: #95a099; --cb: #1c221e; }
+:root[data-theme="dark"] .callout-example { --cc: #c4a3d4; --cb: #241c28; }
+:root[data-theme="dark"] .callout-help,
+:root[data-theme="dark"] .callout-question { --cc: #d7a45b; --cb: #2a2114; }
+:root[data-theme="dark"] .callout-warning,
+:root[data-theme="dark"] .callout-caution,
+:root[data-theme="dark"] .callout-attention,
+:root[data-theme="dark"] .callout-danger,
+:root[data-theme="dark"] .callout-failure,
+:root[data-theme="dark"] .callout-bug { --cc: #e0735f; --cb: #2d1916; }
 @media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .callout { --cc: #95a099; --cb: #1c221e; }
   :root:not([data-theme="light"]) .callout-tip,
   :root:not([data-theme="light"]) .callout-success { --cc: #67b98f; --cb: #16281f; }
   :root:not([data-theme="light"]) .callout-note,

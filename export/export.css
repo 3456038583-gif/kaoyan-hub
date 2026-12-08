@@ -386,18 +386,18 @@ h1 {
   gap: 9px;
   padding: 11px 22px;
   border-radius: 6px;
-  background: #0d2a4a;
-  border: 1px solid #0d2a4a;
-  color: #f7f6ef;
+  background: var(--accent, #0d2a4a);
+  border: 1px solid var(--accent, #0d2a4a);
+  color: var(--accent-ink, #f7f6ef);
   font-size: 14.5px;
   font-weight: 600;
   letter-spacing: .02em;
-  transition: background .16s, transform .16s, box-shadow .16s;
+  transition: filter .16s, transform .16s, box-shadow .16s;
 }
 .dlbtn:hover {
-  background: #17406b;
+  filter: brightness(1.08);
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px -12px rgba(13, 42, 74, .7);
+  box-shadow: 0 10px 22px -12px rgba(13, 42, 74, .55);
 }
 .dlbtn svg { width: 15px; height: 15px; fill: currentColor; }
 .dlbtn[aria-disabled="true"] {
@@ -413,12 +413,8 @@ h1 {
   letter-spacing: .02em;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .dlbtn { background: #1e4a76; border-color: #1e4a76; color: #f2f4f0; }
-  :root:not([data-theme="light"]) .dlbtn:hover { background: #2a5d8f; }
   :root:not([data-theme="light"]) .appicon { filter: drop-shadow(0 14px 26px rgba(0, 0, 0, .5)); }
 }
-:root[data-theme="dark"] .dlbtn { background: #1e4a76; border-color: #1e4a76; color: #f2f4f0; }
-:root[data-theme="dark"] .dlbtn:hover { background: #2a5d8f; }
 :root[data-theme="dark"] .appicon { filter: drop-shadow(0 14px 26px rgba(0, 0, 0, .5)); }
 
 .appfeat {
@@ -561,8 +557,8 @@ footer a:hover { color: var(--accent); }
   z-index: 200;
 }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
-.toast.bad { background: var(--red); color: #fff; }
-.toast.good { background: var(--green); color: #fff; }
+.toast.bad { background: var(--red); color: var(--accent-ink, #fff); }
+.toast.good { background: var(--green); color: var(--accent-ink, #fff); }
 
 /* 恢复确认层 */
 .confirm {

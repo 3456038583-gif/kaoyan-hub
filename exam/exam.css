@@ -719,7 +719,7 @@ body.show-score .scorebar { display: flex; }
 .eb-tab.on {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--accent-ink, #fff);
   font-weight: 600;
 }
 .eb-tabs:empty { display: none; }

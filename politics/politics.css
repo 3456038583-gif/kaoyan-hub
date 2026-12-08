@@ -384,8 +384,8 @@ body.show-ans .q-ana { display: block; }
   background: color-mix(in srgb, var(--ink) 8%, transparent);
   color: var(--muted);
 }
-.sl-tabs button.on .sl-tab-n { color: inherit; background: color-mix(in srgb, #fff 24%, transparent); }
-.sl-tabs button.on .sl-tab-n.all { background: color-mix(in srgb, #fff 40%, transparent); font-weight: 600; }
+.sl-tabs button.on .sl-tab-n { color: inherit; background: color-mix(in srgb, currentColor 18%, transparent); }
+.sl-tabs button.on .sl-tab-n.all { background: color-mix(in srgb, currentColor 28%, transparent); font-weight: 600; }
 .sl-tabs button:hover { color: var(--ink); border-color: var(--accent); }
 .sl-tabs button.on {
   background: var(--accent); border-color: var(--accent);

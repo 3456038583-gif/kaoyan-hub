@@ -84,8 +84,8 @@
   color: #2b6b46; background: #e5f2e9; border-radius: 999px; padding: 1px 9px;
 }
 .tfscore.all { background: #d8eedf; color: #1f5c3c; }
-.quiz-hud .qh-tfc { border-left: 1px solid #e6e2d6; padding-left: 10px; color: #4a544c; }
-.quiz-hud .qh-tfc b { color: #3f6ba8; }
+.quiz-hud .qh-tfc { border-left: 1px solid var(--line, #e6e2d6); padding-left: 10px; color: var(--muted, #4a544c); }
+.quiz-hud .qh-tfc b { color: var(--accent, #3f6ba8); }
 .kcard[data-tf] .khead h4 { flex: 1 1 auto; }
 @media (max-width: 620px) {
   .quiz-hud { gap: 6px; padding: 5px 9px; font-size: 11px; }

@@ -305,7 +305,7 @@
 .xm-done-btn.is-done {
   background: var(--green, #2e6b52);
   border-color: var(--green, #2e6b52);
-  color: #fff;
+  color: var(--accent-ink, #fff);
   font-weight: 600;
 }
 
