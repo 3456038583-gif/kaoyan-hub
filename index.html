@@ -24,7 +24,7 @@
   }
 })();
 </script>
-<script src="/countdown.js?v=20261208d" defer></script>
+<script src="/countdown.js?v=20261209a" defer></script>
 <script id="ky-theme-init">(function(){try{var t=localStorage.getItem('kaoyan.theme.v1'),f=localStorage.getItem('kaoyan.fontsize.v1'),r=document.documentElement;if(t&&t!=='classic'){r.setAttribute('data-style',t);r.setAttribute('data-theme',(t==='glass'||t==='sage'||t==='eink')?'light':'dark');}if(f&&f!=='md')r.setAttribute('data-fontsize',f);}catch(e){}})();</script>
 </head>
 <body>
@@ -417,7 +417,7 @@
     var resEl = document.getElementById('dsResume');
     if (resEl) {
       if (pos && typeof pos === 'object' && pos.view) {
-        var map = { m1: '数一', m2: '数二', m3: '数三', mock: '模拟卷', key: '重点题', supp: '补充真题', wrong: '错题本' };
+        var map = { m1: '数一', m2: '数二', m3: '数三', mock: '模拟卷', key: '重点题', supp: '真题互刷', wrong: '错题本' };
         var lbl = map[pos.view] || '数学';
         var url = '/math/?view=' + encodeURIComponent(pos.view);
         if (pos.year && pos.view !== 'mock') { url += '&year=' + encodeURIComponent(pos.year); lbl += ' ' + pos.year; }
