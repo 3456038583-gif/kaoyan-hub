@@ -1,14 +1,19 @@
 {
-  "version": "1.0.8",
-  "build": 9,
-  "date": "2026-12-05",
-  "file": "KaoyanHub-1.0.8-arm64.dmg",
-  "size": 204058285,
+  "version": "1.0.9",
+  "build": 10,
+  "date": "2026-12-09",
+  "file": "KaoyanHub-1.0.9-arm64.dmg",
+  "size": 204772344,
   "minMacOS": "11.0",
   "arch": "arm64",
-  "url": "https://github.com/3456038583-gif/kaoyan-hub/releases/download/v1.0.8/KaoyanHub-1.0.8-arm64.dmg",
-  "page": "https://github.com/3456038583-gif/kaoyan-hub/releases/tag/v1.0.8",
+  "url": "https://github.com/3456038583-gif/kaoyan-hub/releases/download/v1.0.9/KaoyanHub-1.0.9-arm64.dmg",
+  "page": "https://github.com/3456038583-gif/kaoyan-hub/releases/tag/v1.0.9",
   "notes": [
+    {
+      "version": "1.0.9",
+      "date": "2026-12-09",
+      "note": "数学板块新增崔命卷六（数一/二/三）与张宇八套卷（数二/三）共 80 套模拟卷；新增右下角随屏计时器、题目字号与宽屏铺展调节、吸顶科目下拉选择器，并将「补充真题」更名为「真题互刷」；首页新增仪式感抽签弹窗与海报导出；全站 6 套主题对比度、移动端触控体验与多项细节修复"
+    },
     {
       "version": "1.0.8",
       "date": "2026-12-05",
@@ -43,11 +48,6 @@
       "version": "1.0.2",
       "date": "2026-11-25",
       "note": "数据备份与 macOS 版合并为「备份与桌面版」"
-    },
-    {
-      "version": "1.0.1",
-      "date": "2026-11-25",
-      "note": "英语速查并入英语真题板块：板块标签置于年份之上，四个板块各配色；试卷 PDF 改为先预览再下载；政治页统一为同一套板块条"
     }
   ]
 }
