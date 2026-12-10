@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/site.css?v=20261208a">
 <link rel="stylesheet" href="/exam/shell.css?v=20261205a">
-<link rel="stylesheet" href="/exam/writing.css?v=20261208a">
+<link rel="stylesheet" href="/exam/writing.css?v=20261210b">
 <script src="/countdown.js?v=20261208a" defer></script>
 <script id="ky-theme-init">(function(){try{var t=localStorage.getItem('kaoyan.theme.v1'),f=localStorage.getItem('kaoyan.fontsize.v1'),r=document.documentElement;if(t&&t!=='classic'){r.setAttribute('data-style',t);r.setAttribute('data-theme',(t==='glass'||t==='sage'||t==='eink')?'light':'dark');}if(f&&f!=='md')r.setAttribute('data-fontsize',f);}catch(e){}})();</script>
 <link rel="stylesheet" href="/theme.css?v=20261208a">
@@ -54,7 +54,7 @@
           历年真题整合 <span class="badge-n">21年 + 3篇图表改编</span>
         </button>
         <button type="button" class="wtab" id="tabTemplates" role="tab" aria-selected="false" data-ws="templates">
-          互动模板工作台 <span class="badge-n">17 套</span>
+          互动模板工作台 <span class="badge-n">三段去重拼装</span>
         </button>
       </div>
       <div class="wbar-meta">
@@ -124,8 +124,23 @@
           <option value="big">大作文（Part B · 20 分）</option>
           <option value="small">小作文（Part A · 10 分）</option>
         </select>
-        <select class="studio-select" id="selTpl" aria-label="选择模板类型"></select>
-        <select class="studio-select" id="selVar" aria-label="选择细分写法"></select>
+
+        <div class="studio-field">
+          <label class="studio-field-label" for="selP1" id="lblP1"><span class="p-badge p1">第一段</span> 描图 / 图表</label>
+          <select class="studio-select" id="selP1" aria-label="选择第一段模板"></select>
+        </div>
+        <div class="studio-field">
+          <label class="studio-field-label" for="selP2" id="lblP2"><span class="p-badge p2">第二段</span> 论证 / 原因 / 危害</label>
+          <select class="studio-select" id="selP2" aria-label="选择第二段模板"></select>
+        </div>
+        <div class="studio-field">
+          <label class="studio-field-label" for="selP3" id="lblP3"><span class="p-badge p3">第三段</span> 总结 / 措施 / 展望</label>
+          <select class="studio-select" id="selP3" aria-label="选择第三段模板"></select>
+        </div>
+        <div class="studio-field studio-preset-field">
+          <label class="studio-field-label" for="selPreset">真题快捷组合预设（可选）</label>
+          <select class="studio-select is-soft" id="selPreset" aria-label="选择真题快捷组合预设"></select>
+        </div>
 
         <div class="studio-iconbar">
           <button type="button" class="icon-btn" id="btnFillDemo" title="一键填入真题示例">
@@ -167,6 +182,10 @@
               <span class="studio-wc" id="studioWc">目标 180–210 词</span>
             </div>
             <div class="studio-head-ctrl">
+              <div class="studio-mode-seg" id="studioModeSeg" role="tablist" aria-label="工作台视图切换">
+                <button type="button" class="sm-btn on" role="tab" aria-selected="true" data-smode="compose">三段拼装</button>
+                <button type="button" class="sm-btn" role="tab" aria-selected="false" data-smode="library">按段去重库</button>
+              </div>
               <label class="w-toggle" title="显示每段中文结构提示与翻译思路">
                 <input type="checkbox" id="toggleZh">
                 <span>中英对照</span>
@@ -185,7 +204,7 @@
           </div>
           <div class="studio-desc">
             <span id="studioDesc"></span>
-            <span>点击 <strong>【绿底胶囊】</strong> 直接填写 · 点击 <u>虚线词</u> 切换同义表达 · 点击 <strong>⇄</strong> 切换整段备选句型</span>
+            <span>点击 <strong>【绿底胶囊】</strong> 直接填写 · 点击 <u>虚线词</u> 切换同义表达 · 每段可独立 <strong>⇄</strong> 换句型</span>
           </div>
           <div id="studioSections"></div>
         </div>
@@ -212,7 +231,7 @@
 
 <div class="w-toast" id="wToast" role="status" aria-live="polite"></div>
 
-<script src="/exam/writing-data.js?v=20261210a"></script>
-<script src="/exam/writing.js?v=20261208a"></script>
+<script src="/exam/writing-data.js?v=20261210b"></script>
+<script src="/exam/writing.js?v=20261210b"></script>
 </body>
 </html>

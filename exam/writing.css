@@ -899,6 +899,274 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16' fill='none' stroke='%23a6b6c8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
 }
 .studio-select:hover { border-color: var(--line-strong); }
+.studio-select.is-soft {
+  height: 36px;
+  font-size: 12.5px;
+  background-color: var(--surface-2);
+  color: var(--ink-2, var(--ink));
+}
+
+.studio-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.studio-preset-field {
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+.studio-field-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.p-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  letter-spacing: .02em;
+}
+.p-badge.p1 { background: var(--accent-soft); color: var(--accent-soft-ink, var(--accent)); }
+.p-badge.p2 { background: var(--tpl-bg); color: var(--tpl-ink); }
+.p-badge.p3 { background: var(--link-bg); color: var(--link-ink); }
+
+.studio-mode-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--mask);
+  border: 1px solid var(--line);
+  gap: 2px;
+}
+.sm-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .14s, color .14s;
+}
+.sm-btn:hover:not(.on) { color: var(--ink); }
+.sm-btn.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.sec-quick-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sec-step-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-2, var(--ink));
+  font-family: var(--sans);
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all .14s;
+}
+.sec-step-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.sec-browse-btn {
+  appearance: none;
+  border: 1px dashed var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all .14s;
+}
+.sec-browse-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 按段去重库视图 */
+.pbank-wrap {
+  padding: 18px 24px 24px;
+}
+@media (max-width: 640px) {
+  .pbank-wrap { padding: 14px 16px 20px; }
+}
+.pbank-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.pbank-tab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-2, var(--ink));
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all .14s;
+}
+.pbank-tab:hover { border-color: var(--line-strong); background: var(--mask); }
+.pbank-tab.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.pbank-tab .pb-cnt {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, .18);
+}
+.pbank-tab.on .pb-cnt {
+  background: rgba(255, 255, 255, .22);
+  color: var(--accent-ink);
+}
+.pbank-role {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--paper);
+  border: 1px solid var(--line-soft, var(--line));
+}
+.pbank-group {
+  margin-bottom: 20px;
+}
+.pbank-group:last-child { margin-bottom: 0; }
+.pbank-group-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pbank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pbank-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  padding: 14px 16px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.pbank-card.is-picked {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  background: var(--surface);
+}
+.pbank-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.pbank-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.pbank-when {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+.pbank-prose {
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.pbank-prose .t-slot-ro {
+  display: inline;
+  background: var(--pill-bg);
+  color: var(--pill-ink);
+  border: 1px solid var(--pill-border);
+  border-radius: 5px;
+  padding: 0 5px;
+  font-size: 13.5px;
+}
+.pbank-prose .t-swap-ro {
+  border-bottom: 1.5px dotted var(--muted);
+}
+.studio-card.show-tpl-hl .pbank-prose .t-fixed {
+  background: var(--tpl-bg);
+  color: var(--tpl-ink);
+  border-bottom: 1.5px solid var(--tpl-line);
+  border-radius: 3px;
+  padding: 1px 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.pbank-use-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .14s;
+}
+.pbank-use-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.pbank-card.is-picked .pbank-use-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
 
 .studio-iconbar {
   display: grid;

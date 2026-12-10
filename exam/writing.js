@@ -8,7 +8,7 @@
   const STORAGE_KEY = 'kaoyan-writing.v1';
   const Y1_DATA = window.__WRITING_Y1__ || [];
   const ADAPTED_DATA = window.__WRITING_ADAPTED__ || [];
-  const TEMPLATES = window.__WRITING_TEMPLATES__ || [];
+  const BLOCKS = window.__WRITING_BLOCKS__ || {};
   const CORPUS = window.__WRITING_CORPUS__ || {};
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -632,13 +632,19 @@
   });
 
   // =========================================================================
-  // Workspace 2：互动模板工作台（参考 eng.cxyonly.fans/templates）
+  // Workspace 2：互动模板工作台（按第一段 / 第二段 / 第三段去重拼装）
   // =========================================================================
+  const SEC_KEYS = ['p1', 'p2', 'p3'];
+
   const studio = {
     part: 'big',
-    tplId: 'big-chart-dyn',
-    varId: 'single-var',
-    altIdx: {},   // sectionId -> alt index
+    mode: 'compose', // 'compose' | 'library'
+    libTab: 'p1',    // 'p1' | 'p2' | 'p3'
+    picked: {
+      p1: 'bp1-chart-dyn-multi-up',
+      p2: 'bp2-phenom-3factors',
+      p3: 'bp3-pos-chart'
+    },
     swaps: {},    // swapId -> opt index
     slots: {},    // slotId -> string value
     showZh: false,
@@ -649,19 +655,44 @@
     future: []
   };
 
-  function getTemplate() {
-    return TEMPLATES.find((t) => t.id === studio.tplId) || TEMPLATES.find((t) => t.part === studio.part) || TEMPLATES[0];
+  function getPartData(part = studio.part) {
+    return BLOCKS[part] || BLOCKS.big;
   }
-  function getVariant() {
-    const tpl = getTemplate();
-    return tpl.variants.find((v) => v.id === studio.varId) || tpl.variants[0];
+
+  function getFlatItems(secKey, part = studio.part) {
+    const sec = getPartData(part)?.sections?.[secKey];
+    if (!sec) return [];
+    const out = [];
+    (sec.groups || []).forEach((g) => {
+      (g.items || []).forEach((it) => out.push({ ...it, group: g.group }));
+    });
+    return out;
+  }
+
+  function getPickedItem(secKey, part = studio.part) {
+    const list = getFlatItems(secKey, part);
+    return list.find((it) => it.id === studio.picked[secKey]) || list[0];
+  }
+
+  function ensureValidPicks() {
+    SEC_KEYS.forEach((k) => {
+      const list = getFlatItems(k);
+      if (list.length && !list.some((it) => it.id === studio.picked[k])) {
+        studio.picked[k] = list[0].id;
+      }
+    });
+  }
+
+  function findMatchingPreset() {
+    const presets = getPartData()?.presets || [];
+    return presets.find((p) => p.p1 === studio.picked.p1 && p.p2 === studio.picked.p2 && p.p3 === studio.picked.p3) || null;
   }
 
   function snapshotState() {
     return JSON.stringify({
-      altIdx: studio.altIdx,
-      swaps: studio.swaps,
-      slots: studio.slots
+      picked: { ...studio.picked },
+      swaps: { ...studio.swaps },
+      slots: { ...studio.slots }
     });
   }
   function pushUndo() {
@@ -675,24 +706,47 @@
     $('#btnRedo').disabled = studio.future.length === 0;
   }
 
-  function populateStudioSelectors() {
-    $('#selPart').value = studio.part;
-    const tpls = TEMPLATES.filter((t) => t.part === studio.part);
-    if (!tpls.some((t) => t.id === studio.tplId)) studio.tplId = tpls[0].id;
-    $('#selTpl').innerHTML = tpls.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');
-    $('#selTpl').value = studio.tplId;
+  function populateSectionSelect(selectEl, secKey) {
+    const sec = getPartData()?.sections?.[secKey];
+    if (!sec || !selectEl) return;
+    selectEl.innerHTML = (sec.groups || []).map((g) => `
+      <optgroup label="${esc(g.group)}">
+        ${(g.items || []).map((it) => `<option value="${esc(it.id)}">${esc(it.name)}</option>`).join('')}
+      </optgroup>
+    `).join('');
+    selectEl.value = studio.picked[secKey];
+  }
 
-    const tpl = getTemplate();
-    if (!tpl.variants.some((v) => v.id === studio.varId)) studio.varId = tpl.variants[0].id;
-    $('#selVar').innerHTML = tpl.variants.map((v) => `<option value="${esc(v.id)}">${esc(v.name)}</option>`).join('');
-    $('#selVar').value = studio.varId;
+  function populateStudioSelectors() {
+    ensureValidPicks();
+    $('#selPart').value = studio.part;
+    const isBig = studio.part === 'big';
+    const c1 = getFlatItems('p1').length;
+    const c2 = getFlatItems('p2').length;
+    const c3 = getFlatItems('p3').length;
+
+    $('#lblP1').innerHTML = `<span class="p-badge p1">第一段</span> ${isBig ? '描图 / 图表' : '称呼 / 表头与目的'}（${c1}套）`;
+    $('#lblP2').innerHTML = `<span class="p-badge p2">第二段</span> ${isBig ? '论证 / 原因 / 危害' : '核心功能正文'}（${c2}套）`;
+    $('#lblP3').innerHTML = `<span class="p-badge p3">第三段</span> ${isBig ? '总结 / 措施 / 展望' : '结尾套话与落款'}（${c3}套）`;
+
+    populateSectionSelect($('#selP1'), 'p1');
+    populateSectionSelect($('#selP2'), 'p2');
+    populateSectionSelect($('#selP3'), 'p3');
+
+    const presets = getPartData()?.presets || [];
+    const matched = findMatchingPreset();
+    $('#selPreset').innerHTML =
+      `<option value="__custom__">${matched ? '— 快捷切换其他真题预设 —' : '当前为自由混搭组合（可选预设）'}</option>` +
+      presets.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+    $('#selPreset').value = matched ? matched.id : '__custom__';
   }
 
   function composePlainText(usePlaceholder = true) {
-    const v = getVariant();
-    return v.sections.map((sec) => {
-      const alt = sec.alternatives[studio.altIdx[sec.id] || 0] || sec.alternatives[0];
-      return alt.tokens.map((tok) => {
+    ensureValidPicks();
+    return SEC_KEYS.map((secKey) => {
+      const item = getPickedItem(secKey);
+      if (!item) return '';
+      return item.tokens.map((tok) => {
         if (tok.t === 'tpl' || tok.t === 'txt') return tok.v;
         if (tok.t === 'swap') {
           const idx = studio.swaps[tok.id] || 0;
@@ -708,34 +762,85 @@
   }
 
   function updateStudioWordCount() {
-    const tpl = getTemplate();
+    const partData = getPartData();
     const text = composePlainText(true);
     const wc = countWords(text);
     const filledSlots = Object.values(studio.slots).filter((v) => v && v.trim()).length;
-    $('#studioWc').textContent = `当前英文 ${wc} 词 · 目标 ${tpl.targetWords}${filledSlots ? ` · 已填 ${filledSlots} 处` : ''}`;
+    $('#studioWc').textContent = `当前英文 ${wc} 词 · 目标 ${partData.targetWords}${filledSlots ? ` · 已填 ${filledSlots} 处` : ''}`;
+  }
+
+  function renderTokensInteractive(tokens) {
+    return tokens.map((tok) => {
+      if (tok.t === 'tpl') return `<span class="t-fixed">${esc(tok.v)}</span>`;
+      if (tok.t === 'txt') return esc(tok.v);
+      if (tok.t === 'swap') {
+        const idx = (studio.swaps[tok.id] || 0) % tok.opts.length;
+        return `<span class="t-swap" role="button" tabindex="0" data-swap-tok="${esc(tok.id)}" data-opts="${esc(JSON.stringify(tok.opts))}" title="点击切换表达：${esc(tok.opts.join(' / '))}">${esc(tok.opts[idx])}</span>`;
+      }
+      if (tok.t === 'slot') {
+        const val = (studio.slots[tok.id] || '').trim();
+        const filled = !!val;
+        const display = filled ? val : `【${tok.ph}】`;
+        return `<span class="t-slot${filled ? ' is-filled' : ''}" role="button" tabindex="0" data-slot-id="${esc(tok.id)}" data-slot-ph="${esc(tok.ph)}" data-slot-hint="${esc(tok.hint || '')}" title="${esc(tok.hint ? '点击填写 · ' + tok.hint : '点击填写内容')}">${esc(display)}<span class="slot-ico" aria-hidden="true">✎</span></span>`;
+      }
+      return '';
+    }).join('');
+  }
+
+  function renderTokensPreview(tokens) {
+    return tokens.map((tok) => {
+      if (tok.t === 'tpl') return `<span class="t-fixed">${esc(tok.v)}</span>`;
+      if (tok.t === 'txt') return esc(tok.v);
+      if (tok.t === 'swap') return `<span class="t-swap-ro" title="可替换：${esc(tok.opts.join(' / '))}">${esc(tok.opts[0])}</span>`;
+      if (tok.t === 'slot') return `<span class="t-slot-ro">【${esc(tok.ph)}】</span>`;
+      return '';
+    }).join('');
   }
 
   function renderStudio() {
     populateStudioSelectors();
-    const tpl = getTemplate();
-    const v = getVariant();
+    const partData = getPartData();
+    const matched = findMatchingPreset();
 
-    $('#studioTitle').textContent = `${tpl.name.split('（')[0]} · ${v.name.split('（')[0]}`;
-    $('#studioDesc').textContent = tpl.desc;
+    const p1Count = getFlatItems('p1').length;
+    const p2Count = getFlatItems('p2').length;
+    const p3Count = getFlatItems('p3').length;
+
+    $('#studioTitle').textContent =
+      studio.mode === 'library'
+        ? `${partData.label.split('（')[0]} · 按段去重库（P1 ${p1Count} / P2 ${p2Count} / P3 ${p3Count}）`
+        : `${partData.label.split('（')[0]} · ${matched ? matched.name.split('（')[0] : '三段自由拼装'}`;
+    $('#studioDesc').textContent = partData.desc;
     $('#studioCard').classList.toggle('show-tpl-hl', studio.showTplHl);
     $('#studioGrid').classList.toggle('is-focus', studio.focus);
-    $('#btnFillDemo').title = v.demo?.label || '填入真题示例';
+    $('#btnFillDemo').title = matched?.demoLabel || '一键填入各段匹配示例';
+
+    // 视图切换按钮态
+    $$('#studioModeSeg .sm-btn').forEach((b) => {
+      const on = b.dataset.smode === studio.mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
 
     // 左侧结构大纲
     const outlineEl = $('#outlineList');
-    outlineEl.innerHTML = v.sections.map((sec) => `
-      <button type="button" class="outline-item${studio.activeOutline === sec.id ? ' on' : ''}" data-outline="${esc(sec.id)}">${esc(sec.outline)}</button>
-    `).join('');
+    const secLabels = { p1: '01 · 第一段', p2: '02 · 第二段', p3: '03 · 第三段' };
+    outlineEl.innerHTML = SEC_KEYS.map((k) => {
+      const item = getPickedItem(k);
+      const isActive = studio.mode === 'library' ? studio.libTab === k : studio.activeOutline === k;
+      return `<button type="button" class="outline-item${isActive ? ' on' : ''}" data-outline="${k}" title="${esc(item?.name || '')}">${secLabels[k]} · ${esc((item?.name || '').split('（')[0])}</button>`;
+    }).join('');
     $$('[data-outline]', outlineEl).forEach((b) => {
       b.addEventListener('click', () => {
-        studio.activeOutline = b.dataset.outline;
+        const k = b.dataset.outline;
+        if (studio.mode === 'library') {
+          studio.libTab = k;
+          renderStudio();
+          return;
+        }
+        studio.activeOutline = k;
         $$('.outline-item', outlineEl).forEach((x) => x.classList.toggle('on', x === b));
-        const target = document.getElementById(`tpl-sec-${b.dataset.outline}`);
+        const target = document.getElementById(`tpl-sec-${k}`);
         if (target) {
           target.scrollIntoView({ behavior: 'smooth', block: 'center' });
           target.classList.add('is-pulse');
@@ -744,54 +849,122 @@
       });
     });
 
-    // 右侧段落渲染
     const secRoot = $('#studioSections');
-    secRoot.innerHTML = v.sections.map((sec) => {
-      const totalAlts = sec.alternatives.length;
-      const curIdx = (studio.altIdx[sec.id] || 0) % totalAlts;
-      const alt = sec.alternatives[curIdx];
-      const swapBtn = totalAlts > 1
-        ? `<button type="button" class="swap-sec-btn" data-swap-sec="${esc(sec.id)}" title="切换本段知识库备选句型">⇄ 换句型 (${curIdx + 1}/${totalAlts})</button>`
-        : `<span class="tpl-alt-tag">${esc(alt.label)}</span>`;
+    if (studio.mode === 'library') {
+      renderParagraphLibrary(secRoot);
+    } else {
+      renderComposeSections(secRoot);
+    }
 
-      const proseHtml = alt.tokens.map((tok, i) => {
-        if (tok.t === 'tpl') return `<span class="t-fixed">${esc(tok.v)}</span>`;
-        if (tok.t === 'txt') return esc(tok.v);
-        if (tok.t === 'swap') {
-          const idx = (studio.swaps[tok.id] || 0) % tok.opts.length;
-          return `<span class="t-swap" role="button" tabindex="0" data-swap-tok="${esc(tok.id)}" data-opts="${esc(JSON.stringify(tok.opts))}" title="点击切换表达：${esc(tok.opts.join(' / '))}">${esc(tok.opts[idx])}</span>`;
-        }
-        if (tok.t === 'slot') {
-          const val = (studio.slots[tok.id] || '').trim();
-          const filled = !!val;
-          const display = filled ? val : `【${tok.ph}】`;
-          return `<span class="t-slot${filled ? ' is-filled' : ''}" role="button" tabindex="0" data-slot-id="${esc(tok.id)}" data-slot-ph="${esc(tok.ph)}" data-slot-hint="${esc(tok.hint || '')}" title="${esc(tok.hint ? '点击填写 · ' + tok.hint : '点击填写内容')}">${esc(display)}<span class="slot-ico" aria-hidden="true">✎</span></span>`;
-        }
-        return '';
-      }).join('');
+    updateStudioWordCount();
+    renderDraftsDrawer();
+  }
 
-      const zhHtml = studio.showZh && alt.zh
-        ? `<div class="tpl-zh"><strong>结构与思路：</strong>${esc(alt.zh)}</div>`
+  function renderComposeSections(secRoot) {
+    const partData = getPartData();
+    secRoot.innerHTML = SEC_KEYS.map((k) => {
+      const secMeta = partData.sections[k];
+      const list = getFlatItems(k);
+      const item = getPickedItem(k);
+      const curIdx = Math.max(0, list.findIndex((it) => it.id === item.id));
+      const zhHtml = studio.showZh && item.zh
+        ? `<div class="tpl-zh"><strong>结构与思路：</strong>${esc(item.zh)}${item.when ? `<br><strong>适用场景：</strong>${esc(item.when)}` : ''}</div>`
         : '';
 
       return `
-        <div class="tpl-sec" id="tpl-sec-${esc(sec.id)}">
+        <div class="tpl-sec" id="tpl-sec-${k}">
           <div class="tpl-sec-head">
             <div class="tpl-sec-label">
-              <span>${esc(sec.title)}</span>
-              ${totalAlts > 1 ? `<span class="tpl-alt-tag">${esc(alt.label)}</span>` : ''}
+              <span class="p-badge ${k}">${esc(secMeta.short)}</span>
+              <span>${esc(item.name)}</span>
+              ${item.tag ? `<span class="tpl-alt-tag">${esc(item.tag)}</span>` : ''}
             </div>
-            ${swapBtn}
+            <div class="sec-quick-ctrl">
+              <button type="button" class="sec-step-btn" data-step-sec="${k}" data-dir="-1" title="切换上一套${secMeta.short}句型">‹</button>
+              <button type="button" class="swap-sec-btn" data-step-sec="${k}" data-dir="1" title="切换下一套${secMeta.short}句型">⇄ 换句型 (${curIdx + 1}/${list.length})</button>
+              <button type="button" class="sec-browse-btn" data-open-lib="${k}" title="展开查看全部 ${list.length} 套不重复的${secMeta.short}">全部 ${list.length} 套 ↗</button>
+            </div>
           </div>
-          <div class="tpl-prose">${proseHtml}</div>
+          <div class="tpl-prose">${renderTokensInteractive(item.tokens)}</div>
           ${zhHtml}
         </div>
       `;
     }).join('');
 
     bindStudioTokens(secRoot);
-    updateStudioWordCount();
-    renderDraftsDrawer();
+  }
+
+  function renderParagraphLibrary(secRoot) {
+    const partData = getPartData();
+    const activeKey = studio.libTab || 'p1';
+    const secMeta = partData.sections[activeKey];
+    const tabsHtml = SEC_KEYS.map((k) => {
+      const cnt = getFlatItems(k).length;
+      const meta = partData.sections[k];
+      return `<button type="button" class="pbank-tab${activeKey === k ? ' on' : ''}" data-lib-tab="${k}">${esc(meta.short)} <span class="pb-cnt">${cnt} 套</span></button>`;
+    }).join('');
+
+    const groupsHtml = (secMeta.groups || []).map((g) => `
+      <div class="pbank-group">
+        <div class="pbank-group-title">
+          <span>${esc(g.group)}</span>
+        </div>
+        <div class="pbank-list">
+          ${(g.items || []).map((it) => {
+            const picked = studio.picked[activeKey] === it.id;
+            return `
+              <div class="pbank-card${picked ? ' is-picked' : ''}">
+                <div class="pbank-card-head">
+                  <div class="pbank-card-title">
+                    <span>${esc(it.name)}</span>
+                    ${it.tag ? `<span class="tpl-alt-tag">${esc(it.tag)}</span>` : ''}
+                  </div>
+                  <button type="button" class="pbank-use-btn" data-pick-sec="${activeKey}" data-pick-id="${esc(it.id)}">
+                    ${picked ? '✓ 已选入拼装' : '选用此段 →'}
+                  </button>
+                </div>
+                ${it.when ? `<p class="pbank-when">${esc(it.when)}</p>` : ''}
+                <div class="pbank-prose">${renderTokensPreview(it.tokens)}</div>
+                ${studio.showZh && it.zh ? `<div class="tpl-zh"><strong>结构与思路：</strong>${esc(it.zh)}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    secRoot.innerHTML = `
+      <div class="pbank-wrap">
+        <div class="pbank-tabs" role="tablist">${tabsHtml}</div>
+        <div class="pbank-role"><strong>${esc(secMeta.title)}</strong> · ${esc(secMeta.role)}</div>
+        ${groupsHtml}
+      </div>
+    `;
+
+    $$('[data-lib-tab]', secRoot).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        studio.libTab = btn.dataset.libTab;
+        renderStudio();
+      });
+    });
+    $$('[data-pick-id]', secRoot).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const secKey = btn.dataset.pickSec;
+        const itemId = btn.dataset.pickId;
+        pushUndo();
+        studio.picked[secKey] = itemId;
+        studio.mode = 'compose';
+        studio.activeOutline = secKey;
+        renderStudio();
+        const target = document.getElementById(`tpl-sec-${secKey}`);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          target.classList.add('is-pulse');
+          setTimeout(() => target.classList.remove('is-pulse'), 650);
+        }
+        showToast(`已选用该${partData.sections[secKey].short}模板`);
+      });
+    });
   }
 
   function activateSlotEdit(pillEl) {
@@ -848,14 +1021,25 @@
   }
 
   function bindStudioTokens(secRoot) {
-    // 切换整段备选句型
-    $$('[data-swap-sec]', secRoot).forEach((btn) => {
+    // 切换单段上/下一套句型
+    $$('[data-step-sec]', secRoot).forEach((btn) => {
       btn.addEventListener('click', () => {
+        const k = btn.dataset.stepSec;
+        const dir = Number(btn.dataset.dir) || 1;
+        const list = getFlatItems(k);
+        if (!list.length) return;
         pushUndo();
-        const sid = btn.dataset.swapSec;
-        const sec = getVariant().sections.find((s) => s.id === sid);
-        const total = sec ? sec.alternatives.length : 1;
-        studio.altIdx[sid] = ((studio.altIdx[sid] || 0) + 1) % total;
+        const curIdx = Math.max(0, list.findIndex((it) => it.id === studio.picked[k]));
+        const nextIdx = (curIdx + dir + list.length) % list.length;
+        studio.picked[k] = list[nextIdx].id;
+        renderStudio();
+      });
+    });
+    // 跳转到按段去重库对应分段
+    $$('[data-open-lib]', secRoot).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        studio.mode = 'library';
+        studio.libTab = btn.dataset.openLib;
         renderStudio();
       });
     });
@@ -882,72 +1066,109 @@
     });
   }
 
+  function applyPreset(partKey, preset, clearSlots = true) {
+    if (!preset) return;
+    studio.part = partKey;
+    studio.picked = { p1: preset.p1, p2: preset.p2, p3: preset.p3 };
+    studio.swaps = { ...(preset.swaps || {}) };
+    if (clearSlots) studio.slots = {};
+    studio.history = [];
+    studio.future = [];
+    updateUndoBtns();
+  }
+
+  function findPresetAcrossParts(presetId) {
+    for (const partKey of ['big', 'small']) {
+      const found = (BLOCKS[partKey]?.presets || []).find((p) => p.id === presetId);
+      if (found) return { partKey, preset: found };
+    }
+    return null;
+  }
+
   function openTemplateById(tplId) {
-    const found = TEMPLATES.find((t) => t.id === tplId);
-    if (found) {
-      studio.part = found.part;
-      studio.tplId = found.id;
-      studio.varId = found.variants[0].id;
-      studio.altIdx = {};
-      studio.swaps = {};
-      studio.slots = {};
-      studio.history = [];
-      studio.future = [];
-      updateUndoBtns();
+    const hit = findPresetAcrossParts(tplId);
+    if (hit) {
+      applyPreset(hit.partKey, hit.preset, true);
+      studio.mode = 'compose';
     }
     switchWorkspace('templates');
     renderStudio();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  // 视图切换：三段拼装 / 按段去重库
+  $$('#studioModeSeg .sm-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      studio.mode = btn.dataset.smode;
+      renderStudio();
+    });
+  });
+
   // 下拉选择联动
   $('#selPart').addEventListener('change', (e) => {
     studio.part = e.target.value;
-    const first = TEMPLATES.find((t) => t.part === studio.part);
-    studio.tplId = first.id;
-    studio.varId = first.variants[0].id;
-    studio.altIdx = {};
-    studio.swaps = {};
-    studio.slots = {};
-    studio.history = [];
-    studio.future = [];
-    updateUndoBtns();
+    const firstPreset = getPartData(studio.part)?.presets?.[0];
+    if (firstPreset) {
+      applyPreset(studio.part, firstPreset, true);
+    } else {
+      studio.picked = {};
+      ensureValidPicks();
+      studio.swaps = {};
+      studio.slots = {};
+      studio.history = [];
+      studio.future = [];
+      updateUndoBtns();
+    }
     renderStudio();
   });
-  $('#selTpl').addEventListener('change', (e) => {
-    studio.tplId = e.target.value;
-    const tpl = getTemplate();
-    studio.varId = tpl.variants[0].id;
-    studio.altIdx = {};
-    studio.swaps = {};
-    studio.slots = {};
-    studio.history = [];
-    studio.future = [];
-    updateUndoBtns();
-    renderStudio();
+
+  SEC_KEYS.forEach((k) => {
+    const sel = $(`#sel${k.toUpperCase()}`);
+    if (!sel) return;
+    sel.addEventListener('change', (e) => {
+      pushUndo();
+      studio.picked[k] = e.target.value;
+      studio.activeOutline = k;
+      if (studio.mode === 'library') studio.libTab = k;
+      renderStudio();
+    });
   });
-  $('#selVar').addEventListener('change', (e) => {
-    studio.varId = e.target.value;
-    studio.altIdx = {};
-    studio.swaps = {};
-    studio.slots = {};
-    studio.history = [];
-    studio.future = [];
-    updateUndoBtns();
+
+  $('#selPreset').addEventListener('change', (e) => {
+    const val = e.target.value;
+    if (val === '__custom__') return;
+    const preset = (getPartData()?.presets || []).find((p) => p.id === val);
+    if (!preset) return;
+    pushUndo();
+    studio.picked = { p1: preset.p1, p2: preset.p2, p3: preset.p3 };
+    studio.swaps = { ...(preset.swaps || {}) };
+    studio.mode = 'compose';
     renderStudio();
+    showToast(`已切换预设：${preset.name.split('（')[0]}`);
   });
 
   // 工具栏按钮
   $('#btnFillDemo').addEventListener('click', () => {
-    const v = getVariant();
-    if (!v.demo || !v.demo.values) {
-      showToast('当前模板暂无预设示例');
+    const matched = findMatchingPreset();
+    pushUndo();
+    if (matched && matched.demo) {
+      studio.slots = { ...matched.demo };
+      if (matched.swaps) studio.swaps = { ...studio.swaps, ...matched.swaps };
+      studio.mode = 'compose';
+      renderStudio();
+      showToast(`已${matched.demoLabel || '填入真题示例'}`);
       return;
     }
-    pushUndo();
-    studio.slots = { ...v.demo.values };
+    // 自由混搭组合：分别合并三段各自的示例值，确保每个槽位都有示例
+    const merged = {};
+    SEC_KEYS.forEach((k) => {
+      const it = getPickedItem(k);
+      if (it && it.demo) Object.assign(merged, it.demo);
+    });
+    studio.slots = merged;
+    studio.mode = 'compose';
     renderStudio();
-    showToast(`已${v.demo.label}`);
+    showToast('已为当前自由组合填入各段示例');
   });
 
   $('#btnClearSlots').addEventListener('click', () => {
@@ -961,7 +1182,7 @@
     if (!studio.history.length) return;
     studio.future.push(snapshotState());
     const prev = JSON.parse(studio.history.pop());
-    studio.altIdx = prev.altIdx;
+    studio.picked = prev.picked;
     studio.swaps = prev.swaps;
     studio.slots = prev.slots;
     updateUndoBtns();
@@ -972,7 +1193,7 @@
     if (!studio.future.length) return;
     studio.history.push(snapshotState());
     const next = JSON.parse(studio.future.pop());
-    studio.altIdx = next.altIdx;
+    studio.picked = next.picked;
     studio.swaps = next.swaps;
     studio.slots = next.slots;
     updateUndoBtns();
@@ -980,17 +1201,18 @@
   });
 
   $('#btnCopyTpl').addEventListener('click', () => {
-    copyText(composePlainText(true), '已复制当前模板全文');
+    copyText(composePlainText(true), '已复制当前三段拼装全文');
   });
 
   $('#btnExportTxt').addEventListener('click', () => {
-    const tpl = getTemplate();
+    const matched = findMatchingPreset();
+    const slug = matched ? matched.id : `${studio.part}-custom`;
     const txt = composePlainText(true);
     const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${tpl.id}-${new Date().toISOString().slice(0, 10)}.txt`;
+    a.download = `${slug}-${new Date().toISOString().slice(0, 10)}.txt`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1012,7 +1234,7 @@
     $('#studioCard').classList.toggle('show-tpl-hl', studio.showTplHl);
   });
 
-  // 草稿保存与载入
+  // 草稿保存与载入（兼容旧版 tplId/varId 草稿）
   function renderDraftsDrawer() {
     $('#draftCnt').textContent = String(store.drafts.length);
     const drawer = $('#draftsDrawer');
@@ -1033,12 +1255,19 @@
       b.addEventListener('click', () => {
         const d = store.drafts[Number(b.dataset.loadDraft)];
         if (!d) return;
-        studio.part = d.part;
-        studio.tplId = d.tplId;
-        studio.varId = d.varId;
-        studio.altIdx = { ...(d.altIdx || {}) };
+        studio.part = d.part === 'small' ? 'small' : 'big';
+        if (d.picked && d.picked.p1 && d.picked.p2 && d.picked.p3) {
+          studio.picked = { ...d.picked };
+        } else if (d.tplId) {
+          const hit = findPresetAcrossParts(d.tplId);
+          if (hit) studio.picked = { p1: hit.preset.p1, p2: hit.preset.p2, p3: hit.preset.p3 };
+          else ensureValidPicks();
+        } else {
+          ensureValidPicks();
+        }
         studio.swaps = { ...(d.swaps || {}) };
         studio.slots = { ...(d.slots || {}) };
+        studio.mode = 'compose';
         studio.history = [];
         studio.future = [];
         updateUndoBtns();
@@ -1056,16 +1285,15 @@
   }
 
   $('#btnSaveDraft').addEventListener('click', () => {
-    const tpl = getTemplate();
+    const matched = findMatchingPreset();
+    const partLabel = studio.part === 'big' ? '大作文' : '小作文';
     const now = new Date();
     const ts = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-    const name = `${tpl.name.split('（')[0]} · ${ts}`;
+    const name = `${matched ? matched.name.split('（')[0] : partLabel + '自由拼装'} · ${ts}`;
     store.drafts.unshift({
       name,
       part: studio.part,
-      tplId: studio.tplId,
-      varId: studio.varId,
-      altIdx: { ...studio.altIdx },
+      picked: { ...studio.picked },
       swaps: { ...studio.swaps },
       slots: { ...studio.slots }
     });

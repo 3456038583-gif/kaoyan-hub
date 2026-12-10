@@ -1945,49 +1945,29 @@ window.__WRITING_ADAPTED__ = [
     "refEssay": "The chart shows the level of health literacy among Chinese residents from 2012 to 2021. The proportion rose steadily throughout the period, roughly doubling over the decade, though it still accounts for only a minority of the population.\n\nThe growth reflects a real change in how people think about health. A generation ago, illness was something to be treated after it appeared; today, more people understand that diet, exercise and regular check-ups matter more than medicine. Public campaigns, health columns in newspapers and short videos on social media have all contributed, and community clinics now offer lectures that reach ordinary families.\n\nThe remaining gap is the more important message. Health literacy is unevenly distributed: it is higher among city dwellers and the well-educated than among rural residents and the elderly, precisely the groups who need it most. If the next decade is to continue this progress, health education must be brought to village squares and to the screens that older people actually use."
   }
 ];
-window.__WRITING_TEMPLATES__ = [
-  {
-    "id": "big-view",
-    "part": "big",
-    "name": "图画 · 观点 + 论证（模板 A · 最高频）",
-    "desc": "适用：人生哲理、道德品质、社会美德、学习态度（乐观、坚持、陪伴、榜样、跨专业学习等）。",
-    "targetWords": "180–210 词",
-    "variants": [
-      {
-        "id": "dual",
-        "name": "单图双主体 / 双图对比（最常用）",
-        "demo": {
-          "label": "填入 2012 乐观与悲观 示例",
-          "values": {
-            "p1_subj": "two men standing in front of a glass bottle with half of the water spilling out",
-            "p1_left_det": "with a gloomy look",
-            "p1_left_say": "It’s all gone.",
-            "p1_right_act": "comments differently, “Luckily, there is still some left.”",
-            "p1_cap": "Optimism and Pessimism",
-            "theme": "being optimistic",
-            "theme_s": "optimism",
-            "benefit1": "makes us happy and helps us achieve success",
-            "theme_neg": "optimism",
-            "neg_res": "feel discouraged and give up halfway",
-            "survey_cl": "those who always maintain an optimistic attitude in the face of challenges are more likely to be successful than those who do not",
-            "benefit2": "people with a positive attitude can always find a silver lining when confronted with obstacles",
-            "p3_theme": "maintaining an optimistic attitude",
-            "p3_res": "embrace a promising future",
-            "p3_act": "always staying optimistic when faced with difficulties"
-          }
-        },
-        "sections": [
+window.__WRITING_BLOCKS__ = {
+  "big": {
+    "label": "大作文（Part B · 20 分）",
+    "targetWords": "180–215 词",
+    "desc": "按第一段（描图/图表）、第二段（观点/现象/问题）、第三段（展望/措施）彻底去重拆解；任意三段可自由组合拼装。",
+    "sections": {
+      "p1": {
+        "title": "第一段 · 描图 / 图表描述与过渡",
+        "short": "第一段（P1）",
+        "role": "3–4 句 · 约 45–60 词 · 描图/描数据 + 过渡句",
+        "groups": [
           {
-            "id": "p1",
-            "outline": "01 · 图画描述与过渡",
-            "title": "第一段 · 图画描述与过渡",
-            "alternatives": [
+            "group": "图画类 · 描图（7 套）",
+            "items": [
               {
-                "label": "双主体 / 双图全倒装对比",
+                "id": "bp1-pic-dual",
+                "name": "单图双主体 / 双图对比（最常用）",
+                "tag": "双主体/双图 · 地点全倒装",
+                "when": "适用：一幅画两人对比（如 2012 半瓶水、2022 讲座）或两幅对比漫画。",
                 "tokens": [
                   {
                     "t": "swap",
-                    "id": "p1_open",
+                    "id": "bp1_dual_open",
                     "opts": [
                       "In the picture above are ",
                       "In the pictures above are "
@@ -2005,7 +1985,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "p1_l",
+                    "id": "bp1_dual_l",
                     "opts": [
                       "The person on the left, ",
                       "In the left picture, the person "
@@ -2033,7 +2013,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "p1_cmp",
+                    "id": "bp1_dual_cmp",
                     "opts": [
                       "By contrast,",
                       "On the contrary,",
@@ -2046,7 +2026,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "p1_r",
+                    "id": "bp1_dual_r",
                     "opts": [
                       "the one on the right ",
                       "in the right portrayal, the one "
@@ -2067,10 +2047,19 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "Straightforward as it is, the drawing conveys deep meanings."
                   }
                 ],
-                "zh": "地点全倒装总述（In the picture above are...）→ 左主体细节与话语 → 衔接词 + 右主体对比 → 倒装万能过渡句（Straightforward as it is...）。"
+                "zh": "地点全倒装总述（In the picture above are...）→ 左主体细节与话语 → 衔接词 + 右主体对比 → 倒装万能过渡句（Straightforward as it is...）。",
+                "demo": {
+                  "p1_subj": "two men standing in front of a glass bottle with half of the water spilling out",
+                  "p1_left_det": "with a gloomy look",
+                  "p1_left_say": "It’s all gone.",
+                  "p1_right_act": "comments differently, “Luckily, there is still some left.”"
+                }
               },
               {
-                "label": "含底部标题（Caption）双图版",
+                "id": "bp1-pic-dual-cap",
+                "name": "双图对比 · 含底部标题（Caption）",
+                "tag": "双图 + 中文标题",
+                "when": "适用：带底部标题的两幅对比漫画（如 2014 相携、2016 榜样、2017 读书）。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -2102,7 +2091,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "p1_cmp",
+                    "id": "bp1_dcap_cmp",
                     "opts": [
                       "Similarly,",
                       "By contrast,"
@@ -2128,7 +2117,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "p1_cap_lead",
+                    "id": "bp1_dcap_lead",
                     "opts": [
                       "The caption below the picture reads, “",
                       "The caption below the picture indicates, “"
@@ -2149,651 +2138,23 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "Straightforward as it is, the drawing conveys deep meanings."
                   }
                 ],
-                "zh": "适用于带中文标题的两幅对比漫画（如 2014 相携、2016 榜样、2017 读书）。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 揭示观点与论证",
-            "title": "第二段 · 揭示观点与论证",
-            "alternatives": [
-              {
-                "label": "模板 A 原版（好处 + 反面对比 + 社科院调查）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Evidently,",
-                      "Clearly,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this drawing symbolically reveals a universal truth that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme",
-                    "ph": "核心主题词/观点",
-                    "hint": "如 being optimistic / companionship"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is of great importance to our lives. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_l1",
-                    "opts": [
-                      "Apparently,",
-                      "First and foremost,",
-                      "To begin with,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_s",
-                    "ph": "主题词",
-                    "hint": "如 optimism"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is beneficial to us in that it "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "benefit1",
-                    "ph": "核心好处 1（动词短语）",
-                    "hint": "如 makes us happy and helps us achieve success"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_contrast",
-                    "opts": [
-                      "On the contrary,",
-                      "By contrast,",
-                      "However,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "without "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_neg",
-                    "ph": "主题词/正面品质",
-                    "hint": "如 optimism / parents’ support"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", people would be more likely to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "neg_res",
-                    "ph": "反面后果",
-                    "hint": "如 fail or feel discouraged"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " when confronted with difficulties. "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "According to the latest survey carried out by the Chinese Academy of Social Sciences, around 75% of the respondents hold the view that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "survey_cl",
-                    "ph": "调查支持观点（完整分句）",
-                    "hint": "如 those who always maintain an optimistic attitude are more likely to be successful than those who do not"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_l2",
-                    "opts": [
-                      "What is more,",
-                      "Furthermore,",
-                      "Additionally,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "benefit2",
-                    "ph": "补充好处 2 或亮点短语（完整分句）",
-                    "hint": "如 people with a positive attitude can always find a silver lining when confronted with obstacles"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "揭示普遍真理（……至关重要）→ 正面好处（in that 原因状语）→ 反面对比假设 → 社科院 75% 调查数据佐证 → 补充好处 2。"
+                "zh": "总述人物关系 → 左图时间与动作 → Similarly / By contrast 引出右图 → 准确引用底部 Caption 标题 + 万能过渡句。",
+                "demo": {
+                  "p1_subj": "a mother and her beloved daughter",
+                  "p1_left_det": "three decades ago, the young mother held her young daughter’s hand carefully as she learned to walk",
+                  "p1_right_act": "the grown-up daughter is now supporting her aging mother with her own hands",
+                  "p1_cap": "Mutual Support"
+                }
               },
               {
-                "label": "冲刺升级版（模糊调查机构 + 谚语加分）",
+                "id": "bp1-pic-single-participle",
+                "name": "单图单主体 · 黄金句型 ① 分词插入语",
+                "tag": "单图 · 分词插入语",
+                "when": "适用：单图单个核心人物/群体（如 2018 选课、2013 毕业生、2021 学唱戏）。",
                 "tokens": [
                   {
                     "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Evidently,",
-                      "Clearly,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this drawing symbolically reflects a widely-acknowledged fact that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme",
-                    "ph": "核心主题词/观点",
-                    "hint": "如 sticking to what you are interested in"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is of vital significance to our lives. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_l1",
-                    "opts": [
-                      "First and foremost,",
-                      "To begin with,",
-                      "Apparently,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "action_ing",
-                    "ph": "采取积极做法（doing）",
-                    "hint": "如 following your own hobbies"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", people are able to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "benefit1",
-                    "ph": "具体收获（动词原形）",
-                    "hint": "如 achieve success and reap rewards"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Just as an old saying goes, “There are no two identical leaves in the world, and everyone is born to be unique.” "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "According to a recent survey conducted by a research institute, around 73% of the respondents believe that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "survey_cl",
-                    "ph": "调查观点（完整分句）",
-                    "hint": "如 those who pursue their dreams are more likely to succeed than those who do not"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "冲刺防雷同版：采用“by doing + are able to”好处句 + 谚语金句 + 模糊调研机构表达（避免千篇一律写社科院）。"
-              },
-              {
-                "label": "举例论证版（同位语 + 强调句）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Evidently,",
-                      "Clearly,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this drawing metaphorically demonstrates a universal truth that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme",
-                    "ph": "核心主题词/观点",
-                    "hint": "如 perseverance / interdisciplinary learning"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " plays an indispensable positive role in "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "field",
-                    "ph": "作用领域",
-                    "hint": "如 personal growth and career success"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "At this very moment, a typical example pops into my mind—"
-                  },
-                  {
-                    "t": "slot",
-                    "id": "example_subj",
-                    "ph": "具体人物或事例（名词/同位语）",
-                    "hint": "如 a renowned scientist or my cousin"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", who "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "example_act",
-                    "ph": "所做之事（谓语部分）",
-                    "hint": "如 overcame numerous setbacks through persistent efforts"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "It is "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_s",
-                    "ph": "核心主题词",
-                    "hint": "如 perseverance"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "example_res",
-                    "ph": "强调结果（谓语部分）",
-                    "hint": "如 enabled him to attain remarkable achievements"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_l2",
-                    "opts": [
-                      "What’s more,",
-                      "Besides,",
-                      "In addition,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_s2",
-                    "ph": "主题词",
-                    "hint": "如 this quality"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " provides us with a golden chance to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "benefit2",
-                    "ph": "进一步好处（动词原形）",
-                    "hint": "如 broaden our horizons and realize our dreams"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "举例论证变式：引出观点 → 破折号同位语 + 定语从句举具体事例 → It is ... that ... 强调句点题 → 补充好处。"
-              },
-              {
-                "label": "正反碰撞版（利大于弊 · 适合中立/争议话题）",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "When it comes to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme",
-                    "ph": "核心话题",
-                    "hint": "如 attending lectures outside one’s major"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", views may vary from person to person. Some people argue that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "demerit",
-                    "ph": "反方担忧/弊端（完整分句）",
-                    "hint": "如 it may distract students from their own specialization"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_turn",
-                    "opts": [
-                      "However,",
-                      "Nevertheless,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "I embrace an entirely different view. From my perspective, the merits of "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_s",
-                    "ph": "核心话题",
-                    "hint": "如 interdisciplinary learning"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " far outweigh its demerits. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_l1",
-                    "opts": [
-                      "To begin with,",
-                      "First and foremost,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "it is beneficial to us in that it "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "benefit1",
-                    "ph": "核心优势 1",
-                    "hint": "如 equips us with versatile skills for the job market"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_l2",
-                    "opts": [
-                      "Furthermore,",
-                      "What’s more,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "it is conducive to the development of "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "benefit2",
-                    "ph": "促进发展的方面",
-                    "hint": "如 innovative thinking and problem-solving abilities"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "适合双观点碰撞或中立话题：先让步指出少数人担忧，再转折亮明“利远大于弊”，分两点论证。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 总结与展望",
-            "title": "第三段 · 总结与展望",
-            "alternatives": [
-              {
-                "label": "最稳万能展望（模板 A/B 原版）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p3_lead",
-                    "opts": [
-                      "From the preceding discussion, it is readily apparent that ",
-                      "From what has been discussed above, we can safely draw the conclusion that "
-                    ]
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_theme",
-                    "ph": "核心主题词/正面现象",
-                    "hint": "如 cultural inheritance / physical exercise"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " exerts positive effects and helps people "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_res",
-                    "ph": "积极结果（动词原形）",
-                    "hint": "如 embrace a promising future / pursue a better quality of life"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "We have every reason to believe that by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_act",
-                    "ph": "具体积极行动（doing）",
-                    "hint": "如 always maintaining this attitude / building more public facilities"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", we can make more remarkable achievements and open up a better future."
-                  }
-                ],
-                "zh": "总结正面价值 + 展望未来（We have every reason to believe that by doing ...），稳妥零失误。"
-              },
-              {
-                "label": "图表趋势延续版（2025/2026 图表专属）",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Based on the statistics and analyses above, we may reasonably draw a conclusion that this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p3_noun",
-                    "opts": [
-                      "trend",
-                      "phenomenon"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is normal and positive, because it "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_why",
-                    "ph": "核心社会意义（谓语）",
-                    "hint": "如 reflects the progress of society and the improvement of people’s living standards"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p3_conn",
-                    "opts": [
-                      "Therefore,",
-                      "Hence,",
-                      "Consequently,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "I firmly believe that it is bound to continue in the years to come."
-                  }
-                ],
-                "zh": "专为动态/静态正面图表设计：判断趋势正常且积极 + 点明社会意义 + 预测未来将延续。"
-              },
-              {
-                "label": "Only 部分倒装提分收官",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "From the preceding discussion, it is readily apparent that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_theme",
-                    "ph": "核心主题词",
-                    "hint": "如 perseverance and interdisciplinary learning"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " exerts positive effects and helps people embrace a promising future. "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Only by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_act",
-                    "ph": "持续努力的具体方式（doing）",
-                    "hint": "如 making constant efforts and never stopping making progress"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " can we attain outstanding accomplishments and realize our dreams."
-                  }
-                ],
-                "zh": "Only by ... can we ... 部分倒装收尾，最后一句给阅卷老师留下高分语法印象。"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "single-participle",
-        "name": "单图单主体 · 分词插入语 / 全倒装 / There be",
-        "demo": {
-          "label": "填入 2013 毕业生十字路口 示例",
-          "values": {
-            "p1_place": "At a fork in the road stand",
-            "p1_who": "a group of graduates",
-            "p1_part": "standing at a fork in the road with an air of confusion on their faces",
-            "p1_main": "are faced with four different choices: hunting for a job, taking the postgraduate entrance exam, going abroad for further education and starting a business",
-            "theme": "making rational choices and taking decisive action",
-            "theme_s": "decisive action",
-            "benefit1": "helps us seize precious opportunities and move steadily toward our goals",
-            "theme_neg": "clear goals",
-            "neg_res": "hesitate endlessly and miss golden chances",
-            "survey_cl": "graduates who make well-informed plans are far more likely to succeed than those who drift aimlessly",
-            "benefit2": "a clear direction empowers young people to overcome setbacks with confidence",
-            "p3_theme": "making wise choices",
-            "p3_res": "embrace a promising future",
-            "p3_act": "clarifying our goals and acting persistently"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 单图三黄金句型描图",
-            "title": "第一段 · 单图描图与过渡",
-            "alternatives": [
-              {
-                "label": "句型 ① 分词插入语",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p1_in",
+                    "id": "bp1_sp_in",
                     "opts": [
                       "As is shown above, ",
                       "It is vividly depicted that "
@@ -2834,16 +2195,24 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "Straightforward as it is, the drawing conveys deep meanings."
                   }
                 ],
-                "zh": "知识库黄金句型 ①：主体 + 分词短语插入语 + 主句谓语（进行时）+ 万能过渡句。"
+                "zh": "知识库黄金句型 ①：主体 + 分词短语插入语 + 主句谓语（进行时）+ 倒装过渡句。",
+                "demo": {
+                  "p1_who": "a young student",
+                  "p1_part": "sitting in front of a computer with a course selection system on it",
+                  "p1_main": "is considering whether to choose challenging courses with new knowledge or easy ones with high scores"
+                }
               },
               {
-                "label": "句型 ② 地点全倒装 + with 伴随",
+                "id": "bp1-pic-single-inv",
+                "name": "单图单主体 · 黄金句型 ② 地点全倒装",
+                "tag": "单图 · 地点全倒装",
+                "when": "适用：地点明确的画面（如 2013 十字路口、2002 画面中央），单句直接拉高语法分。",
                 "tokens": [
                   {
                     "t": "slot",
                     "id": "p1_place",
                     "ph": "地点状语+谓语（倒装）",
-                    "hint": "如 In the middle of the picture is / At a fork in the road stand"
+                    "hint": "如 At a fork in the road stand / In the middle of the picture is"
                   },
                   {
                     "t": "txt",
@@ -2874,10 +2243,18 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "Straightforward as it is, the drawing conveys deep meanings."
                   }
                 ],
-                "zh": "知识库黄金句型 ②：地点状语前置全倒装 + with 独立/伴随结构，单句直接拉高语法分。"
+                "zh": "知识库黄金句型 ②：地点状语前置全倒装 + with 伴随/分词短语，紧凑有力。",
+                "demo": {
+                  "p1_place": "At a fork in the road stand",
+                  "p1_who": "a group of graduates",
+                  "p1_part": "with an air of confusion on their faces, facing four different choices: hunting for a job, taking the postgraduate exam, going abroad and starting a business"
+                }
               },
               {
-                "label": "句型 ③ There be + with 伴随",
+                "id": "bp1-pic-single-there",
+                "name": "单图单主体 · 黄金句型 ③ There be + with 伴随",
+                "tag": "单图 · There be",
+                "when": "适用：任何单图场景稳妥兜底（如 2007 足球点球、2010 文化火锅）。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -2885,7 +2262,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "p1_be",
+                    "id": "bp1_th_be",
                     "opts": [
                       "is ",
                       "are "
@@ -2916,658 +2293,21 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "Straightforward as it is, the picture conveys deep meanings."
                   }
                 ],
-                "zh": "知识库黄金句型 ③：There is/are + 主体 + 地点 + 分词伴随 + with 细节。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 揭示观点与论证",
-            "title": "第二段 · 揭示观点与论证",
-            "alternatives": [
-              {
-                "label": "模板 A 原版（好处 + 反面对比 + 社科院调查）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Evidently,",
-                      "Clearly,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this drawing symbolically reveals a universal truth that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme",
-                    "ph": "核心主题词/观点",
-                    "hint": "如 being optimistic / companionship"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is of great importance to our lives. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_l1",
-                    "opts": [
-                      "Apparently,",
-                      "First and foremost,",
-                      "To begin with,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_s",
-                    "ph": "主题词",
-                    "hint": "如 optimism"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is beneficial to us in that it "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "benefit1",
-                    "ph": "核心好处 1（动词短语）",
-                    "hint": "如 makes us happy and helps us achieve success"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_contrast",
-                    "opts": [
-                      "On the contrary,",
-                      "By contrast,",
-                      "However,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "without "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_neg",
-                    "ph": "主题词/正面品质",
-                    "hint": "如 optimism / parents’ support"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", people would be more likely to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "neg_res",
-                    "ph": "反面后果",
-                    "hint": "如 fail or feel discouraged"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " when confronted with difficulties. "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "According to the latest survey carried out by the Chinese Academy of Social Sciences, around 75% of the respondents hold the view that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "survey_cl",
-                    "ph": "调查支持观点（完整分句）",
-                    "hint": "如 those who always maintain an optimistic attitude are more likely to be successful than those who do not"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_l2",
-                    "opts": [
-                      "What is more,",
-                      "Furthermore,",
-                      "Additionally,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "benefit2",
-                    "ph": "补充好处 2 或亮点短语（完整分句）",
-                    "hint": "如 people with a positive attitude can always find a silver lining when confronted with obstacles"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "揭示普遍真理（……至关重要）→ 正面好处（in that 原因状语）→ 反面对比假设 → 社科院 75% 调查数据佐证 → 补充好处 2。"
+                "zh": "知识库黄金句型 ③：There is/are + 主体 + 地点 + 分词动作 + with 伴随细节。",
+                "demo": {
+                  "p1_who": "a man on a football field",
+                  "p1_part": "preparing to shoot at the goal defended by a goalkeeper, with an image in his mind in which the huge goalkeeper fills the entire goal"
+                }
               },
               {
-                "label": "冲刺升级版（模糊调查机构 + 谚语加分）",
+                "id": "bp1-pic-scene",
+                "name": "单图群像场景 + 人物对话",
+                "tag": "群像场景 · 2023 龙舟赛同款",
+                "when": "适用：热闹群像或生活场景配人物对话（如 2023 龙舟赛）。",
                 "tokens": [
                   {
                     "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Evidently,",
-                      "Clearly,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this drawing symbolically reflects a widely-acknowledged fact that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme",
-                    "ph": "核心主题词/观点",
-                    "hint": "如 sticking to what you are interested in"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is of vital significance to our lives. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_l1",
-                    "opts": [
-                      "First and foremost,",
-                      "To begin with,",
-                      "Apparently,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "action_ing",
-                    "ph": "采取积极做法（doing）",
-                    "hint": "如 following your own hobbies"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", people are able to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "benefit1",
-                    "ph": "具体收获（动词原形）",
-                    "hint": "如 achieve success and reap rewards"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Just as an old saying goes, “There are no two identical leaves in the world, and everyone is born to be unique.” "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "According to a recent survey conducted by a research institute, around 73% of the respondents believe that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "survey_cl",
-                    "ph": "调查观点（完整分句）",
-                    "hint": "如 those who pursue their dreams are more likely to succeed than those who do not"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "冲刺防雷同版：采用“by doing + are able to”好处句 + 谚语金句 + 模糊调研机构表达（避免千篇一律写社科院）。"
-              },
-              {
-                "label": "举例论证版（同位语 + 强调句）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Evidently,",
-                      "Clearly,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this drawing metaphorically demonstrates a universal truth that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme",
-                    "ph": "核心主题词/观点",
-                    "hint": "如 perseverance / interdisciplinary learning"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " plays an indispensable positive role in "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "field",
-                    "ph": "作用领域",
-                    "hint": "如 personal growth and career success"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "At this very moment, a typical example pops into my mind—"
-                  },
-                  {
-                    "t": "slot",
-                    "id": "example_subj",
-                    "ph": "具体人物或事例（名词/同位语）",
-                    "hint": "如 a renowned scientist or my cousin"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", who "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "example_act",
-                    "ph": "所做之事（谓语部分）",
-                    "hint": "如 overcame numerous setbacks through persistent efforts"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "It is "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_s",
-                    "ph": "核心主题词",
-                    "hint": "如 perseverance"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "example_res",
-                    "ph": "强调结果（谓语部分）",
-                    "hint": "如 enabled him to attain remarkable achievements"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_l2",
-                    "opts": [
-                      "What’s more,",
-                      "Besides,",
-                      "In addition,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_s2",
-                    "ph": "主题词",
-                    "hint": "如 this quality"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " provides us with a golden chance to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "benefit2",
-                    "ph": "进一步好处（动词原形）",
-                    "hint": "如 broaden our horizons and realize our dreams"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "举例论证变式：引出观点 → 破折号同位语 + 定语从句举具体事例 → It is ... that ... 强调句点题 → 补充好处。"
-              },
-              {
-                "label": "正反碰撞版（利大于弊 · 适合中立/争议话题）",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "When it comes to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme",
-                    "ph": "核心话题",
-                    "hint": "如 attending lectures outside one’s major"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", views may vary from person to person. Some people argue that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "demerit",
-                    "ph": "反方担忧/弊端（完整分句）",
-                    "hint": "如 it may distract students from their own specialization"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_turn",
-                    "opts": [
-                      "However,",
-                      "Nevertheless,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "I embrace an entirely different view. From my perspective, the merits of "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_s",
-                    "ph": "核心话题",
-                    "hint": "如 interdisciplinary learning"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " far outweigh its demerits. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_l1",
-                    "opts": [
-                      "To begin with,",
-                      "First and foremost,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "it is beneficial to us in that it "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "benefit1",
-                    "ph": "核心优势 1",
-                    "hint": "如 equips us with versatile skills for the job market"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_l2",
-                    "opts": [
-                      "Furthermore,",
-                      "What’s more,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "it is conducive to the development of "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "benefit2",
-                    "ph": "促进发展的方面",
-                    "hint": "如 innovative thinking and problem-solving abilities"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "适合双观点碰撞或中立话题：先让步指出少数人担忧，再转折亮明“利远大于弊”，分两点论证。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 总结与展望",
-            "title": "第三段 · 总结与展望",
-            "alternatives": [
-              {
-                "label": "最稳万能展望（模板 A/B 原版）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p3_lead",
-                    "opts": [
-                      "From the preceding discussion, it is readily apparent that ",
-                      "From what has been discussed above, we can safely draw the conclusion that "
-                    ]
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_theme",
-                    "ph": "核心主题词/正面现象",
-                    "hint": "如 cultural inheritance / physical exercise"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " exerts positive effects and helps people "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_res",
-                    "ph": "积极结果（动词原形）",
-                    "hint": "如 embrace a promising future / pursue a better quality of life"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "We have every reason to believe that by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_act",
-                    "ph": "具体积极行动（doing）",
-                    "hint": "如 always maintaining this attitude / building more public facilities"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", we can make more remarkable achievements and open up a better future."
-                  }
-                ],
-                "zh": "总结正面价值 + 展望未来（We have every reason to believe that by doing ...），稳妥零失误。"
-              },
-              {
-                "label": "图表趋势延续版（2025/2026 图表专属）",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Based on the statistics and analyses above, we may reasonably draw a conclusion that this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p3_noun",
-                    "opts": [
-                      "trend",
-                      "phenomenon"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is normal and positive, because it "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_why",
-                    "ph": "核心社会意义（谓语）",
-                    "hint": "如 reflects the progress of society and the improvement of people’s living standards"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p3_conn",
-                    "opts": [
-                      "Therefore,",
-                      "Hence,",
-                      "Consequently,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "I firmly believe that it is bound to continue in the years to come."
-                  }
-                ],
-                "zh": "专为动态/静态正面图表设计：判断趋势正常且积极 + 点明社会意义 + 预测未来将延续。"
-              },
-              {
-                "label": "Only 部分倒装提分收官",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "From the preceding discussion, it is readily apparent that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_theme",
-                    "ph": "核心主题词",
-                    "hint": "如 perseverance and interdisciplinary learning"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " exerts positive effects and helps people embrace a promising future. "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Only by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_act",
-                    "ph": "持续努力的具体方式（doing）",
-                    "hint": "如 making constant efforts and never stopping making progress"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " can we attain outstanding accomplishments and realize our dreams."
-                  }
-                ],
-                "zh": "Only by ... can we ... 部分倒装收尾，最后一句给阅卷老师留下高分语法印象。"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "big-phenom",
-    "part": "big",
-    "name": "图画 · 现象 + 原因分析（模板 B · 图画版）",
-    "desc": "适用：正面社会热点、传统文化热、社会新风尚（如 2023 龙舟赛、2024 公园健身图文）。",
-    "targetWords": "185–215 词",
-    "variants": [
-      {
-        "id": "pic-phenom",
-        "name": "单图画描图 + 三因分析",
-        "demo": {
-          "label": "填入 2023 龙舟赛 示例",
-          "values": {
-            "p1_scene": "a crowd of people on the bridge are watching an exciting dragon-boat race",
-            "p1_detail": "An old woman says to her husband in an excited tone, “It is great! More and more people are beginning to take part in the dragon-boat race in our village.”",
-            "phenom": "an increasing number of people now pay more attention to Chinese traditional culture",
-            "factor1_bg": "society",
-            "factor1_act": "realize that Chinese traditional culture is extensive and profound",
-            "factor1_em": "preserving traditional festivals",
-            "factor2_subj": "the mass media",
-            "factor2_act": "learn more about traditional culture through TV series and various books",
-            "factor3_pol": "cultural construction",
-            "p3_theme": "cultural inheritance",
-            "p3_res": "embrace a promising life",
-            "p3_act": "spreading traditional culture"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 场景描述与过渡",
-            "title": "第一段 · 图画场景与过渡",
-            "alternatives": [
-              {
-                "label": "图画总述 + 人物对话",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p1_open",
+                    "id": "bp1_sc_open",
                     "opts": [
                       "As is shown above, ",
                       "It is vividly depicted that "
@@ -3598,3626 +2338,17 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "Straightforward as it is, the drawing conveys deep meanings."
                   }
                 ],
-                "zh": "引入图画 → 描写主要场景与人物对话/细节 → 倒装过渡句衔接第二段。"
+                "zh": "引入画面核心场景 → 补充人物对话或关键细节 → 万能过渡句衔接第二段。",
+                "demo": {
+                  "p1_scene": "a crowd of people on the bridge are watching an exciting dragon-boat race",
+                  "p1_detail": "An old woman says to her husband in an excited tone, “It is great! More and more people are beginning to take part in the dragon-boat race in our village.”"
+                }
               },
               {
-                "label": "图文结合版（2024 公园健身式）",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "As is shown above in the left picture, "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p1_scene",
-                    "ph": "左图人物动作与对话",
-                    "hint": "如 several residents are doing exercise in a newly-built park"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_mid",
-                    "opts": [
-                      "Meanwhile,",
-                      "At the same time,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "in the right "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_ct",
-                    "opts": [
-                      "bar chart",
-                      "line chart",
-                      "table"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", the number of "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p1_detail",
-                    "ph": "右图指标与起止变化",
-                    "hint": "如 parks in a certain city increased continuously from 406 in 2020 to 670 in 2022"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "2024 英一新题型“左图画 + 右图表”专用开头：左图现在进行时 + Meanwhile + 右图一般过去时数据。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 现象揭示与三因分析",
-            "title": "第二段 · 现象揭示与原因分析",
-            "alternatives": [
-              {
-                "label": "模板 B 经典三因（经济/社会 + 媒体/科技 + 政府政策）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Evidently,",
-                      "Clearly,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_mat",
-                    "opts": [
-                      "chart",
-                      "drawing",
-                      "table",
-                      "drawing and chart"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " symbolically reflects a widely-acknowledged phenomenon that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "phenom",
-                    "ph": "概括核心社会现象（完整分句）",
-                    "hint": "如 an increasing number of people now pay more attention to physical health"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Several factors may account for this phenomenon. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f1",
-                    "opts": [
-                      "First of all,",
-                      "To begin with,",
-                      "First and foremost,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "with the development of "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_bg",
-                    "ph": "社会/经济背景",
-                    "hint": "如 the economy and the improvement of living standards"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", people in mounting numbers begin to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_act",
-                    "ph": "意识/需求转变（动词原形）",
-                    "hint": "如 realize the importance of keeping fit"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", laying emphasis on "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_em",
-                    "ph": "具体重视的行为（doing/名词）",
-                    "hint": "如 taking exercise regularly"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f2",
-                    "opts": [
-                      "What’s more,",
-                      "Furthermore,",
-                      "In addition,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor2_subj",
-                    "ph": "媒体/科技因素",
-                    "hint": "如 the mass media / technological innovation"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " also proves responsible for this trend in that people can "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor2_act",
-                    "ph": "具体便利或获取方式（动词原形）",
-                    "hint": "如 access relevant information more easily than before"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", which exerts significant influence on their behavior. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f3",
-                    "opts": [
-                      "Besides,",
-                      "Last but not least,",
-                      "Moreover,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "the positive guidance of governmental policies on "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor3_pol",
-                    "ph": "政策引导领域（名词短语）",
-                    "hint": "如 public facilities and cultural construction"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is another key factor that can’t be ignored."
-                  }
-                ],
-                "zh": "2023–2026 真题王牌骨架：引出现象 → 总起句 → 原因 1（经济与生活水平 + 分词伴随）→ 原因 2（媒体/科技 + in that + 非限定从）→ 原因 3（政府政策定语从句）。"
-              },
-              {
-                "label": "设问引入 + 主语从句进阶版",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Clearly,",
-                      "Evidently,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_mat",
-                    "opts": [
-                      "chart",
-                      "table",
-                      "drawing"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " reflects a common phenomenon that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "phenom",
-                    "ph": "概括核心现象（完整分句）",
-                    "hint": "如 the ownership of durable consumer goods has been on a steady rise"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "What exactly contributes to this phenomenon? It is a thought-provoking question. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f1",
-                    "opts": [
-                      "First of all,",
-                      "To begin with,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "with "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_bg",
-                    "ph": "宏观趋势背景",
-                    "hint": "如 the aging population and rapid economic growth"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", people in mounting numbers "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_act",
-                    "ph": "具体表现（谓语）",
-                    "hint": "如 expect better services and products"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", leading to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_em",
-                    "ph": "直接结果（名词短语）",
-                    "hint": "如 rising public demand"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f2",
-                    "opts": [
-                      "Last but not least,",
-                      "What’s more,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "that a majority of people begin to attach importance to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_s",
-                    "ph": "主题词",
-                    "hint": "如 this trend"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is mainly due to the fact that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "deep_reason",
-                    "ph": "深层原因（完整分句）",
-                    "hint": "如 it directly enhances their quality of life and efficiency"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "设问句开头提亮 + 主语从句（That ... is mainly due to the fact that ...）打造高分句式。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 总结与展望",
-            "title": "第三段 · 总结肯定与展望",
-            "alternatives": [
-              {
-                "label": "最稳万能展望（模板 A/B 原版）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p3_lead",
-                    "opts": [
-                      "From the preceding discussion, it is readily apparent that ",
-                      "From what has been discussed above, we can safely draw the conclusion that "
-                    ]
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_theme",
-                    "ph": "核心主题词/正面现象",
-                    "hint": "如 cultural inheritance / physical exercise"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " exerts positive effects and helps people "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_res",
-                    "ph": "积极结果（动词原形）",
-                    "hint": "如 embrace a promising future / pursue a better quality of life"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "We have every reason to believe that by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_act",
-                    "ph": "具体积极行动（doing）",
-                    "hint": "如 always maintaining this attitude / building more public facilities"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", we can make more remarkable achievements and open up a better future."
-                  }
-                ],
-                "zh": "总结正面价值 + 展望未来（We have every reason to believe that by doing ...），稳妥零失误。"
-              },
-              {
-                "label": "图表趋势延续版（2025/2026 图表专属）",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Based on the statistics and analyses above, we may reasonably draw a conclusion that this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p3_noun",
-                    "opts": [
-                      "trend",
-                      "phenomenon"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is normal and positive, because it "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_why",
-                    "ph": "核心社会意义（谓语）",
-                    "hint": "如 reflects the progress of society and the improvement of people’s living standards"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p3_conn",
-                    "opts": [
-                      "Therefore,",
-                      "Hence,",
-                      "Consequently,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "I firmly believe that it is bound to continue in the years to come."
-                  }
-                ],
-                "zh": "专为动态/静态正面图表设计：判断趋势正常且积极 + 点明社会意义 + 预测未来将延续。"
-              },
-              {
-                "label": "Only 部分倒装提分收官",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "From the preceding discussion, it is readily apparent that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_theme",
-                    "ph": "核心主题词",
-                    "hint": "如 perseverance and interdisciplinary learning"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " exerts positive effects and helps people embrace a promising future. "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Only by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_act",
-                    "ph": "持续努力的具体方式（doing）",
-                    "hint": "如 making constant efforts and never stopping making progress"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " can we attain outstanding accomplishments and realize our dreams."
-                  }
-                ],
-                "zh": "Only by ... can we ... 部分倒装收尾，最后一句给阅卷老师留下高分语法印象。"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "big-chart-dyn",
-    "part": "big",
-    "name": "图表 · 动态趋势（模板 B · 折线/表格/柱图）",
-    "desc": "适用：2025 耐用消费品表格、2024 公园柱图、2023 英二健康素养折线图等含年份变化的动态图表（务必用一般过去时！）。",
-    "targetWords": "185–215 词",
-    "variants": [
-      {
-        "id": "single-var",
-        "name": "单变量动态趋势（折线图 / 单柱图）",
-        "demo": {
-          "label": "填入 2023 英二改编（居民健康素养折线图）示例",
-          "values": {
-            "chart_type": "line chart",
-            "chart_topic": "the level of health literacy among Chinese residents over a decade",
-            "metric": "the figure",
-            "y1": "2012",
-            "y2": "2021",
-            "v1": "8.80%",
-            "v2": "11.58%",
-            "ymid": "2016",
-            "v3": "25.40%",
-            "phenom": "an increasing number of Chinese citizens now pay greater attention to personal health and scientific wellness",
-            "factor1_bg": "the economy and the improvement of living standards",
-            "factor1_act": "value physical and mental well-being",
-            "factor1_em": "learning practical health knowledge",
-            "factor2_subj": "the mass media",
-            "factor2_act": "easily obtain accurate health guidance through short videos and news platforms",
-            "factor3_pol": "public health publicity",
-            "p3_theme": "enhancing health literacy",
-            "p3_res": "embrace a healthier life",
-            "p3_act": "continuously advancing health education"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 动态图表描述",
-            "title": "第一段 · 动态趋势描述（一般过去时）",
-            "alternatives": [
-              {
-                "label": "三节点动态趋势（起点 → 拐点 → 终点）",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "The "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "chart_type",
-                    "ph": "图表类型",
-                    "hint": "line chart / bar chart / table"
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_v",
-                    "opts": [
-                      "illustrates",
-                      "shows",
-                      "presents"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "chart_topic",
-                    "ph": "图表核心主题（译标题）",
-                    "hint": "如 the level of health literacy among Chinese residents"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "It can be seen that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "metric",
-                    "ph": "统计指标",
-                    "hint": "如 the figure / the number of ..."
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_tr",
-                    "opts": [
-                      "showed an upward trend",
-                      "showed a downward trend"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " from "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "y1",
-                    "ph": "起始年份",
-                    "hint": "2012"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "y2",
-                    "ph": "结束年份",
-                    "hint": "2021"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "To be specific, it "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_mv1",
-                    "opts": [
-                      "rose steadily",
-                      "climbed gradually",
-                      "fell steadily"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " from "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "v1",
-                    "ph": "数值一（含单位）",
-                    "hint": "8.80%"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " in "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "y1",
-                    "ph": "起始年份",
-                    "hint": "2012"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "v2",
-                    "ph": "中间数值",
-                    "hint": "11.58%"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " in "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "ymid",
-                    "ph": "中间节点年份",
-                    "hint": "2016"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", and then "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_mv2",
-                    "opts": [
-                      "surged sharply",
-                      "jumped dramatically",
-                      "dropped sharply"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "v3",
-                    "ph": "终点数值",
-                    "hint": "25.40%"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " in "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "y2",
-                    "ph": "结束年份",
-                    "hint": "2021"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Straightforward as it is, the chart conveys deep meanings."
-                  }
-                ],
-                "zh": "知识库动态趋势单变量模板：总述主题 → 整体趋势（一般过去时）→ 抓起止与拐点三数据精确描述 → 万能过渡句。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 现象与三因分析",
-            "title": "第二段 · 现象揭示与原因分析",
-            "alternatives": [
-              {
-                "label": "模板 B 经典三因（经济/社会 + 媒体/科技 + 政府政策）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Evidently,",
-                      "Clearly,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_mat",
-                    "opts": [
-                      "chart",
-                      "drawing",
-                      "table",
-                      "drawing and chart"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " symbolically reflects a widely-acknowledged phenomenon that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "phenom",
-                    "ph": "概括核心社会现象（完整分句）",
-                    "hint": "如 an increasing number of people now pay more attention to physical health"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Several factors may account for this phenomenon. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f1",
-                    "opts": [
-                      "First of all,",
-                      "To begin with,",
-                      "First and foremost,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "with the development of "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_bg",
-                    "ph": "社会/经济背景",
-                    "hint": "如 the economy and the improvement of living standards"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", people in mounting numbers begin to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_act",
-                    "ph": "意识/需求转变（动词原形）",
-                    "hint": "如 realize the importance of keeping fit"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", laying emphasis on "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_em",
-                    "ph": "具体重视的行为（doing/名词）",
-                    "hint": "如 taking exercise regularly"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f2",
-                    "opts": [
-                      "What’s more,",
-                      "Furthermore,",
-                      "In addition,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor2_subj",
-                    "ph": "媒体/科技因素",
-                    "hint": "如 the mass media / technological innovation"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " also proves responsible for this trend in that people can "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor2_act",
-                    "ph": "具体便利或获取方式（动词原形）",
-                    "hint": "如 access relevant information more easily than before"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", which exerts significant influence on their behavior. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f3",
-                    "opts": [
-                      "Besides,",
-                      "Last but not least,",
-                      "Moreover,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "the positive guidance of governmental policies on "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor3_pol",
-                    "ph": "政策引导领域（名词短语）",
-                    "hint": "如 public facilities and cultural construction"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is another key factor that can’t be ignored."
-                  }
-                ],
-                "zh": "2023–2026 真题王牌骨架：引出现象 → 总起句 → 原因 1（经济与生活水平 + 分词伴随）→ 原因 2（媒体/科技 + in that + 非限定从）→ 原因 3（政府政策定语从句）。"
-              },
-              {
-                "label": "设问引入 + 主语从句进阶版",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Clearly,",
-                      "Evidently,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_mat",
-                    "opts": [
-                      "chart",
-                      "table",
-                      "drawing"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " reflects a common phenomenon that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "phenom",
-                    "ph": "概括核心现象（完整分句）",
-                    "hint": "如 the ownership of durable consumer goods has been on a steady rise"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "What exactly contributes to this phenomenon? It is a thought-provoking question. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f1",
-                    "opts": [
-                      "First of all,",
-                      "To begin with,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "with "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_bg",
-                    "ph": "宏观趋势背景",
-                    "hint": "如 the aging population and rapid economic growth"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", people in mounting numbers "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_act",
-                    "ph": "具体表现（谓语）",
-                    "hint": "如 expect better services and products"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", leading to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_em",
-                    "ph": "直接结果（名词短语）",
-                    "hint": "如 rising public demand"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f2",
-                    "opts": [
-                      "Last but not least,",
-                      "What’s more,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "that a majority of people begin to attach importance to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_s",
-                    "ph": "主题词",
-                    "hint": "如 this trend"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is mainly due to the fact that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "deep_reason",
-                    "ph": "深层原因（完整分句）",
-                    "hint": "如 it directly enhances their quality of life and efficiency"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "设问句开头提亮 + 主语从句（That ... is mainly due to the fact that ...）打造高分句式。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 总结与趋势展望",
-            "title": "第三段 · 总结肯定与展望",
-            "alternatives": [
-              {
-                "label": "最稳万能展望（模板 A/B 原版）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p3_lead",
-                    "opts": [
-                      "From the preceding discussion, it is readily apparent that ",
-                      "From what has been discussed above, we can safely draw the conclusion that "
-                    ]
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_theme",
-                    "ph": "核心主题词/正面现象",
-                    "hint": "如 cultural inheritance / physical exercise"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " exerts positive effects and helps people "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_res",
-                    "ph": "积极结果（动词原形）",
-                    "hint": "如 embrace a promising future / pursue a better quality of life"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "We have every reason to believe that by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_act",
-                    "ph": "具体积极行动（doing）",
-                    "hint": "如 always maintaining this attitude / building more public facilities"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", we can make more remarkable achievements and open up a better future."
-                  }
-                ],
-                "zh": "总结正面价值 + 展望未来（We have every reason to believe that by doing ...），稳妥零失误。"
-              },
-              {
-                "label": "图表趋势延续版（2025/2026 图表专属）",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Based on the statistics and analyses above, we may reasonably draw a conclusion that this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p3_noun",
-                    "opts": [
-                      "trend",
-                      "phenomenon"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is normal and positive, because it "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_why",
-                    "ph": "核心社会意义（谓语）",
-                    "hint": "如 reflects the progress of society and the improvement of people’s living standards"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p3_conn",
-                    "opts": [
-                      "Therefore,",
-                      "Hence,",
-                      "Consequently,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "I firmly believe that it is bound to continue in the years to come."
-                  }
-                ],
-                "zh": "专为动态/静态正面图表设计：判断趋势正常且积极 + 点明社会意义 + 预测未来将延续。"
-              },
-              {
-                "label": "Only 部分倒装提分收官",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "From the preceding discussion, it is readily apparent that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_theme",
-                    "ph": "核心主题词",
-                    "hint": "如 perseverance and interdisciplinary learning"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " exerts positive effects and helps people embrace a promising future. "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Only by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_act",
-                    "ph": "持续努力的具体方式（doing）",
-                    "hint": "如 making constant efforts and never stopping making progress"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " can we attain outstanding accomplishments and realize our dreams."
-                  }
-                ],
-                "zh": "Only by ... can we ... 部分倒装收尾，最后一句给阅卷老师留下高分语法印象。"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "multi-var",
-        "name": "多变量对比（表格 / 多柱图 · 如 2025 耐用消费品）",
-        "demo": {
-          "label": "填入 2025 耐用消费品表格 示例",
-          "values": {
-            "chart_type": "table",
-            "chart_topic": "the average number of major durable consumer goods per hundred households nationwide in recent years",
-            "y1": "2014",
-            "y2": "2023",
-            "varA": "air conditioners",
-            "a1": "75.2",
-            "a2": "145.9",
-            "varB": "washing machines",
-            "b1": "83.7",
-            "b2": "98.2",
-            "varC": "refrigerators",
-            "c1": "85.5",
-            "c2": "103.4",
-            "phenom": "the ownership of major durable consumer goods among Chinese residents has been on a steady rise",
-            "factor1_bg": "China’s economy and the improvement of living standards",
-            "factor1_act": "afford more high-quality household appliances",
-            "factor1_em": "upgrading daily living comfort",
-            "factor2_subj": "technological advancements",
-            "factor2_act": "improve efficiency and save energy by using new equipment",
-            "factor3_pol": "household appliance subsidy programs",
-            "p3_theme": "the increasing ownership of durable consumer goods",
-            "p3_res": "enjoy a higher quality of life",
-            "p3_act": "promoting technological innovation and supportive policies",
-            "p3_why": "reflects the progress of society and the improvement of people’s living standards"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 多变量表格/图表描图",
-            "title": "第一段 · 多变量动态对比（一般过去时）",
-            "alternatives": [
-              {
-                "label": "三项并列增长（2025 表格同款）",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "The "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "chart_type",
-                    "ph": "图表类型",
-                    "hint": "table / bar chart"
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_v",
-                    "opts": [
-                      "illustrates",
-                      "shows",
-                      "presents"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "chart_topic",
-                    "ph": "图表核心主题",
-                    "hint": "如 the average number of durable consumer goods per hundred households"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "It can be seen that, from "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "y1",
-                    "ph": "起始年份",
-                    "hint": "2014"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "y2",
-                    "ph": "结束年份",
-                    "hint": "2023"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", the number of "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "varA",
-                    "ph": "变量 A",
-                    "hint": "air conditioners"
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_va",
-                    "opts": [
-                      "rose from",
-                      "increased dramatically from",
-                      "surged from"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "a1",
-                    "ph": "A 起点",
-                    "hint": "75.2"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "a2",
-                    "ph": "A 终点",
-                    "hint": "145.9"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ", "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "varB",
-                    "ph": "变量 B",
-                    "hint": "washing machines"
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_vb",
-                    "opts": [
-                      "increased from",
-                      "grew from",
-                      "climbed from"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "b1",
-                    "ph": "B 起点",
-                    "hint": "83.7"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "b2",
-                    "ph": "B 终点",
-                    "hint": "98.2"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", and "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "varC",
-                    "ph": "变量 C",
-                    "hint": "refrigerators"
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_vc",
-                    "opts": [
-                      "grew from",
-                      "went up from"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "c1",
-                    "ph": "C 起点",
-                    "hint": "85.5"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "c2",
-                    "ph": "C 终点",
-                    "hint": "103.4"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Straightforward as it is, the table conveys deep meanings."
-                  }
-                ],
-                "zh": "2025 英一纯表格标准写法：总述主题 + 用 rose / increased / grew 三个不同动词错落描写三列数据，避免重复。"
-              },
-              {
-                "label": "一升一降反向对比（while / By contrast）",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "The "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "chart_type",
-                    "ph": "图表类型",
-                    "hint": "table / bar chart"
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_v",
-                    "opts": [
-                      "illustrates",
-                      "shows"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "chart_topic",
-                    "ph": "图表核心主题",
-                    "hint": "如 the changes in ..."
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "It can be seen that the number of "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "varA",
-                    "ph": "变量 A",
-                    "hint": "如 domestic brands"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " increased dramatically from "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "a1",
-                    "ph": "A 起点",
-                    "hint": "25%"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " in "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "y1",
-                    "ph": "起始年",
-                    "hint": "2018"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "a2",
-                    "ph": "A 终点",
-                    "hint": "40%"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " in "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "y2",
-                    "ph": "结束年",
-                    "hint": "2023"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_wh",
-                    "opts": [
-                      "while",
-                      "whereas"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " that of "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "varB",
-                    "ph": "变量 B",
-                    "hint": "如 foreign brands"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " decreased significantly from "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "b1",
-                    "ph": "B 起点",
-                    "hint": "35%"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "b2",
-                    "ph": "B 终点",
-                    "hint": "20%"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " during the same period. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_cmp",
-                    "opts": [
-                      "Meanwhile,",
-                      "By contrast,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "there was a slight growth in that of "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "varC",
-                    "ph": "变量 C",
-                    "hint": "如 other brands"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "知识库多变量一升一降对比模板：while 连接增减对比，that of 巧妙避免重复主语。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 现象与三因分析",
-            "title": "第二段 · 现象揭示与原因分析",
-            "alternatives": [
-              {
-                "label": "模板 B 经典三因（经济/社会 + 媒体/科技 + 政府政策）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Evidently,",
-                      "Clearly,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_mat",
-                    "opts": [
-                      "chart",
-                      "drawing",
-                      "table",
-                      "drawing and chart"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " symbolically reflects a widely-acknowledged phenomenon that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "phenom",
-                    "ph": "概括核心社会现象（完整分句）",
-                    "hint": "如 an increasing number of people now pay more attention to physical health"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Several factors may account for this phenomenon. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f1",
-                    "opts": [
-                      "First of all,",
-                      "To begin with,",
-                      "First and foremost,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "with the development of "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_bg",
-                    "ph": "社会/经济背景",
-                    "hint": "如 the economy and the improvement of living standards"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", people in mounting numbers begin to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_act",
-                    "ph": "意识/需求转变（动词原形）",
-                    "hint": "如 realize the importance of keeping fit"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", laying emphasis on "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_em",
-                    "ph": "具体重视的行为（doing/名词）",
-                    "hint": "如 taking exercise regularly"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f2",
-                    "opts": [
-                      "What’s more,",
-                      "Furthermore,",
-                      "In addition,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor2_subj",
-                    "ph": "媒体/科技因素",
-                    "hint": "如 the mass media / technological innovation"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " also proves responsible for this trend in that people can "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor2_act",
-                    "ph": "具体便利或获取方式（动词原形）",
-                    "hint": "如 access relevant information more easily than before"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", which exerts significant influence on their behavior. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f3",
-                    "opts": [
-                      "Besides,",
-                      "Last but not least,",
-                      "Moreover,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "the positive guidance of governmental policies on "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor3_pol",
-                    "ph": "政策引导领域（名词短语）",
-                    "hint": "如 public facilities and cultural construction"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is another key factor that can’t be ignored."
-                  }
-                ],
-                "zh": "2023–2026 真题王牌骨架：引出现象 → 总起句 → 原因 1（经济与生活水平 + 分词伴随）→ 原因 2（媒体/科技 + in that + 非限定从）→ 原因 3（政府政策定语从句）。"
-              },
-              {
-                "label": "设问引入 + 主语从句进阶版",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Clearly,",
-                      "Evidently,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_mat",
-                    "opts": [
-                      "chart",
-                      "table",
-                      "drawing"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " reflects a common phenomenon that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "phenom",
-                    "ph": "概括核心现象（完整分句）",
-                    "hint": "如 the ownership of durable consumer goods has been on a steady rise"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "What exactly contributes to this phenomenon? It is a thought-provoking question. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f1",
-                    "opts": [
-                      "First of all,",
-                      "To begin with,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "with "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_bg",
-                    "ph": "宏观趋势背景",
-                    "hint": "如 the aging population and rapid economic growth"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", people in mounting numbers "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_act",
-                    "ph": "具体表现（谓语）",
-                    "hint": "如 expect better services and products"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", leading to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_em",
-                    "ph": "直接结果（名词短语）",
-                    "hint": "如 rising public demand"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f2",
-                    "opts": [
-                      "Last but not least,",
-                      "What’s more,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "that a majority of people begin to attach importance to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_s",
-                    "ph": "主题词",
-                    "hint": "如 this trend"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is mainly due to the fact that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "deep_reason",
-                    "ph": "深层原因（完整分句）",
-                    "hint": "如 it directly enhances their quality of life and efficiency"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "设问句开头提亮 + 主语从句（That ... is mainly due to the fact that ...）打造高分句式。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 总结与趋势展望",
-            "title": "第三段 · 总结肯定与展望",
-            "alternatives": [
-              {
-                "label": "最稳万能展望（模板 A/B 原版）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p3_lead",
-                    "opts": [
-                      "From the preceding discussion, it is readily apparent that ",
-                      "From what has been discussed above, we can safely draw the conclusion that "
-                    ]
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_theme",
-                    "ph": "核心主题词/正面现象",
-                    "hint": "如 cultural inheritance / physical exercise"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " exerts positive effects and helps people "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_res",
-                    "ph": "积极结果（动词原形）",
-                    "hint": "如 embrace a promising future / pursue a better quality of life"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "We have every reason to believe that by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_act",
-                    "ph": "具体积极行动（doing）",
-                    "hint": "如 always maintaining this attitude / building more public facilities"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", we can make more remarkable achievements and open up a better future."
-                  }
-                ],
-                "zh": "总结正面价值 + 展望未来（We have every reason to believe that by doing ...），稳妥零失误。"
-              },
-              {
-                "label": "图表趋势延续版（2025/2026 图表专属）",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Based on the statistics and analyses above, we may reasonably draw a conclusion that this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p3_noun",
-                    "opts": [
-                      "trend",
-                      "phenomenon"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is normal and positive, because it "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_why",
-                    "ph": "核心社会意义（谓语）",
-                    "hint": "如 reflects the progress of society and the improvement of people’s living standards"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p3_conn",
-                    "opts": [
-                      "Therefore,",
-                      "Hence,",
-                      "Consequently,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "I firmly believe that it is bound to continue in the years to come."
-                  }
-                ],
-                "zh": "专为动态/静态正面图表设计：判断趋势正常且积极 + 点明社会意义 + 预测未来将延续。"
-              },
-              {
-                "label": "Only 部分倒装提分收官",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "From the preceding discussion, it is readily apparent that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_theme",
-                    "ph": "核心主题词",
-                    "hint": "如 perseverance and interdisciplinary learning"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " exerts positive effects and helps people embrace a promising future. "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Only by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_act",
-                    "ph": "持续努力的具体方式（doing）",
-                    "hint": "如 making constant efforts and never stopping making progress"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " can we attain outstanding accomplishments and realize our dreams."
-                  }
-                ],
-                "zh": "Only by ... can we ... 部分倒装收尾，最后一句给阅卷老师留下高分语法印象。"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "big-chart-stat",
-    "part": "big",
-    "name": "图表 · 静态占比（模板 B · 饼图/柱图/双图）",
-    "desc": "适用：2026 养老机器人双图、2026 英二儿童户外活动、2024 英二劳动实践课等百分比分布图（用一般现在时！）。",
-    "targetWords": "190–215 词",
-    "variants": [
-      {
-        "id": "stat-full",
-        "name": "完整扩写版 / 精简速记版（单图占比）",
-        "demo": {
-          "label": "填入 2024 英二改编（高校劳动实践课）示例",
-          "values": {
-            "chart_type": "bar chart",
-            "chart_topic": "the results of a survey on university students’ major gains from a labor practice course",
-            "itemA": "learning relevant knowledge",
-            "pctA": "91.30%",
-            "itemB": "improving hands-on ability",
-            "pctB": "84.80%",
-            "itemC": "feeling relaxed and cheerful",
-            "pctC": "54.40%",
-            "itemD": "enhancing teamwork skills",
-            "pctD": "32.60%",
-            "phenom": "labor practice courses are playing an increasingly vital role in college students’ all-around development",
-            "factor1_bg": "higher education",
-            "factor1_act": "realize that book knowledge alone is insufficient",
-            "factor1_em": "combining theory with practice",
-            "factor2_subj": "hands-on campus practice",
-            "factor2_act": "release pressure from study and broaden their horizons",
-            "factor3_pol": "comprehensive quality education",
-            "p3_theme": "labor education",
-            "p3_res": "embrace a promising future",
-            "p3_act": "integrating practice into campus curricula"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 静态占比描述",
-            "title": "第一段 · 静态占比描述（一般现在时）",
-            "alternatives": [
-              {
-                "label": "完整扩写版（accounts for + which take up ... respectively）",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "The "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "chart_type",
-                    "ph": "图表类型",
-                    "hint": "bar chart / pie chart"
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_v",
-                    "opts": [
-                      "illustrates",
-                      "shows",
-                      "presents"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "chart_topic",
-                    "ph": "图表核心主题",
-                    "hint": "如 the findings of a survey concerning ..."
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "It can be seen that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "itemA",
-                    "ph": "占比第一项 A",
-                    "hint": "如 satisfying curiosity"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " accounts for the largest share, with a proportion of "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "pctA",
-                    "ph": "占比 A",
-                    "hint": "54.60%"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", followed by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "itemB",
-                    "ph": "第二项 B",
-                    "hint": "如 developing observation skills"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " and "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "itemC",
-                    "ph": "第三项 C",
-                    "hint": "如 building physical fitness"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", which take up "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "pctB",
-                    "ph": "占比 B",
-                    "hint": "54.50%"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " and "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "pctC",
-                    "ph": "占比 C",
-                    "hint": "37.20%"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " respectively. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_cmp",
-                    "opts": [
-                      "By contrast,",
-                      "Meanwhile,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "itemD",
-                    "ph": "末项 D",
-                    "hint": "如 strengthening parent-child interaction"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " only makes up "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "pctD",
-                    "ph": "占比 D",
-                    "hint": "33.20%"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Straightforward as it is, the chart conveys deep meanings."
-                  }
-                ],
-                "zh": "知识库高分扩写版：accounts for + 非限制性定语从句 which take up ... respectively + By contrast 收尾末项。"
-              },
-              {
-                "label": "精简速记版（ranks first at ... followed by ...）",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "The "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "chart_type",
-                    "ph": "图表类型",
-                    "hint": "bar chart / pie chart"
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_v",
-                    "opts": [
-                      "illustrates",
-                      "shows"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "chart_topic",
-                    "ph": "图表核心主题",
-                    "hint": "如 university students’ major gains from a labor practice course"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "It can be seen that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "itemA",
-                    "ph": "第一项 A",
-                    "hint": "如 learning relevant knowledge"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " ranks first at "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "pctA",
-                    "ph": "占比 A",
-                    "hint": "91.30%"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", followed by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "itemB",
-                    "ph": "第二项 B",
-                    "hint": "如 improving hands-on ability"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " at "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "pctB",
-                    "ph": "占比 B",
-                    "hint": "84.80%"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " and "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "itemC",
-                    "ph": "第三项 C",
-                    "hint": "如 feeling relaxed and cheerful"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " at "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "pctC",
-                    "ph": "占比 C",
-                    "hint": "54.40%"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_cmp",
-                    "opts": [
-                      "By contrast,",
-                      "Meanwhile,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "itemD",
-                    "ph": "末项 D",
-                    "hint": "如 enhancing teamwork skills"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " makes up "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "pctD",
-                    "ph": "占比 D",
-                    "hint": "32.60%"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Straightforward as it is, the chart conveys deep meanings."
-                  }
-                ],
-                "zh": "知识库考场速记版：ranks first at ... followed by ... at ... and ... at ... 简洁紧凑、极不易出语法错。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 原因分析 / 价值论证",
-            "title": "第二段 · 原因分析与论证",
-            "alternatives": [
-              {
-                "label": "模板 B 经典三因（经济/社会 + 媒体/科技 + 政府政策）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Evidently,",
-                      "Clearly,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_mat",
-                    "opts": [
-                      "chart",
-                      "drawing",
-                      "table",
-                      "drawing and chart"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " symbolically reflects a widely-acknowledged phenomenon that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "phenom",
-                    "ph": "概括核心社会现象（完整分句）",
-                    "hint": "如 an increasing number of people now pay more attention to physical health"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Several factors may account for this phenomenon. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f1",
-                    "opts": [
-                      "First of all,",
-                      "To begin with,",
-                      "First and foremost,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "with the development of "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_bg",
-                    "ph": "社会/经济背景",
-                    "hint": "如 the economy and the improvement of living standards"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", people in mounting numbers begin to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_act",
-                    "ph": "意识/需求转变（动词原形）",
-                    "hint": "如 realize the importance of keeping fit"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", laying emphasis on "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_em",
-                    "ph": "具体重视的行为（doing/名词）",
-                    "hint": "如 taking exercise regularly"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f2",
-                    "opts": [
-                      "What’s more,",
-                      "Furthermore,",
-                      "In addition,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor2_subj",
-                    "ph": "媒体/科技因素",
-                    "hint": "如 the mass media / technological innovation"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " also proves responsible for this trend in that people can "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor2_act",
-                    "ph": "具体便利或获取方式（动词原形）",
-                    "hint": "如 access relevant information more easily than before"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", which exerts significant influence on their behavior. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f3",
-                    "opts": [
-                      "Besides,",
-                      "Last but not least,",
-                      "Moreover,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "the positive guidance of governmental policies on "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor3_pol",
-                    "ph": "政策引导领域（名词短语）",
-                    "hint": "如 public facilities and cultural construction"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is another key factor that can’t be ignored."
-                  }
-                ],
-                "zh": "2023–2026 真题王牌骨架：引出现象 → 总起句 → 原因 1（经济与生活水平 + 分词伴随）→ 原因 2（媒体/科技 + in that + 非限定从）→ 原因 3（政府政策定语从句）。"
-              },
-              {
-                "label": "设问引入 + 主语从句进阶版",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Clearly,",
-                      "Evidently,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_mat",
-                    "opts": [
-                      "chart",
-                      "table",
-                      "drawing"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " reflects a common phenomenon that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "phenom",
-                    "ph": "概括核心现象（完整分句）",
-                    "hint": "如 the ownership of durable consumer goods has been on a steady rise"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "What exactly contributes to this phenomenon? It is a thought-provoking question. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f1",
-                    "opts": [
-                      "First of all,",
-                      "To begin with,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "with "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_bg",
-                    "ph": "宏观趋势背景",
-                    "hint": "如 the aging population and rapid economic growth"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", people in mounting numbers "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_act",
-                    "ph": "具体表现（谓语）",
-                    "hint": "如 expect better services and products"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", leading to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_em",
-                    "ph": "直接结果（名词短语）",
-                    "hint": "如 rising public demand"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f2",
-                    "opts": [
-                      "Last but not least,",
-                      "What’s more,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "that a majority of people begin to attach importance to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_s",
-                    "ph": "主题词",
-                    "hint": "如 this trend"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is mainly due to the fact that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "deep_reason",
-                    "ph": "深层原因（完整分句）",
-                    "hint": "如 it directly enhances their quality of life and efficiency"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "设问句开头提亮 + 主语从句（That ... is mainly due to the fact that ...）打造高分句式。"
-              },
-              {
-                "label": "模板 A 原版（好处 + 反面对比 + 社科院调查）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Evidently,",
-                      "Clearly,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this drawing symbolically reveals a universal truth that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme",
-                    "ph": "核心主题词/观点",
-                    "hint": "如 being optimistic / companionship"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is of great importance to our lives. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_l1",
-                    "opts": [
-                      "Apparently,",
-                      "First and foremost,",
-                      "To begin with,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_s",
-                    "ph": "主题词",
-                    "hint": "如 optimism"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is beneficial to us in that it "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "benefit1",
-                    "ph": "核心好处 1（动词短语）",
-                    "hint": "如 makes us happy and helps us achieve success"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_contrast",
-                    "opts": [
-                      "On the contrary,",
-                      "By contrast,",
-                      "However,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "without "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_neg",
-                    "ph": "主题词/正面品质",
-                    "hint": "如 optimism / parents’ support"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", people would be more likely to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "neg_res",
-                    "ph": "反面后果",
-                    "hint": "如 fail or feel discouraged"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " when confronted with difficulties. "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "According to the latest survey carried out by the Chinese Academy of Social Sciences, around 75% of the respondents hold the view that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "survey_cl",
-                    "ph": "调查支持观点（完整分句）",
-                    "hint": "如 those who always maintain an optimistic attitude are more likely to be successful than those who do not"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_l2",
-                    "opts": [
-                      "What is more,",
-                      "Furthermore,",
-                      "Additionally,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "benefit2",
-                    "ph": "补充好处 2 或亮点短语（完整分句）",
-                    "hint": "如 people with a positive attitude can always find a silver lining when confronted with obstacles"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "揭示普遍真理（……至关重要）→ 正面好处（in that 原因状语）→ 反面对比假设 → 社科院 75% 调查数据佐证 → 补充好处 2。"
-              },
-              {
-                "label": "冲刺升级版（模糊调查机构 + 谚语加分）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Evidently,",
-                      "Clearly,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this drawing symbolically reflects a widely-acknowledged fact that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme",
-                    "ph": "核心主题词/观点",
-                    "hint": "如 sticking to what you are interested in"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is of vital significance to our lives. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_l1",
-                    "opts": [
-                      "First and foremost,",
-                      "To begin with,",
-                      "Apparently,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "action_ing",
-                    "ph": "采取积极做法（doing）",
-                    "hint": "如 following your own hobbies"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", people are able to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "benefit1",
-                    "ph": "具体收获（动词原形）",
-                    "hint": "如 achieve success and reap rewards"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Just as an old saying goes, “There are no two identical leaves in the world, and everyone is born to be unique.” "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "According to a recent survey conducted by a research institute, around 73% of the respondents believe that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "survey_cl",
-                    "ph": "调查观点（完整分句）",
-                    "hint": "如 those who pursue their dreams are more likely to succeed than those who do not"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "冲刺防雷同版：采用“by doing + are able to”好处句 + 谚语金句 + 模糊调研机构表达（避免千篇一律写社科院）。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 总结与展望",
-            "title": "第三段 · 总结肯定与展望",
-            "alternatives": [
-              {
-                "label": "最稳万能展望（模板 A/B 原版）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p3_lead",
-                    "opts": [
-                      "From the preceding discussion, it is readily apparent that ",
-                      "From what has been discussed above, we can safely draw the conclusion that "
-                    ]
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_theme",
-                    "ph": "核心主题词/正面现象",
-                    "hint": "如 cultural inheritance / physical exercise"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " exerts positive effects and helps people "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_res",
-                    "ph": "积极结果（动词原形）",
-                    "hint": "如 embrace a promising future / pursue a better quality of life"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "We have every reason to believe that by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_act",
-                    "ph": "具体积极行动（doing）",
-                    "hint": "如 always maintaining this attitude / building more public facilities"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", we can make more remarkable achievements and open up a better future."
-                  }
-                ],
-                "zh": "总结正面价值 + 展望未来（We have every reason to believe that by doing ...），稳妥零失误。"
-              },
-              {
-                "label": "图表趋势延续版（2025/2026 图表专属）",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Based on the statistics and analyses above, we may reasonably draw a conclusion that this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p3_noun",
-                    "opts": [
-                      "trend",
-                      "phenomenon"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is normal and positive, because it "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_why",
-                    "ph": "核心社会意义（谓语）",
-                    "hint": "如 reflects the progress of society and the improvement of people’s living standards"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p3_conn",
-                    "opts": [
-                      "Therefore,",
-                      "Hence,",
-                      "Consequently,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "I firmly believe that it is bound to continue in the years to come."
-                  }
-                ],
-                "zh": "专为动态/静态正面图表设计：判断趋势正常且积极 + 点明社会意义 + 预测未来将延续。"
-              },
-              {
-                "label": "Only 部分倒装提分收官",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "From the preceding discussion, it is readily apparent that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_theme",
-                    "ph": "核心主题词",
-                    "hint": "如 perseverance and interdisciplinary learning"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " exerts positive effects and helps people embrace a promising future. "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Only by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_act",
-                    "ph": "持续努力的具体方式（doing）",
-                    "hint": "如 making constant efforts and never stopping making progress"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " can we attain outstanding accomplishments and realize our dreams."
-                  }
-                ],
-                "zh": "Only by ... can we ... 部分倒装收尾，最后一句给阅卷老师留下高分语法印象。"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "stat-dual",
-        "name": "双图联动版（2026 饼图+柱图同款）",
-        "demo": {
-          "label": "填入 2026 养老机器人双图 示例",
-          "values": {
-            "chart_topic": "consumers’ acceptance of eldercare robots and their primary concerns according to a recent survey",
-            "left_data": "39.3% of respondents fully accept such robots, 32.8% partially accept them, while 27.9% do not accept them",
-            "right_a": "safety",
-            "right_pa": "46.3%",
-            "right_b": "price",
-            "right_pb": "24.9%",
-            "right_c": "convenience",
-            "right_pc": "10.7%",
-            "phenom": "eldercare robots are gaining growing attention, yet consumers still hold varied attitudes toward this new product",
-            "factor1_bg": "the aging population and the shortage of care workers",
-            "factor1_act": "expect robots to assist the elderly",
-            "factor1_em": "trying intelligent senior-care devices",
-            "factor2_subj": "concerns about safety",
-            "factor2_act": "worry about potential risks when robots serve senior citizens",
-            "factor3_pol": "product standards and affordable pricing",
-            "p3_theme": "the development of eldercare robots",
-            "p3_res": "ease the pressure of elderly care and enrich choices for senior support",
-            "p3_act": "improving safety and affordability"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 双图表联动描述",
-            "title": "第一段 · 左右双图表描述（一般现在时）",
-            "alternatives": [
-              {
-                "label": "左饼图 + 右柱图（2026 冲刺原版）",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "The two charts illustrate "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "chart_topic",
-                    "ph": "双图共同主题",
-                    "hint": "如 consumers’ acceptance of eldercare robots and their primary concerns"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "It can be seen that, in the pie chart on the left, "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "left_data",
-                    "ph": "左图占比分布",
-                    "hint": "如 39.3% fully accept such robots, 32.8% partially accept them, while 27.9% refuse"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p1_cmp",
-                    "opts": [
-                      "By contrast,",
-                      "Meanwhile,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "in the bar chart on the right, "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "right_a",
-                    "ph": "右图第一项",
-                    "hint": "safety"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " accounts for "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "right_pa",
-                    "ph": "占比 1",
-                    "hint": "46.3%"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", followed by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "right_b",
-                    "ph": "右图第二项",
-                    "hint": "price"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " at "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "right_pb",
-                    "ph": "占比 2",
-                    "hint": "24.9%"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " and "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "right_c",
-                    "ph": "右图第三项",
-                    "hint": "convenience"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " at "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "right_pc",
-                    "ph": "占比 3",
-                    "hint": "10.7%"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "2026 英一双图表真题实测句型：总述两图主题 → 左饼图分述 → 右柱图 ranks/followed by 分述。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 现象与多因分析",
-            "title": "第二段 · 现象揭示与原因分析",
-            "alternatives": [
-              {
-                "label": "模板 B 经典三因（经济/社会 + 媒体/科技 + 政府政策）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Evidently,",
-                      "Clearly,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_mat",
-                    "opts": [
-                      "chart",
-                      "drawing",
-                      "table",
-                      "drawing and chart"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " symbolically reflects a widely-acknowledged phenomenon that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "phenom",
-                    "ph": "概括核心社会现象（完整分句）",
-                    "hint": "如 an increasing number of people now pay more attention to physical health"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Several factors may account for this phenomenon. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f1",
-                    "opts": [
-                      "First of all,",
-                      "To begin with,",
-                      "First and foremost,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "with the development of "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_bg",
-                    "ph": "社会/经济背景",
-                    "hint": "如 the economy and the improvement of living standards"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", people in mounting numbers begin to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_act",
-                    "ph": "意识/需求转变（动词原形）",
-                    "hint": "如 realize the importance of keeping fit"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", laying emphasis on "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_em",
-                    "ph": "具体重视的行为（doing/名词）",
-                    "hint": "如 taking exercise regularly"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f2",
-                    "opts": [
-                      "What’s more,",
-                      "Furthermore,",
-                      "In addition,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor2_subj",
-                    "ph": "媒体/科技因素",
-                    "hint": "如 the mass media / technological innovation"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " also proves responsible for this trend in that people can "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor2_act",
-                    "ph": "具体便利或获取方式（动词原形）",
-                    "hint": "如 access relevant information more easily than before"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", which exerts significant influence on their behavior. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f3",
-                    "opts": [
-                      "Besides,",
-                      "Last but not least,",
-                      "Moreover,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "the positive guidance of governmental policies on "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor3_pol",
-                    "ph": "政策引导领域（名词短语）",
-                    "hint": "如 public facilities and cultural construction"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is another key factor that can’t be ignored."
-                  }
-                ],
-                "zh": "2023–2026 真题王牌骨架：引出现象 → 总起句 → 原因 1（经济与生活水平 + 分词伴随）→ 原因 2（媒体/科技 + in that + 非限定从）→ 原因 3（政府政策定语从句）。"
-              },
-              {
-                "label": "设问引入 + 主语从句进阶版",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p2_adv",
-                    "opts": [
-                      "Obviously,",
-                      "Clearly,",
-                      "Evidently,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_mat",
-                    "opts": [
-                      "chart",
-                      "table",
-                      "drawing"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " reflects a common phenomenon that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "phenom",
-                    "ph": "概括核心现象（完整分句）",
-                    "hint": "如 the ownership of durable consumer goods has been on a steady rise"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "What exactly contributes to this phenomenon? It is a thought-provoking question. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f1",
-                    "opts": [
-                      "First of all,",
-                      "To begin with,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "with "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_bg",
-                    "ph": "宏观趋势背景",
-                    "hint": "如 the aging population and rapid economic growth"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", people in mounting numbers "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_act",
-                    "ph": "具体表现（谓语）",
-                    "hint": "如 expect better services and products"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", leading to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "factor1_em",
-                    "ph": "直接结果（名词短语）",
-                    "hint": "如 rising public demand"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p2_f2",
-                    "opts": [
-                      "Last but not least,",
-                      "What’s more,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "that a majority of people begin to attach importance to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "theme_s",
-                    "ph": "主题词",
-                    "hint": "如 this trend"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is mainly due to the fact that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "deep_reason",
-                    "ph": "深层原因（完整分句）",
-                    "hint": "如 it directly enhances their quality of life and efficiency"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "设问句开头提亮 + 主语从句（That ... is mainly due to the fact that ...）打造高分句式。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 总结与展望",
-            "title": "第三段 · 总结肯定与展望",
-            "alternatives": [
-              {
-                "label": "最稳万能展望（模板 A/B 原版）",
-                "tokens": [
-                  {
-                    "t": "swap",
-                    "id": "p3_lead",
-                    "opts": [
-                      "From the preceding discussion, it is readily apparent that ",
-                      "From what has been discussed above, we can safely draw the conclusion that "
-                    ]
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_theme",
-                    "ph": "核心主题词/正面现象",
-                    "hint": "如 cultural inheritance / physical exercise"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " exerts positive effects and helps people "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_res",
-                    "ph": "积极结果（动词原形）",
-                    "hint": "如 embrace a promising future / pursue a better quality of life"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "We have every reason to believe that by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_act",
-                    "ph": "具体积极行动（doing）",
-                    "hint": "如 always maintaining this attitude / building more public facilities"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", we can make more remarkable achievements and open up a better future."
-                  }
-                ],
-                "zh": "总结正面价值 + 展望未来（We have every reason to believe that by doing ...），稳妥零失误。"
-              },
-              {
-                "label": "图表趋势延续版（2025/2026 图表专属）",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Based on the statistics and analyses above, we may reasonably draw a conclusion that this "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p3_noun",
-                    "opts": [
-                      "trend",
-                      "phenomenon"
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is normal and positive, because it "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_why",
-                    "ph": "核心社会意义（谓语）",
-                    "hint": "如 reflects the progress of society and the improvement of people’s living standards"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "p3_conn",
-                    "opts": [
-                      "Therefore,",
-                      "Hence,",
-                      "Consequently,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "I firmly believe that it is bound to continue in the years to come."
-                  }
-                ],
-                "zh": "专为动态/静态正面图表设计：判断趋势正常且积极 + 点明社会意义 + 预测未来将延续。"
-              },
-              {
-                "label": "Only 部分倒装提分收官",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "From the preceding discussion, it is readily apparent that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_theme",
-                    "ph": "核心主题词",
-                    "hint": "如 perseverance and interdisciplinary learning"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " exerts positive effects and helps people embrace a promising future. "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Only by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "p3_act",
-                    "ph": "持续努力的具体方式（doing）",
-                    "hint": "如 making constant efforts and never stopping making progress"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " can we attain outstanding accomplishments and realize our dreams."
-                  }
-                ],
-                "zh": "Only by ... can we ... 部分倒装收尾，最后一句给阅卷老师留下高分语法印象。"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "big-prob",
-    "part": "big",
-    "name": "图画 · 问题 + 解决方案（模板 C · 负面兜底）",
-    "desc": "适用：明显负面社会现象（如 2011 旅游污染、2015 低头玩手机、2018 功利选课）。P2 剖析危害，P3 给出个人+政府措施。",
-    "targetWords": "180–205 词",
-    "variants": [
-      {
-        "id": "prob-std",
-        "name": "危害剖析 + 政民协同措施",
-        "demo": {
-          "label": "填入 2011 旅程之“余”（旅游污染）示例",
-          "values": {
-            "p1_who": "two tourists",
-            "p1_part": "sitting in a boat on the lake",
-            "p1_act": "are throwing rubbish casually into the lake",
-            "p1_bad": "the lake is full of garbage, which has destroyed the beautiful scenery",
-            "p1_cap": "What’s “Left” after the Travel",
-            "prob_status": "environmental pollution",
-            "prob_target": "our society",
-            "harm1": "may hasten climate change",
-            "harmA": "the ecosystem",
-            "harmB": "biodiversity",
-            "lack_what": "environmental awareness",
-            "worse_res": "be surrounded by garbage",
-            "p3_goal": "protect our home",
-            "p3_people": "protecting the environment",
-            "p3_gov": "environmental protection"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 负面场景与标题",
-            "title": "第一段 · 描述图画与不良后果",
-            "alternatives": [
-              {
-                "label": "分词描图 + Unfortunately 补充后果",
+                "id": "bp1-pic-neg",
+                "name": "负面图画场景 · Unfortunately 补后果 + 标题",
+                "tag": "负面讽刺 · 2011/2015 同款",
+                "when": "适用：负面讽刺漫画（如 2011 旅游乱扔垃圾、2015 聚会低头玩手机）。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -7255,7 +2386,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "p1_un",
+                    "id": "bp1_neg_un",
                     "opts": [
                       "Unfortunately,",
                       "Worse still,"
@@ -7283,7 +2414,7 @@ window.__WRITING_TEMPLATES__ = [
                     "t": "slot",
                     "id": "p1_cap",
                     "ph": "标题文字",
-                    "hint": "What’s “Left” after the Travel"
+                    "hint": "如 What’s “Left” after the Travel"
                   },
                   {
                     "t": "txt",
@@ -7294,21 +2425,1176 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "Straightforward as it is, the drawing conveys deep meanings."
                   }
                 ],
-                "zh": "先描负面行为，再用 Unfortunately 补足画面糟糕结果，最后引标题 + 过渡句。"
+                "zh": "先描负面行为，再用 Unfortunately / Worse still 补足不良后果，最后引标题 + 过渡句。",
+                "demo": {
+                  "p1_who": "two tourists",
+                  "p1_part": "sitting in a boat on the lake",
+                  "p1_act": "are throwing rubbish casually into the lake",
+                  "p1_bad": "the lake is full of garbage, which has destroyed the beautiful scenery",
+                  "p1_cap": "What’s “Left” after the Travel"
+                }
               }
             ]
           },
           {
-            "id": "p2",
-            "outline": "02 · 危害剖析（Not only 倒装）",
-            "title": "第二段 · 引出问题与危害剖析",
-            "alternatives": [
+            "group": "图文 / 图表类 · 2024–2026 新趋势（7 套）",
+            "items": [
               {
-                "label": "模板 C 原版（危害 1 + Not only 倒装 + 反面条件）",
+                "id": "bp1-mix-pic-chart",
+                "name": "图文结合 · 左图画 + 右图表（2024 同款）",
+                "tag": "图文混合 · 进行时 + 过去时",
+                "when": "适用：2024 英一新题型「左漫画 + 右柱图/折线/表格」。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "As is shown above in the left picture, "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_scene",
+                    "ph": "左图人物动作与对话",
+                    "hint": "如 several residents are doing exercise in a newly-built park"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_mix_mid",
+                    "opts": [
+                      "Meanwhile,",
+                      "At the same time,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "in the right "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_mix_ct",
+                    "opts": [
+                      "bar chart",
+                      "line chart",
+                      "table"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", the number of "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_detail",
+                    "ph": "右图指标与起止变化（过去时）",
+                    "hint": "如 parks in a certain city increased continuously from 406 in 2020 to 670 in 2022"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "左图用现在进行时描动作对话 + Meanwhile 衔接 + 右图用一般过去时写过去年份数据变化。",
+                "demo": {
+                  "p1_scene": "several residents are doing exercise in a newly-built park, and a young man says, “The new park near my home is really nice.”",
+                  "p1_detail": "parks in a certain city increased continuously from 406 in 2020 to 670 in 2022"
+                }
+              },
+              {
+                "id": "bp1-chart-dyn-single",
+                "name": "动态图表 · 单变量三节点趋势（一般过去时）",
+                "tag": "动态单折线/单柱 · 过去时",
+                "when": "适用：含过去年份变化的单一指标折线图或柱图（如 2023 英二居民健康素养）。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "The "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_ctype",
+                    "ph": "图表类型",
+                    "hint": "line chart / bar chart / table"
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_ds_v",
+                    "opts": [
+                      "illustrates",
+                      "shows",
+                      "presents"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_ctopic",
+                    "ph": "图表核心主题（译标题）",
+                    "hint": "如 the level of health literacy among Chinese residents"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "It can be seen that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_metric",
+                    "ph": "统计指标",
+                    "hint": "如 the figure / the number of ..."
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_ds_tr",
+                    "opts": [
+                      "showed an upward trend",
+                      "showed a downward trend"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " from "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_y1",
+                    "ph": "起始年份",
+                    "hint": "2012"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_y2",
+                    "ph": "结束年份",
+                    "hint": "2021"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "To be specific, it "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_ds_mv1",
+                    "opts": [
+                      "rose steadily",
+                      "climbed gradually",
+                      "fell steadily"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " from "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_v1",
+                    "ph": "起点数值",
+                    "hint": "8.80%"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " in "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_y1",
+                    "ph": "起始年份",
+                    "hint": "2012"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_v2",
+                    "ph": "中间数值",
+                    "hint": "11.58%"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " in "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_ymid",
+                    "ph": "中间拐点年份",
+                    "hint": "2016"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", and then "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_ds_mv2",
+                    "opts": [
+                      "surged sharply",
+                      "jumped dramatically",
+                      "dropped sharply"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_v3",
+                    "ph": "终点数值",
+                    "hint": "25.40%"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " in "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_y2",
+                    "ph": "结束年份",
+                    "hint": "2021"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "Straightforward as it is, the chart conveys deep meanings."
+                  }
+                ],
+                "zh": "动态单变量黄金三句：总述标题 → 整体上升/下降趋势（一般过去时）→ 抓起点、拐点、终点三数据精写 + 过渡句。",
+                "demo": {
+                  "p1_ctype": "line chart",
+                  "p1_ctopic": "the level of health literacy among Chinese residents over a decade",
+                  "p1_metric": "the figure",
+                  "p1_y1": "2012",
+                  "p1_y2": "2021",
+                  "p1_v1": "8.80%",
+                  "p1_v2": "11.58%",
+                  "p1_ymid": "2016",
+                  "p1_v3": "25.40%"
+                }
+              },
+              {
+                "id": "bp1-chart-dyn-multi-up",
+                "name": "动态图表 · 多变量并列增长（2025 表格同款）",
+                "tag": "动态多列同向 · 过去时",
+                "when": "适用：2025 英一纯表格（空调/洗衣机/冰箱三项同步增长）及同类多柱图。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "The "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_ctype",
+                    "ph": "图表类型",
+                    "hint": "table / bar chart"
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_dmu_v",
+                    "opts": [
+                      "illustrates",
+                      "shows",
+                      "presents"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_ctopic",
+                    "ph": "图表核心主题",
+                    "hint": "如 the average number of durable consumer goods per hundred households"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "It can be seen that, from "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_y1",
+                    "ph": "起始年份",
+                    "hint": "2014"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_y2",
+                    "ph": "结束年份",
+                    "hint": "2023"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", the number of "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_varA",
+                    "ph": "变量 A",
+                    "hint": "air conditioners"
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_dmu_va",
+                    "opts": [
+                      "rose from",
+                      "increased dramatically from",
+                      "surged from"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_a1",
+                    "ph": "A 起点",
+                    "hint": "75.2"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_a2",
+                    "ph": "A 终点",
+                    "hint": "145.9"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ", "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_varB",
+                    "ph": "变量 B",
+                    "hint": "washing machines"
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_dmu_vb",
+                    "opts": [
+                      "increased from",
+                      "grew from",
+                      "climbed from"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_b1",
+                    "ph": "B 起点",
+                    "hint": "83.7"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_b2",
+                    "ph": "B 终点",
+                    "hint": "98.2"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", and "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_varC",
+                    "ph": "变量 C",
+                    "hint": "refrigerators"
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_dmu_vc",
+                    "opts": [
+                      "grew from",
+                      "went up from"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_c1",
+                    "ph": "C 起点",
+                    "hint": "85.5"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_c2",
+                    "ph": "C 终点",
+                    "hint": "103.4"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "Straightforward as it is, the table conveys deep meanings."
+                  }
+                ],
+                "zh": "用 rose / increased / grew 三个不同动词错落描写三列并列增长数据，避免动词重复，全程一般过去时。",
+                "demo": {
+                  "p1_ctype": "table",
+                  "p1_ctopic": "the average number of major durable consumer goods per hundred households nationwide in recent years",
+                  "p1_y1": "2014",
+                  "p1_y2": "2023",
+                  "p1_varA": "air conditioners",
+                  "p1_a1": "75.2",
+                  "p1_a2": "145.9",
+                  "p1_varB": "washing machines",
+                  "p1_b1": "83.7",
+                  "p1_b2": "98.2",
+                  "p1_varC": "refrigerators",
+                  "p1_c1": "85.5",
+                  "p1_c2": "103.4"
+                }
+              },
+              {
+                "id": "bp1-chart-dyn-multi-cmp",
+                "name": "动态图表 · 多变量一升一降反向对比",
+                "tag": "动态正反对比 · while / that of",
+                "when": "适用：有升有降的多变量表格、双折线或多柱对比图。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "The "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_ctype",
+                    "ph": "图表类型",
+                    "hint": "table / bar chart"
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_dmc_v",
+                    "opts": [
+                      "illustrates",
+                      "shows"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_ctopic",
+                    "ph": "图表核心主题",
+                    "hint": "如 the changes in market shares of different brands"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "It can be seen that the number of "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_varA",
+                    "ph": "上升变量 A",
+                    "hint": "如 domestic brands"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " increased dramatically from "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_a1",
+                    "ph": "A 起点",
+                    "hint": "25%"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " in "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_y1",
+                    "ph": "起始年",
+                    "hint": "2018"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_a2",
+                    "ph": "A 终点",
+                    "hint": "40%"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " in "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_y2",
+                    "ph": "结束年",
+                    "hint": "2023"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_dmc_wh",
+                    "opts": [
+                      "while",
+                      "whereas"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " that of "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_varB",
+                    "ph": "下降变量 B",
+                    "hint": "如 foreign brands"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " decreased significantly from "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_b1",
+                    "ph": "B 起点",
+                    "hint": "35%"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_b2",
+                    "ph": "B 终点",
+                    "hint": "20%"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " during the same period. "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_dmc_cmp",
+                    "opts": [
+                      "Meanwhile,",
+                      "By contrast,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "there was a "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_dmc_dir",
+                    "opts": [
+                      "slight growth",
+                      "slight decline",
+                      "moderate fluctuation"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " in that of "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_varC",
+                    "ph": "第三项变量 C",
+                    "hint": "如 other brands"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "while 连接增减对比，that of 巧妙代指避免重复主语，第三句平稳收束其余指标。",
+                "demo": {
+                  "p1_ctype": "bar chart",
+                  "p1_ctopic": "the market share changes of major smartphone brands between 2018 and 2023",
+                  "p1_varA": "domestic brands",
+                  "p1_a1": "25%",
+                  "p1_y1": "2018",
+                  "p1_a2": "40%",
+                  "p1_y2": "2023",
+                  "p1_varB": "foreign brands",
+                  "p1_b1": "35%",
+                  "p1_b2": "20%",
+                  "p1_varC": "other brands"
+                }
+              },
+              {
+                "id": "bp1-chart-stat-full",
+                "name": "静态占比 · 完整扩写版（accounts for + 定语从句）",
+                "tag": "静态单图 · 一般现在时",
+                "when": "适用：百分比分布的饼图/柱图（如 2024 英二劳动实践课、2026 英二儿童户外活动）。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "The "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_ctype",
+                    "ph": "图表类型",
+                    "hint": "bar chart / pie chart"
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_sf_v",
+                    "opts": [
+                      "illustrates",
+                      "shows",
+                      "presents"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_ctopic",
+                    "ph": "图表核心主题",
+                    "hint": "如 the findings of a survey concerning ..."
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "It can be seen that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_itemA",
+                    "ph": "占比第一项 A",
+                    "hint": "如 learning relevant knowledge"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " accounts for the largest share, with a proportion of "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_pctA",
+                    "ph": "占比 A",
+                    "hint": "91.30%"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", followed by "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_itemB",
+                    "ph": "第二项 B",
+                    "hint": "如 improving hands-on ability"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " and "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_itemC",
+                    "ph": "第三项 C",
+                    "hint": "如 feeling relaxed and cheerful"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", which take up "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_pctB",
+                    "ph": "占比 B",
+                    "hint": "84.80%"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " and "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_pctC",
+                    "ph": "占比 C",
+                    "hint": "54.40%"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " respectively. "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_sf_cmp",
+                    "opts": [
+                      "By contrast,",
+                      "Meanwhile,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_itemD",
+                    "ph": "末项 D",
+                    "hint": "如 enhancing teamwork skills"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " only makes up "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_pctD",
+                    "ph": "占比 D",
+                    "hint": "32.60%"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "Straightforward as it is, the chart conveys deep meanings."
+                  }
+                ],
+                "zh": "静态占比高分扩写版：accounts for + 非限制性定语从句 which take up ... respectively + By contrast 收尾末项（一般现在时）。",
+                "demo": {
+                  "p1_ctype": "bar chart",
+                  "p1_ctopic": "the results of a survey on university students’ major gains from a labor practice course",
+                  "p1_itemA": "learning relevant knowledge",
+                  "p1_pctA": "91.30%",
+                  "p1_itemB": "improving hands-on ability",
+                  "p1_pctB": "84.80%",
+                  "p1_itemC": "feeling relaxed and cheerful",
+                  "p1_pctC": "54.40%",
+                  "p1_itemD": "enhancing teamwork skills",
+                  "p1_pctD": "32.60%"
+                }
+              },
+              {
+                "id": "bp1-chart-stat-short",
+                "name": "静态占比 · 精简速记版（ranks first at）",
+                "tag": "静态单图 · 极简防错",
+                "when": "适用：考场时间紧张或希望零语法失误快速写完占比数据。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "The "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_ctype",
+                    "ph": "图表类型",
+                    "hint": "bar chart / pie chart"
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_ss_v",
+                    "opts": [
+                      "illustrates",
+                      "shows"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_ctopic",
+                    "ph": "图表核心主题",
+                    "hint": "如 university students’ major gains from a labor practice course"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "It can be seen that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_itemA",
+                    "ph": "第一项 A",
+                    "hint": "如 learning relevant knowledge"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " ranks first at "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_pctA",
+                    "ph": "占比 A",
+                    "hint": "91.30%"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", followed by "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_itemB",
+                    "ph": "第二项 B",
+                    "hint": "如 improving hands-on ability"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " at "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_pctB",
+                    "ph": "占比 B",
+                    "hint": "84.80%"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " and "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_itemC",
+                    "ph": "第三项 C",
+                    "hint": "如 feeling relaxed and cheerful"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " at "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_pctC",
+                    "ph": "占比 C",
+                    "hint": "54.40%"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_ss_cmp",
+                    "opts": [
+                      "By contrast,",
+                      "Meanwhile,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_itemD",
+                    "ph": "末项 D",
+                    "hint": "如 enhancing teamwork skills"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " makes up "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_pctD",
+                    "ph": "占比 D",
+                    "hint": "32.60%"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "Straightforward as it is, the chart conveys deep meanings."
+                  }
+                ],
+                "zh": "考场速记版：ranks first at ... followed by ... at ... and ... at ... 简洁紧凑、极不易出语法错。",
+                "demo": {
+                  "p1_ctype": "bar chart",
+                  "p1_ctopic": "parents’ expectations for children’s outdoor activities",
+                  "p1_itemA": "satisfying curiosity",
+                  "p1_pctA": "54.60%",
+                  "p1_itemB": "developing observation skills",
+                  "p1_pctB": "54.50%",
+                  "p1_itemC": "building physical fitness",
+                  "p1_pctC": "37.20%",
+                  "p1_itemD": "strengthening parent-child interaction",
+                  "p1_pctD": "33.20%"
+                }
+              },
+              {
+                "id": "bp1-chart-stat-dual",
+                "name": "静态双图联动 · 左饼图 + 右柱图（2026 同款）",
+                "tag": "双图表 · 一般现在时",
+                "when": "适用：2026 英一双图表（左饼图态度占比 + 右柱图首要关注点）及同类组合图。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "The two charts illustrate "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_ctopic",
+                    "ph": "双图共同主题",
+                    "hint": "如 consumers’ acceptance of eldercare robots and their primary concerns"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "It can be seen that, in the "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_sd_l",
+                    "opts": [
+                      "pie chart",
+                      "bar chart"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " on the left, "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_left_data",
+                    "ph": "左图占比分布",
+                    "hint": "如 39.3% of respondents fully accept such robots, 32.8% partially accept them, while 27.9% do not accept them"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_sd_cmp",
+                    "opts": [
+                      "By contrast,",
+                      "Meanwhile,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "in the "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp1_sd_r",
+                    "opts": [
+                      "bar chart",
+                      "pie chart"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " on the right, "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_right_a",
+                    "ph": "右图第一项",
+                    "hint": "safety"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " accounts for "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_right_pa",
+                    "ph": "占比 1",
+                    "hint": "46.3%"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", followed by "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_right_b",
+                    "ph": "右图第二项",
+                    "hint": "price"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " at "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_right_pb",
+                    "ph": "占比 2",
+                    "hint": "24.9%"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " and "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_right_c",
+                    "ph": "右图第三项",
+                    "hint": "convenience"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " at "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p1_right_pc",
+                    "ph": "占比 3",
+                    "hint": "10.7%"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "2026 英一双图表实测句型：总述两图主题 → 左图占比分布 → 右图 accounts for + followed by 清晰衔接。",
+                "demo": {
+                  "p1_ctopic": "consumers’ acceptance of eldercare robots and their primary concerns according to a recent survey",
+                  "p1_left_data": "39.3% of respondents fully accept such robots, 32.8% partially accept them, while 27.9% do not accept them",
+                  "p1_right_a": "safety",
+                  "p1_right_pa": "46.3%",
+                  "p1_right_b": "price",
+                  "p1_right_pb": "24.9%",
+                  "p1_right_c": "convenience",
+                  "p1_right_pc": "10.7%"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "p2": {
+        "title": "第二段 · 揭示寓意与核心论证（已去重 · 全题型通用）",
+        "short": "第二段（P2）",
+        "role": "4–5 句 · 核心得分段 · 图画与图表完全共用这 7 套",
+        "groups": [
+          {
+            "group": "观点 + 论证类（模板 A · 4 套）",
+            "items": [
+              {
+                "id": "bp2-view-std",
+                "name": "模板 A 原版 · 好处 + 反面对比 + 社科院调查",
+                "tag": "最高频 · 约 11 次真题",
+                "when": "适用：人生哲理、道德品质、社会美德、学习态度（乐观、坚持、陪伴、榜样、跨专业学习）。",
                 "tokens": [
                   {
                     "t": "swap",
-                    "id": "p2_adv",
+                    "id": "bp2_vs_adv",
                     "opts": [
                       "Obviously,",
                       "Evidently,",
@@ -7321,11 +3607,895 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "tpl",
-                    "v": "this drawing symbolically reflects a widely-acknowledged phenomenon that "
+                    "v": "this "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_vs_mat",
+                    "opts": [
+                      "drawing",
+                      "picture",
+                      "chart",
+                      "table"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " symbolically reveals a universal truth that "
                   },
                   {
                     "t": "slot",
-                    "id": "prob_status",
+                    "id": "p2_theme",
+                    "ph": "核心主题词/观点",
+                    "hint": "如 being optimistic / companionship"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " is of great importance to our lives. "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_vs_l1",
+                    "opts": [
+                      "Apparently,",
+                      "First and foremost,",
+                      "To begin with,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_theme_s",
+                    "ph": "主题词",
+                    "hint": "如 optimism"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " is beneficial to us in that it "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_benefit1",
+                    "ph": "核心好处 1（动词短语）",
+                    "hint": "如 makes us happy and helps us achieve success"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_vs_ctr",
+                    "opts": [
+                      "On the contrary,",
+                      "By contrast,",
+                      "However,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "without "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_theme_neg",
+                    "ph": "主题词/正面品质",
+                    "hint": "如 optimism / parents’ support"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", people would be more likely to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_neg_res",
+                    "ph": "反面后果",
+                    "hint": "如 fail or feel discouraged"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " when confronted with difficulties. "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "According to the latest survey carried out by the Chinese Academy of Social Sciences, around 75% of the respondents hold the view that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_survey_cl",
+                    "ph": "调查支持观点（完整分句）",
+                    "hint": "如 those who always maintain an optimistic attitude are more likely to be successful than those who do not"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_vs_l2",
+                    "opts": [
+                      "What is more,",
+                      "Furthermore,",
+                      "Additionally,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_benefit2",
+                    "ph": "补充好处 2 或亮点短语（完整分句）",
+                    "hint": "如 people with a positive attitude can always find a silver lining when confronted with obstacles"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "揭示普遍真理（……至关重要）→ 正面好处（in that 原因状语）→ 反面对比假设 → 社科院 75% 调查数据佐证 → 补充好处 2。",
+                "demo": {
+                  "p2_theme": "being optimistic",
+                  "p2_theme_s": "optimism",
+                  "p2_benefit1": "makes us happy and helps us achieve success",
+                  "p2_theme_neg": "optimism",
+                  "p2_neg_res": "feel discouraged and give up halfway",
+                  "p2_survey_cl": "those who always maintain an optimistic attitude in the face of challenges are more likely to be successful than those who do not",
+                  "p2_benefit2": "people with a positive attitude can always find a silver lining when confronted with obstacles"
+                }
+              },
+              {
+                "id": "bp2-view-sprint",
+                "name": "冲刺防雷同版 · by doing + 谚语金句 + 模糊调研",
+                "tag": "防雷同升级版",
+                "when": "适用：坚持梦想/独特性/学习成长类话题，避免千篇一律写社科院。",
+                "tokens": [
+                  {
+                    "t": "swap",
+                    "id": "bp2_vsp_adv",
+                    "opts": [
+                      "Obviously,",
+                      "Evidently,",
+                      "Clearly,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "this "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_vsp_mat",
+                    "opts": [
+                      "drawing",
+                      "picture",
+                      "chart",
+                      "table"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " symbolically reflects a widely-acknowledged fact that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_theme",
+                    "ph": "核心主题词/观点",
+                    "hint": "如 sticking to what you are interested in"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " is of vital significance to our lives. "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_vsp_l1",
+                    "opts": [
+                      "First and foremost,",
+                      "To begin with,",
+                      "Apparently,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "by "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_action_ing",
+                    "ph": "采取积极做法（doing）",
+                    "hint": "如 following your own hobbies"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", people are able to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_benefit1",
+                    "ph": "具体收获（动词原形）",
+                    "hint": "如 achieve success and reap rewards"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "Just as an old saying goes, “There are no two identical leaves in the world, and everyone is born to be unique.” "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "According to a recent survey conducted by a research institute, around 73% of the respondents believe that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_survey_cl",
+                    "ph": "调查观点（完整分句）",
+                    "hint": "如 those who pursue their dreams are more likely to succeed than those who do not"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "冲刺防雷同版：采用“by doing + are able to”好处句 + 谚语金句 + 模糊调研机构表达。",
+                "demo": {
+                  "p2_theme": "sticking to one’s own dream",
+                  "p2_action_ing": "following what we truly love",
+                  "p2_benefit1": "stay motivated and realize our personal potential",
+                  "p2_survey_cl": "those who persist in pursuing their dreams are more likely to succeed than those who simply follow the crowd"
+                }
+              },
+              {
+                "id": "bp2-view-example",
+                "name": "举例论证版 · 破折号同位语 + 强调句",
+                "tag": "举例 + It is...that...",
+                "when": "适用：想用具体名人或身边事例佐证品质/习惯类话题。",
+                "tokens": [
+                  {
+                    "t": "swap",
+                    "id": "bp2_ve_adv",
+                    "opts": [
+                      "Obviously,",
+                      "Evidently,",
+                      "Clearly,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "this "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_ve_mat",
+                    "opts": [
+                      "drawing",
+                      "picture",
+                      "chart",
+                      "table"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " metaphorically demonstrates a universal truth that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_theme",
+                    "ph": "核心主题词/观点",
+                    "hint": "如 perseverance / interdisciplinary learning"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " plays an indispensable positive role in "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_field",
+                    "ph": "作用领域",
+                    "hint": "如 personal growth and career success"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "At this very moment, a typical example pops into my mind—"
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_ex_subj",
+                    "ph": "具体人物或事例（名词/同位语）",
+                    "hint": "如 a renowned scientist or my cousin"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", who "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_ex_act",
+                    "ph": "所做之事（谓语部分）",
+                    "hint": "如 overcame numerous setbacks through persistent efforts"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "It is "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_theme_s",
+                    "ph": "核心主题词",
+                    "hint": "如 perseverance"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_ex_res",
+                    "ph": "强调结果（谓语部分）",
+                    "hint": "如 enabled him to attain remarkable achievements"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_ve_l2",
+                    "opts": [
+                      "What’s more,",
+                      "Besides,",
+                      "In addition,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_theme_s2",
+                    "ph": "主题词指代",
+                    "hint": "如 this quality"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " provides us with a golden chance to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_benefit2",
+                    "ph": "进一步好处（动词原形）",
+                    "hint": "如 broaden our horizons and realize our dreams"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "引出观点 → 破折号同位语 + 定语从句举具体事例 → It is ... that ... 强调句点题 → 补充好处。",
+                "demo": {
+                  "p2_theme": "perseverance",
+                  "p2_field": "personal growth and academic success",
+                  "p2_ex_subj": "my cousin, a dedicated researcher",
+                  "p2_ex_act": "overcame numerous experimental failures through years of persistent effort",
+                  "p2_theme_s": "perseverance",
+                  "p2_ex_res": "enabled him to achieve breakthroughs in his field",
+                  "p2_theme_s2": "this quality",
+                  "p2_benefit2": "broaden our horizons and realize our dreams"
+                }
+              },
+              {
+                "id": "bp2-view-balance",
+                "name": "正反碰撞版 · 利远大于弊（中立/争议话题）",
+                "tag": "双面权衡 · 利大于弊",
+                "when": "适用：正反两面或双观点碰撞话题（如 2022 跨专业讲座、2009 网络近与远、2026 养老机器人）。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "When it comes to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_theme",
+                    "ph": "核心话题",
+                    "hint": "如 attending lectures outside one’s major"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", views may vary from person to person. Some people argue that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_demerit",
+                    "ph": "反方担忧/弊端（完整分句）",
+                    "hint": "如 it may distract students from their own specialization"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_vb_turn",
+                    "opts": [
+                      "However,",
+                      "Nevertheless,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "I embrace an entirely different view. From my perspective, the merits of "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_theme_s",
+                    "ph": "核心话题",
+                    "hint": "如 interdisciplinary learning"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " far outweigh its demerits. "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_vb_l1",
+                    "opts": [
+                      "To begin with,",
+                      "First and foremost,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "it is beneficial to us in that it "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_benefit1",
+                    "ph": "核心优势 1",
+                    "hint": "如 equips us with versatile skills for the job market"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_vb_l2",
+                    "opts": [
+                      "Furthermore,",
+                      "What’s more,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "it is conducive to the development of "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_benefit2",
+                    "ph": "促进发展的方面",
+                    "hint": "如 innovative thinking and problem-solving abilities"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "先让步指出少数人担忧，再转折亮明“利远大于弊”，分两点展开优势论证。",
+                "demo": {
+                  "p2_theme": "attending lectures outside one’s major",
+                  "p2_demerit": "it may take up time and distract students from their own specialization",
+                  "p2_theme_s": "interdisciplinary learning",
+                  "p2_benefit1": "equips us with versatile skills for an increasingly competitive job market",
+                  "p2_benefit2": "innovative thinking and comprehensive problem-solving abilities"
+                }
+              }
+            ]
+          },
+          {
+            "group": "现象 + 原因分析类（模板 B · 2 套）",
+            "items": [
+              {
+                "id": "bp2-phenom-3factors",
+                "name": "模板 B 经典三因 · 经济/社会 + 媒体/科技 + 政府政策",
+                "tag": "2023–2026 连考王牌",
+                "when": "适用：一切正面/中性社会现象、传统文化热、民生与全部图表题（2023 龙舟/2024 公园/2025 表格/2026 机器人）。",
+                "tokens": [
+                  {
+                    "t": "swap",
+                    "id": "bp2_p3_adv",
+                    "opts": [
+                      "Obviously,",
+                      "Evidently,",
+                      "Clearly,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "this "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_p3_mat",
+                    "opts": [
+                      "chart",
+                      "table",
+                      "drawing",
+                      "drawing and chart"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " symbolically reflects a widely-acknowledged phenomenon that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_phenom",
+                    "ph": "概括核心社会现象（完整分句）",
+                    "hint": "如 an increasing number of people now pay more attention to physical health"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "Several factors may account for this phenomenon. "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_p3_f1",
+                    "opts": [
+                      "First of all,",
+                      "To begin with,",
+                      "First and foremost,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "with the development of "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_f1_bg",
+                    "ph": "社会/经济背景",
+                    "hint": "如 the economy and the improvement of living standards"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", people in mounting numbers begin to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_f1_act",
+                    "ph": "意识/需求转变（动词原形）",
+                    "hint": "如 realize the importance of keeping fit"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", laying emphasis on "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_f1_em",
+                    "ph": "具体重视的行为（doing/名词）",
+                    "hint": "如 taking exercise regularly"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_p3_f2",
+                    "opts": [
+                      "What’s more,",
+                      "Furthermore,",
+                      "In addition,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_f2_subj",
+                    "ph": "媒体/科技因素",
+                    "hint": "如 the mass media / technological innovation"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " also proves responsible for this trend in that people can "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_f2_act",
+                    "ph": "具体便利或获取方式（动词原形）",
+                    "hint": "如 access relevant information more easily than before"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", which exerts significant influence on their behavior. "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_p3_f3",
+                    "opts": [
+                      "Besides,",
+                      "Last but not least,",
+                      "Moreover,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "the positive guidance of governmental policies on "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_f3_pol",
+                    "ph": "政策引导领域（名词短语）",
+                    "hint": "如 public facilities and cultural construction"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " is another key factor that can’t be ignored."
+                  }
+                ],
+                "zh": "2023–2026 真题王牌骨架：引出现象 → 总起句 → 原因 1（经济与生活水平 + 分词伴随）→ 原因 2（媒体/科技 + in that + 非限定从）→ 原因 3（政府政策定语从句）。",
+                "demo": {
+                  "p2_phenom": "an increasing number of people now pay more attention to Chinese traditional culture",
+                  "p2_f1_bg": "society and the improvement of living standards",
+                  "p2_f1_act": "realize that Chinese traditional culture is extensive and profound",
+                  "p2_f1_em": "preserving traditional festivals",
+                  "p2_f2_subj": "the mass media",
+                  "p2_f2_act": "learn more about traditional culture through TV series and various books",
+                  "p2_f3_pol": "cultural construction"
+                }
+              },
+              {
+                "id": "bp2-phenom-question",
+                "name": "设问引入 + 主语从句进阶版",
+                "tag": "设问 + 主语从句提分",
+                "when": "适用：图表/社会现象题，用设问句 + That 主语从句替代常规三因结构。",
+                "tokens": [
+                  {
+                    "t": "swap",
+                    "id": "bp2_pq_adv",
+                    "opts": [
+                      "Obviously,",
+                      "Clearly,",
+                      "Evidently,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "this "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_pq_mat",
+                    "opts": [
+                      "chart",
+                      "table",
+                      "drawing",
+                      "drawing and chart"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " reflects a common phenomenon that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_phenom",
+                    "ph": "概括核心现象（完整分句）",
+                    "hint": "如 the ownership of durable consumer goods has been on a steady rise"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "What exactly contributes to this phenomenon? It is a thought-provoking question. "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_pq_f1",
+                    "opts": [
+                      "First of all,",
+                      "To begin with,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "with "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_f1_bg",
+                    "ph": "宏观趋势背景",
+                    "hint": "如 the aging population and rapid economic growth"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", people in mounting numbers "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_f1_act",
+                    "ph": "具体表现（谓语）",
+                    "hint": "如 expect better services and products"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", leading to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_f1_em",
+                    "ph": "直接结果（名词短语）",
+                    "hint": "如 rising public demand"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_pq_f2",
+                    "opts": [
+                      "Last but not least,",
+                      "What’s more,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "that a majority of people begin to attach importance to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_theme_s",
+                    "ph": "主题词",
+                    "hint": "如 this trend"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " is mainly due to the fact that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_deep_reason",
+                    "ph": "深层原因（完整分句）",
+                    "hint": "如 it directly enhances their quality of life and efficiency"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "设问句开头提亮 + 主语从句（That ... is mainly due to the fact that ...）打造高分复合句。",
+                "demo": {
+                  "p2_phenom": "the ownership of major durable consumer goods among Chinese residents has been on a steady rise",
+                  "p2_f1_bg": "the rapid development of China’s economy and rising household incomes",
+                  "p2_f1_act": "can afford more high-quality household appliances",
+                  "p2_f1_em": "a sustained increase in purchase volume",
+                  "p2_theme_s": "upgrading household equipment",
+                  "p2_deep_reason": "technological advancements and government subsidies make modern appliances more energy-saving and affordable"
+                }
+              }
+            ]
+          },
+          {
+            "group": "问题 + 危害剖析类（模板 C · 1 套）",
+            "items": [
+              {
+                "id": "bp2-prob-harm",
+                "name": "模板 C 危害剖析 · Not only 倒装 + 反面条件",
+                "tag": "负面兜底 · 2006/2011/2015",
+                "when": "适用：明显负面社会现象（旅游污染、聚会玩手机、盲目追星、功利选课等）。",
+                "tokens": [
+                  {
+                    "t": "swap",
+                    "id": "bp2_pr_adv",
+                    "opts": [
+                      "Obviously,",
+                      "Evidently,",
+                      "Clearly,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "this "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp2_pr_mat",
+                    "opts": [
+                      "drawing",
+                      "picture",
+                      "chart",
+                      "table"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " symbolically reflects a widely-acknowledged phenomenon that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p2_prob",
                     "ph": "负面问题现状",
                     "hint": "如 environmental pollution"
                   },
@@ -7335,7 +4505,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "prob_status",
+                    "id": "p2_prob",
                     "ph": "负面问题",
                     "hint": "如 environmental pollution"
                   },
@@ -7345,7 +4515,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "p2_f1",
+                    "id": "bp2_pr_f1",
                     "opts": [
                       "First and foremost,",
                       "To begin with,"
@@ -7361,7 +4531,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "prob_target",
+                    "id": "p2_target",
                     "ph": "受害对象",
                     "hint": "如 our society / college students"
                   },
@@ -7371,7 +4541,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "harm1",
+                    "id": "p2_harm1",
                     "ph": "具体危害 1",
                     "hint": "如 may hasten climate change"
                   },
@@ -7381,7 +4551,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "p2_f2",
+                    "id": "bp2_pr_f2",
                     "opts": [
                       "In addition,",
                       "Besides,",
@@ -7398,7 +4568,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "harmA",
+                    "id": "p2_harmA",
                     "ph": "受损对象 A",
                     "hint": "如 the ecosystem"
                   },
@@ -7408,7 +4578,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "harmB",
+                    "id": "p2_harmB",
                     "ph": "受损对象 B",
                     "hint": "如 biodiversity"
                   },
@@ -7422,7 +4592,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "lack_what",
+                    "id": "p2_lack",
                     "ph": "相关意识/自律",
                     "hint": "如 environmental awareness"
                   },
@@ -7432,7 +4602,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "worse_res",
+                    "id": "p2_worse",
                     "ph": "严重后果（动词原形）",
                     "hint": "如 be surrounded by garbage"
                   },
@@ -7441,17 +4611,191 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "."
                   }
                 ],
-                "zh": "危害 1（on the grounds that）→ 危害 2（Not only 部分倒装）→ 反面条件假设（If everyone lacks...）。"
+                "zh": "危害 1（on the grounds that）→ 危害 2（Not only 部分倒装）→ 反面条件假设（If everyone lacks...）。",
+                "demo": {
+                  "p2_prob": "environmental pollution",
+                  "p2_target": "our society",
+                  "p2_harm1": "may hasten climate change and deteriorate living conditions",
+                  "p2_harmA": "the ecosystem",
+                  "p2_harmB": "biodiversity",
+                  "p2_lack": "environmental awareness",
+                  "p2_worse": "be surrounded by garbage"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "p3": {
+        "title": "第三段 · 总结、措施与展望（已去重 · 全题型通用）",
+        "short": "第三段（P3）",
+        "role": "2–4 句 · 总结表态 + 措施/展望 · 全大作文共用这 5 套",
+        "groups": [
+          {
+            "group": "正面 / 中立收尾（模板 A / B 通用 · 3 套）",
+            "items": [
+              {
+                "id": "bp3-pos-std",
+                "name": "最稳万能展望 · From the preceding discussion",
+                "tag": "模板 A/B 原版 · 零失误",
+                "when": "适用：几乎所有正面/中立图画与图表题，最稳妥百搭。",
+                "tokens": [
+                  {
+                    "t": "swap",
+                    "id": "bp3_ps_lead",
+                    "opts": [
+                      "From the preceding discussion, it is readily apparent that ",
+                      "From what has been discussed above, we can safely draw the conclusion that "
+                    ]
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p3_theme",
+                    "ph": "核心主题词/正面现象",
+                    "hint": "如 cultural inheritance / physical exercise"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " exerts positive effects and helps people "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p3_res",
+                    "ph": "积极结果（动词原形）",
+                    "hint": "如 embrace a promising future / pursue a better quality of life"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "We have every reason to believe that by "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p3_act",
+                    "ph": "具体积极行动（doing）",
+                    "hint": "如 always maintaining this attitude / building more public facilities"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", we can make more remarkable achievements and open up a better future."
+                  }
+                ],
+                "zh": "总结正面价值 + 展望未来（We have every reason to believe that by doing ...），稳妥零失误。",
+                "demo": {
+                  "p3_theme": "maintaining an optimistic attitude",
+                  "p3_res": "embrace a promising future",
+                  "p3_act": "always staying optimistic when faced with difficulties"
+                }
+              },
+              {
+                "id": "bp3-pos-chart",
+                "name": "图表趋势延续版 · bound to continue",
+                "tag": "2025/2026 图表专属",
+                "when": "适用：正面或积极向好的动态/静态图表题，收尾自然贴合数据。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "Based on the statistics and analyses above, we may reasonably draw a conclusion that this "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp3_pc_noun",
+                    "opts": [
+                      "trend",
+                      "phenomenon"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " is normal and positive, because it "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p3_why",
+                    "ph": "核心社会意义（谓语）",
+                    "hint": "如 reflects the progress of society and the improvement of people’s living standards"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "bp3_pc_conn",
+                    "opts": [
+                      "Therefore,",
+                      "Hence,",
+                      "Consequently,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "I firmly believe that it is bound to continue in the years to come."
+                  }
+                ],
+                "zh": "判断图表趋势正常且积极 + 点明社会意义 + 预测未来将持续。",
+                "demo": {
+                  "p3_why": "reflects the progress of society and the improvement of people’s living standards"
+                }
+              },
+              {
+                "id": "bp3-pos-only",
+                "name": "Only 部分倒装提分收官",
+                "tag": "倒装亮眼收尾",
+                "when": "适用：品质、成长、坚持、学习类话题，用部分倒装给阅卷老师留下高分印象。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "From the preceding discussion, it is readily apparent that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p3_theme",
+                    "ph": "核心主题词",
+                    "hint": "如 perseverance and interdisciplinary learning"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " exerts positive effects and helps people embrace a promising future. "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "Only by "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "p3_act",
+                    "ph": "持续努力的具体方式（doing）",
+                    "hint": "如 making constant efforts and never stopping making progress"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " can we attain outstanding accomplishments and realize our dreams."
+                  }
+                ],
+                "zh": "Only by ... can we ... 部分倒装收官，结构精炼且语法亮点突出。",
+                "demo": {
+                  "p3_theme": "perseverance and interdisciplinary learning",
+                  "p3_act": "making constant efforts and never stopping making progress"
+                }
               }
             ]
           },
           {
-            "id": "p3",
-            "outline": "03 · 个人与政府措施",
-            "title": "第三段 · 多方措施与解决展望",
-            "alternatives": [
+            "group": "负面 / 问题解决收尾（模板 C 专用 · 2 套）",
+            "items": [
               {
-                "label": "模板 C 原版（For one thing / For another + 独立主格）",
+                "id": "bp3-prob-gov",
+                "name": "政民协同措施版 · 个人意识 + 政府政策",
+                "tag": "模板 C 原版 · 社会治理类",
+                "when": "适用：环保、公共秩序、社会风气等需要“个人 + 政府”协同解决的负面话题。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -7500,10 +4844,18 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "With these timely and powerful steps taken, we have every reason to believe that this issue will be resolved properly in the near future."
                   }
                 ],
-                "zh": "微观（个人意识）+ 宏观（政府政策虚拟语气）+ With 独立主格收尾。"
+                "zh": "微观（个人意识）+ 宏观（政府政策虚拟语气）+ With 独立主格收尾。",
+                "demo": {
+                  "p3_goal": "protect our home",
+                  "p3_people": "protecting the environment",
+                  "p3_gov": "environmental protection"
+                }
               },
               {
-                "label": "虚拟语气 It is high time 升级版",
+                "id": "bp3-prob-time",
+                "name": "虚拟语气 It is high time + 媒体引导版",
+                "tag": "非纯政府类负面 · 手机/拖延/追星",
+                "when": "适用：拖延、聚会低头玩手机、盲目追星等更适合“个人自律 + 媒体引导”的负面话题。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -7517,7 +4869,7 @@ window.__WRITING_TEMPLATES__ = [
                     "t": "slot",
                     "id": "p3_people",
                     "ph": "具体做法（doing）",
-                    "hint": "如 cultivating good habits"
+                    "hint": "如 cultivating good habits and communicating face to face"
                   },
                   {
                     "t": "txt",
@@ -7532,43 +4884,246 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "With these timely and effective measures taken, we have every reason to believe that this problem will be properly addressed in the near future."
                   }
                 ],
-                "zh": "用 It is high time that + 过去时虚拟语气 + 媒体引导句替换，适合非纯政府类负面话题（如拖延/手机依赖）。"
+                "zh": "It is high time that + 过去时虚拟语气 + 媒体正面引导 + With 独立主格收尾。",
+                "demo": {
+                  "p3_people": "cultivating healthy habits and valuing real-life communication"
+                }
               }
             ]
           }
         ]
       }
+    },
+    "presets": [
+      {
+        "id": "big-chart-dyn",
+        "name": "2025 表格 · 动态多变量 + 经典三因 + 趋势延续",
+        "p1": "bp1-chart-dyn-multi-up",
+        "p2": "bp2-phenom-3factors",
+        "p3": "bp3-pos-chart",
+        "demoLabel": "填入 2025 耐用消费品表格 示例",
+        "demo": {
+          "p1_ctype": "table",
+          "p1_ctopic": "the average number of major durable consumer goods per hundred households nationwide in recent years",
+          "p1_y1": "2014",
+          "p1_y2": "2023",
+          "p1_varA": "air conditioners",
+          "p1_a1": "75.2",
+          "p1_a2": "145.9",
+          "p1_varB": "washing machines",
+          "p1_b1": "83.7",
+          "p1_b2": "98.2",
+          "p1_varC": "refrigerators",
+          "p1_c1": "85.5",
+          "p1_c2": "103.4",
+          "p2_phenom": "the ownership of major durable consumer goods among Chinese residents has been on a steady rise",
+          "p2_f1_bg": "China’s economy and the improvement of living standards",
+          "p2_f1_act": "afford more high-quality household appliances",
+          "p2_f1_em": "upgrading daily living comfort",
+          "p2_f2_subj": "technological advancements",
+          "p2_f2_act": "improve efficiency and save energy by using new equipment",
+          "p2_f3_pol": "household appliance subsidy programs",
+          "p3_why": "reflects the progress of society and the improvement of people’s living standards"
+        }
+      },
+      {
+        "id": "big-chart-stat",
+        "name": "2026 双图 · 静态双图 + 经典三因 + 趋势延续",
+        "p1": "bp1-chart-stat-dual",
+        "p2": "bp2-phenom-3factors",
+        "p3": "bp3-pos-chart",
+        "demoLabel": "填入 2026 养老机器人双图 示例",
+        "demo": {
+          "p1_ctopic": "consumers’ acceptance of eldercare robots and their primary concerns according to a recent survey",
+          "p1_left_data": "39.3% of respondents fully accept such robots, 32.8% partially accept them, while 27.9% do not accept them",
+          "p1_right_a": "safety",
+          "p1_right_pa": "46.3%",
+          "p1_right_b": "price",
+          "p1_right_pb": "24.9%",
+          "p1_right_c": "convenience",
+          "p1_right_pc": "10.7%",
+          "p2_phenom": "eldercare robots are gaining growing attention, yet consumers still hold varied attitudes toward this new product",
+          "p2_f1_bg": "the aging population and the shortage of care workers",
+          "p2_f1_act": "expect robots to assist the elderly",
+          "p2_f1_em": "trying intelligent senior-care devices",
+          "p2_f2_subj": "concerns about safety",
+          "p2_f2_act": "worry about potential risks when robots serve senior citizens",
+          "p2_f3_pol": "product standards and affordable pricing",
+          "p3_why": "can ease the pressure of elderly care and enrich choices for senior support"
+        }
+      },
+      {
+        "id": "big-view",
+        "name": "模板 A · 双主体图画 + 观点论证 + 万能展望",
+        "p1": "bp1-pic-dual",
+        "p2": "bp2-view-std",
+        "p3": "bp3-pos-std",
+        "demoLabel": "填入 2012 乐观与悲观（半瓶水）示例",
+        "demo": {
+          "p1_subj": "two men standing in front of a glass bottle with half of the water spilling out",
+          "p1_left_det": "with a gloomy look",
+          "p1_left_say": "It’s all gone.",
+          "p1_right_act": "comments differently, “Luckily, there is still some left.”",
+          "p2_theme": "being optimistic",
+          "p2_theme_s": "optimism",
+          "p2_benefit1": "makes us happy and helps us achieve success",
+          "p2_theme_neg": "optimism",
+          "p2_neg_res": "feel discouraged and give up halfway",
+          "p2_survey_cl": "those who always maintain an optimistic attitude in the face of challenges are more likely to be successful than those who do not",
+          "p2_benefit2": "people with a positive attitude can always find a silver lining when confronted with obstacles",
+          "p3_theme": "maintaining an optimistic attitude",
+          "p3_res": "embrace a promising future",
+          "p3_act": "always staying optimistic when faced with difficulties"
+        }
+      },
+      {
+        "id": "big-phenom",
+        "name": "模板 B · 群像图画 + 经典三因 + 万能展望",
+        "p1": "bp1-pic-scene",
+        "p2": "bp2-phenom-3factors",
+        "p3": "bp3-pos-std",
+        "demoLabel": "填入 2023 龙舟赛（传统文化）示例",
+        "demo": {
+          "p1_scene": "a crowd of people on the bridge are watching an exciting dragon-boat race",
+          "p1_detail": "An old woman says to her husband in an excited tone, “It is great! More and more people are beginning to take part in the dragon-boat race in our village.”",
+          "p2_phenom": "an increasing number of people now pay more attention to Chinese traditional culture",
+          "p2_f1_bg": "society",
+          "p2_f1_act": "realize that Chinese traditional culture is extensive and profound",
+          "p2_f1_em": "preserving traditional festivals",
+          "p2_f2_subj": "the mass media",
+          "p2_f2_act": "learn more about traditional culture through TV series and various books",
+          "p2_f3_pol": "cultural construction",
+          "p3_theme": "cultural inheritance",
+          "p3_res": "embrace a promising life",
+          "p3_act": "spreading traditional culture"
+        }
+      },
+      {
+        "id": "big-mix-2024",
+        "name": "2024 图文 · 左图右柱 + 经典三因 + 万能展望",
+        "p1": "bp1-mix-pic-chart",
+        "p2": "bp2-phenom-3factors",
+        "p3": "bp3-pos-std",
+        "demoLabel": "填入 2024 公园数量与全民健身 示例",
+        "demo": {
+          "p1_scene": "several residents are doing exercise in a newly-built park, and a young man says, “The new park near my home is really nice.”",
+          "p1_detail": "parks in a certain city increased continuously from 406 in 2020 to 670 in 2022",
+          "p2_phenom": "an increasing number of people now pay more attention to physical health",
+          "p2_f1_bg": "the economy and the improvement of living standards",
+          "p2_f1_act": "realize the importance of keeping fit",
+          "p2_f1_em": "taking exercise regularly",
+          "p2_f2_subj": "the mass media",
+          "p2_f2_act": "get information about health more easily than before",
+          "p2_f3_pol": "the construction of public parks and sports facilities",
+          "p3_theme": "physical exercise",
+          "p3_res": "maintain good health and pursue a better quality of life",
+          "p3_act": "building more public parks and fitness facilities"
+        }
+      },
+      {
+        "id": "big-chart-dyn-single",
+        "name": "动态折线 · 单变量趋势 + 经典三因 + 万能展望",
+        "p1": "bp1-chart-dyn-single",
+        "p2": "bp2-phenom-3factors",
+        "p3": "bp3-pos-std",
+        "demoLabel": "填入 2023 英二改编（居民健康素养折线图）示例",
+        "demo": {
+          "p1_ctype": "line chart",
+          "p1_ctopic": "the level of health literacy among Chinese residents over a decade",
+          "p1_metric": "the figure",
+          "p1_y1": "2012",
+          "p1_y2": "2021",
+          "p1_v1": "8.80%",
+          "p1_v2": "11.58%",
+          "p1_ymid": "2016",
+          "p1_v3": "25.40%",
+          "p2_phenom": "an increasing number of Chinese citizens now pay greater attention to personal health and scientific wellness",
+          "p2_f1_bg": "the economy and the improvement of living standards",
+          "p2_f1_act": "value physical and mental well-being",
+          "p2_f1_em": "learning practical health knowledge",
+          "p2_f2_subj": "the mass media",
+          "p2_f2_act": "easily obtain accurate health guidance through short videos and news platforms",
+          "p2_f3_pol": "public health publicity",
+          "p3_theme": "enhancing health literacy",
+          "p3_res": "embrace a healthier life",
+          "p3_act": "continuously advancing health education"
+        }
+      },
+      {
+        "id": "big-chart-stat-single",
+        "name": "静态柱图 · 完整扩写 + 经典三因 + 万能展望",
+        "p1": "bp1-chart-stat-full",
+        "p2": "bp2-phenom-3factors",
+        "p3": "bp3-pos-std",
+        "demoLabel": "填入 2024 英二改编（高校劳动实践课）示例",
+        "demo": {
+          "p1_ctype": "bar chart",
+          "p1_ctopic": "the results of a survey on university students’ major gains from a labor practice course",
+          "p1_itemA": "learning relevant knowledge",
+          "p1_pctA": "91.30%",
+          "p1_itemB": "improving hands-on ability",
+          "p1_pctB": "84.80%",
+          "p1_itemC": "feeling relaxed and cheerful",
+          "p1_pctC": "54.40%",
+          "p1_itemD": "enhancing teamwork skills",
+          "p1_pctD": "32.60%",
+          "p2_phenom": "labor practice courses are playing an increasingly vital role in college students’ all-around development",
+          "p2_f1_bg": "higher education",
+          "p2_f1_act": "realize that book knowledge alone is insufficient",
+          "p2_f1_em": "combining theory with practice",
+          "p2_f2_subj": "hands-on campus practice",
+          "p2_f2_act": "release pressure from study and broaden their horizons",
+          "p2_f3_pol": "comprehensive quality education",
+          "p3_theme": "labor education",
+          "p3_res": "embrace a promising future",
+          "p3_act": "integrating practice into campus curricula"
+        }
+      },
+      {
+        "id": "big-prob",
+        "name": "模板 C · 负面图画 + 危害剖析 + 政民协同措施",
+        "p1": "bp1-pic-neg",
+        "p2": "bp2-prob-harm",
+        "p3": "bp3-prob-gov",
+        "demoLabel": "填入 2011 旅程之“余”（旅游污染）示例",
+        "demo": {
+          "p1_who": "two tourists",
+          "p1_part": "sitting in a boat on the lake",
+          "p1_act": "are throwing rubbish casually into the lake",
+          "p1_bad": "the lake is full of garbage, which has destroyed the beautiful scenery",
+          "p1_cap": "What’s “Left” after the Travel",
+          "p2_prob": "environmental pollution",
+          "p2_target": "our society",
+          "p2_harm1": "may hasten climate change",
+          "p2_harmA": "the ecosystem",
+          "p2_harmB": "biodiversity",
+          "p2_lack": "environmental awareness",
+          "p2_worse": "be surrounded by garbage",
+          "p3_goal": "protect our home",
+          "p3_people": "protecting the environment",
+          "p3_gov": "environmental protection"
+        }
+      }
     ]
   },
-  {
-    "id": "small-suggest",
-    "part": "small",
-    "name": "建议信（个人 / 公务 · 考频第 1）",
-    "desc": "考频最高（2007/2009/2012/2014/2021/2024）。P2 用“具体措施 + 列举 + 好处”交替套用 9 大建议句型，切忌通篇 you should。",
+  "small": {
+    "label": "小作文（Part A · 10 分）",
     "targetWords": "100–135 词",
-    "variants": [
-      {
-        "id": "suggest-friend",
-        "name": "私人/朋友建议邮件（寒暄 + 流程/三点建议）",
-        "demo": {
-          "label": "填入 2024 建议回信（古代科学家口头报告）示例",
-          "values": {
-            "salut": "Paul",
-            "reason": "you will make an oral presentation on an ancient Chinese scientist",
-            "topic": "preparing for your report",
-            "sug1": "select a notable figure such as Zhang Heng or Zu Chongzhi",
-            "sug2": "collect information on his life and major achievements from books or on the internet",
-            "sug3": "add pictures, videos and interesting anecdotes about the scientist to your report"
-          }
-        },
-        "sections": [
+    "desc": "按第一段（称呼/表头与目的）、第二段（五大功能正文）、第三段（通用结尾与落款）去重整理，合并原本多处重复的书信结尾与通知落款。",
+    "sections": {
+      "p1": {
+        "title": "第一段 · 称呼 / 表头、缘由与写信目的",
+        "short": "第一段（P1）",
+        "role": "2–3 句 · 交代身份/寒暄 + 写信目的（或通知/纪要开头）",
+        "groups": [
           {
-            "id": "p1",
-            "outline": "01 · 称呼、寒暄与目的",
-            "title": "第一段 · 称呼、寒暄与写信目的",
-            "alternatives": [
+            "group": "私人 / 朋友邮件（6 套）",
+            "items": [
               {
-                "label": "朋友寒暄 + 写信目的",
+                "id": "sp1-friend-suggest",
+                "name": "朋友寒暄 + 提建议（建议信）",
+                "tag": "私人建议 · 2021/2024",
+                "when": "适用：给朋友/留学生写建议信或建议型回信。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -7576,7 +5131,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "salut",
+                    "id": "sp1_salut",
                     "ph": "称呼",
                     "hint": "Paul / Jack"
                   },
@@ -7586,7 +5141,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s1_gr",
+                    "id": "sp1_fs_gr",
                     "opts": [
                       "How is everything going?",
                       "I hope this email finds you well.",
@@ -7599,7 +5154,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s1_hd",
+                    "id": "sp1_fs_hd",
                     "opts": [
                       "I have heard that ",
                       "I’m glad to receive your email saying that "
@@ -7607,9 +5162,9 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "reason",
+                    "id": "sp1_reason",
                     "ph": "写信缘由（完整分句）",
-                    "hint": "如 you are planning to find a job in China"
+                    "hint": "如 you will make an oral presentation on an ancient Chinese scientist"
                   },
                   {
                     "t": "txt",
@@ -7621,30 +5176,713 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "topic",
+                    "id": "sp1_topic",
                     "ph": "建议主题（doing/名词）",
-                    "hint": "如 preparing for your presentation"
+                    "hint": "如 preparing for your report"
                   },
                   {
                     "t": "txt",
                     "v": "."
                   }
                 ],
-                "zh": "私人邮件规范：称呼顶格 + 寒暄 1 句 + 缘由 + 亮明建议目的。"
+                "zh": "称呼顶格 + 寒暄 1 句 + 写信缘由 + 亮明提建议目的。",
+                "demo": {
+                  "sp1_salut": "Paul",
+                  "sp1_reason": "you will make an oral presentation on an ancient Chinese scientist",
+                  "sp1_topic": "preparing for your report"
+                }
+              },
+              {
+                "id": "sp1-friend-recommend",
+                "name": "朋友寒暄 + 推荐对象（推荐信）",
+                "tag": "推荐信 · 2011/2015/2017",
+                "when": "适用：向朋友或外教推荐书籍、电影、景点或活动。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "Dear "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_salut",
+                    "ph": "称呼",
+                    "hint": "friend / Professor Cook"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ",\n"
+                  },
+                  {
+                    "t": "swap",
+                    "id": "sp1_fr_g",
+                    "opts": [
+                      "How is everything going?",
+                      "I hope this letter finds you well."
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "I have heard that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_bg",
+                    "ph": "对方需求/背景",
+                    "hint": "如 you have come to like animated films"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ". So I am writing to recommend "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_rec_item",
+                    "ph": "推荐的具体对象",
+                    "hint": "如 one of my favorite movies, The Little Prince"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " to you."
+                  }
+                ],
+                "zh": "点明知晓对方需求，直接给出推荐名称（书名/电影名注意首字母大写）。",
+                "demo": {
+                  "sp1_salut": "friend",
+                  "sp1_bg": "you have come to like animated films",
+                  "sp1_rec_item": "one of my favorite movies, The Little Prince"
+                }
+              },
+              {
+                "id": "sp1-reply",
+                "name": "回复朋友来信 + 感谢关注（2024–2026 新趋势）",
+                "tag": "回信专用 · 2025/2026",
+                "when": "适用：题干给出朋友邮件要求写 reply（如 2025 手工艺展演、2026 手写家书）。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "Dear "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_salut",
+                    "ph": "朋友姓名",
+                    "hint": "Paul"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ",\n"
+                  },
+                  {
+                    "t": "swap",
+                    "id": "sp1_rp_th",
+                    "opts": [
+                      "Thanks for your email. ",
+                      "I’m glad to receive your email. "
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "I’m glad to hear that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_glad",
+                    "ph": "呼应来信内容",
+                    "hint": "如 you’d like to help with my preparation work"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ". Thanks so much for your interest and kindness."
+                  }
+                ],
+                "zh": "开篇直接呼应来信中的具体信息，体现读题准确、语域亲切自然。",
+                "demo": {
+                  "sp1_salut": "Paul",
+                  "sp1_glad": "you’d like to help with my preparation work"
+                }
+              },
+              {
+                "id": "sp1-thanks",
+                "name": "平安归来 + 表明致谢（感谢信）",
+                "tag": "感谢信",
+                "when": "适用：感谢接待、指导、热心帮助等场景。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "Dear "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_salut",
+                    "ph": "称呼",
+                    "hint": "Mr. Johnson"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ",\n"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "I have arrived home safe and sound. I am writing to express my sincere gratitude for "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_for",
+                    "ph": "感谢之事",
+                    "hint": "如 your warm hospitality and generous help"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "客居归来常用 I have arrived home safe and sound，自然引出致谢。",
+                "demo": {
+                  "sp1_salut": "Mr. Johnson",
+                  "sp1_for": "your warm hospitality and generous help during my stay in your city"
+                }
+              },
+              {
+                "id": "sp1-apology",
+                "name": "开门见山诚挚致歉（道歉信）",
+                "tag": "道歉信 · 2008 同款",
+                "when": "适用：爽约、误带物品、造成不便等致歉场景。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "Dear "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_salut",
+                    "ph": "称呼",
+                    "hint": "Bob"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ",\n"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "I am Li Ming. I am writing to apologize sincerely for "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_for",
+                    "ph": "致歉原因（doing/名词）",
+                    "hint": "如 forgetting to return the music CD you lent me"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "简洁直接表明写信致歉目的，态度诚恳。",
+                "demo": {
+                  "sp1_salut": "Bob",
+                  "sp1_for": "forgetting to return the music CD you lent me before I left Canada"
+                }
+              },
+              {
+                "id": "sp1-congrats",
+                "name": "喜闻佳音 + 热烈祝贺（祝贺信）",
+                "tag": "祝贺信",
+                "when": "适用：祝贺升学、获奖、晋升等喜讯。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "Dear "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_salut",
+                    "ph": "称呼",
+                    "hint": "Zhang Wei"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ",\n"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "I was delighted to hear about "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_news",
+                    "ph": "具体喜讯/成就",
+                    "hint": "如 your admission to your dream graduate school"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ". Please accept my warmest congratulations on "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_on",
+                    "ph": "祝贺之事",
+                    "hint": "如 this remarkable success"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "热情真挚地表达欣喜与祝贺。",
+                "demo": {
+                  "sp1_salut": "Zhang Wei",
+                  "sp1_news": "your admission to your dream graduate school",
+                  "sp1_on": "this remarkable success"
+                }
               }
             ]
           },
           {
-            "id": "p2",
-            "outline": "02 · 三条差异化建议句型",
-            "title": "第二段 · 三条建议（交替句型，防重复）",
-            "alternatives": [
+            "group": "公务 / 组织书信（4 套）",
+            "items": [
               {
-                "label": "组合 ① you’d better + It is important that + don’t forget to",
+                "id": "sp1-formal-suggest",
+                "name": "公务自我介绍 + 背景 + 提建议",
+                "tag": "公务建议 · 2007/2009/2014",
+                "when": "适用：致校长、图书馆、报社编辑等陌生/公务对象提建议。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "Dear "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_salut",
+                    "ph": "公务称呼",
+                    "hint": "President / Sir or Madam / Editor"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ",\n"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "I am Li Ming, "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_id",
+                    "ph": "身份介绍",
+                    "hint": "如 a sophomore from the School of Computer Science"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "As I have noticed that "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_reason",
+                    "ph": "客观背景",
+                    "hint": "如 many peers lack regular exercise"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", I am writing to offer some suggestions on "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_topic",
+                    "ph": "建议主题",
+                    "hint": "如 improving students’ physical condition"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "写给公务/陌生对象时，第一段务必先自我介绍再说客观背景与写信目的。",
+                "demo": {
+                  "sp1_salut": "President",
+                  "sp1_id": "a sophomore from the School of Computer Science",
+                  "sp1_reason": "many peers lack regular exercise",
+                  "sp1_topic": "improving students’ physical condition"
+                }
+              },
+              {
+                "id": "sp1-invite",
+                "name": "代表机构发出正式邀请（邀请信）",
+                "tag": "邀请信 · 2013/2018/2022",
+                "when": "适用：代表学生会/学校邀请教授、外教或专家出席活动/比赛。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "Dear "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_salut",
+                    "ph": "受邀人称呼",
+                    "hint": "Professor Smith"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ",\n"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "I am Li Ming. I, on behalf of "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_org",
+                    "ph": "代表机构",
+                    "hint": "the Students’ Union / my university"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", am writing to invite you to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_act",
+                    "ph": "受邀事项（动词原形）",
+                    "hint": "如 organize a team for the international innovation contest"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "简洁得体亮明身份、代表组织及邀请事项。",
+                "demo": {
+                  "sp1_salut": "Professor Smith",
+                  "sp1_org": "my university",
+                  "sp1_act": "organize a team for the international innovation contest to be held at our university"
+                }
+              },
+              {
+                "id": "sp1-proposal",
+                "name": "面向同学/大众发起倡议（倡议信）",
+                "tag": "倡议信",
+                "when": "适用：环保、公益、阅读等面向全体同学或公众的行动倡议。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "Dear fellow students,\n"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "As you may know, "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_bg",
+                    "ph": "倡议背景",
+                    "hint": "如 plastic waste and energy consumption on campus have become growing concerns"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "On behalf of "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_org",
+                    "ph": "发起组织",
+                    "hint": "the Students’ Union"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", I am writing to call on you to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_call",
+                    "ph": "倡议行动（动词原形）",
+                    "hint": "如 join our Green Campus Campaign"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "用 Dear fellow students, 与 call on you to do sth. 确立大众倡议语域。",
+                "demo": {
+                  "sp1_bg": "plastic waste and energy consumption on campus have become growing concerns",
+                  "sp1_org": "the Students’ Union",
+                  "sp1_call": "join our Green Campus Campaign"
+                }
+              },
+              {
+                "id": "sp1-complaint",
+                "name": "礼貌而坚定表明投诉不满（投诉信）",
+                "tag": "投诉信",
+                "when": "适用：网购商品缺陷、服务态度不当等投诉场景。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "Dear "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_salut",
+                    "ph": "称呼",
+                    "hint": "Sir or Madam"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ",\n"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "I am writing to express my dissatisfaction with "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_prod",
+                    "ph": "投诉产品或服务",
+                    "hint": "如 an electronic dictionary I purchased from your online store"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "投诉信语域应克制礼貌、就事论事，避免情绪化措辞。",
+                "demo": {
+                  "sp1_salut": "Sir or Madam",
+                  "sp1_prod": "an electronic dictionary I purchased from your online store"
+                }
+              }
+            ]
+          },
+          {
+            "group": "特殊格式 · 通知 / 招募 / 会议纪要（3 套）",
+            "items": [
+              {
+                "id": "sp1-notice",
+                "name": "Notice 居中标题 + 活动目的与时间地点",
+                "tag": "活动通知 · 2016/2020",
+                "when": "适用：校园比赛、讲座、服务须知等通知告示（无称呼语！）。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "Notice\n"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "In order to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_purpose",
+                    "ph": "活动目的",
+                    "hint": "如 enrich campus life and help students relax"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_org",
+                    "ph": "主办方",
+                    "hint": "the Students’ Union"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " is going to hold "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_event",
+                    "ph": "活动名称",
+                    "hint": "如 a singing contest"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "It will be held "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_when_where",
+                    "ph": "时间与地点",
+                    "hint": "如 from 8 p.m. to 10 p.m. next Sunday in the school auditorium"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "第一段一次性交代目的、主办方、活动名、时间与地点。",
+                "demo": {
+                  "sp1_purpose": "enrich campus life and help students relax",
+                  "sp1_org": "the Students’ Union",
+                  "sp1_event": "a singing contest",
+                  "sp1_when_where": "from 8 p.m. to 10 p.m. next Sunday in the school auditorium"
+                }
+              },
+              {
+                "id": "sp1-recruit",
+                "name": "Notice 居中标题 + 招募对象与项目",
+                "tag": "招募通知 · 2010/2023",
+                "when": "适用：招募会议志愿者、教授科研助手等招募启事。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "Notice\n"
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_host",
+                    "ph": "招募方",
+                    "hint": "Professor Smith / Our university"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " is looking for "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_role",
+                    "ph": "招募岗位",
+                    "hint": "a student assistant / several volunteers"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " for "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_project",
+                    "ph": "项目或会议名称",
+                    "hint": "如 a research project on campus sports activities"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "开门见山交代招募主体、岗位与项目名称。",
+                "demo": {
+                  "sp1_host": "Professor Smith",
+                  "sp1_role": "a student assistant",
+                  "sp1_project": "a research project on campus sports activities"
+                }
+              },
+              {
+                "id": "sp1-minutes",
+                "name": "Meeting Minutes 标准 6 项表头",
+                "tag": "会议纪要 · 新大纲兜底",
+                "when": "适用：会议纪要体裁，表头 6 要素齐全即锁格式满分。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "Meeting Minutes\n"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "Subject: "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_subject",
+                    "ph": "会议议题",
+                    "hint": "Organization of the Campus Food Fair"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "\n"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "Location: "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_loc",
+                    "ph": "地点",
+                    "hint": "School Auditorium"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " | Date: "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_date",
+                    "ph": "日期",
+                    "hint": "December 1, 2026"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " | Time: "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_time",
+                    "ph": "时间",
+                    "hint": "10:00 a.m. – 11:00 a.m."
+                  },
+                  {
+                    "t": "txt",
+                    "v": "\n"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "Attendees: "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp1_att",
+                    "ph": "参会人员",
+                    "hint": "Professor Smith; Mr. Zhang (President)"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " | Prepared by: Li Ming"
+                  }
+                ],
+                "zh": "Subject / Location / Date / Time / Attendees / Prepared by 六项要素齐备。",
+                "demo": {
+                  "sp1_subject": "Organization of the Campus Food Fair",
+                  "sp1_loc": "School Auditorium",
+                  "sp1_date": "December 1, 2026",
+                  "sp1_time": "10:00 a.m. – 11:00 a.m.",
+                  "sp1_att": "Professor Smith; Mr. Zhang (President); Members of the Students’ Union"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "p2": {
+        "title": "第二段 · 核心功能正文（按五大题型去重）",
+        "short": "第二段（P2）",
+        "role": "4 句左右 · 全覆盖题干信息点 · 稳妥准确零硬伤",
+        "groups": [
+          {
+            "group": "① 建议 / 倡议类（4 套）",
+            "items": [
+              {
+                "id": "sp2-suggest-a",
+                "name": "私人建议组合 ①（you’d better + It is important + don’t forget）",
+                "tag": "考频第 1 · 2021/2024 同款",
+                "when": "适用：给朋友/留学生提 3 条建议，交替句式拒绝全篇 you should。",
                 "tokens": [
                   {
                     "t": "swap",
-                    "id": "s2_head",
+                    "id": "sp2_sa_head",
                     "opts": [
                       "Here are my suggestions.",
                       "In my humble opinion, it would be advisable for you to take the following actions."
@@ -7656,7 +5894,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l1",
+                    "id": "sp2_sa_l1",
                     "opts": [
                       "To begin with,",
                       "First of all,",
@@ -7673,9 +5911,9 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "sug1",
+                    "id": "sp2_sug1",
                     "ph": "建议一（动词原形 + 细节）",
-                    "hint": "如 select a notable figure such as Zhang Heng"
+                    "hint": "如 select a notable figure such as Zhang Heng or Zu Chongzhi"
                   },
                   {
                     "t": "txt",
@@ -7683,7 +5921,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l2",
+                    "id": "sp2_sa_l2",
                     "opts": [
                       "What’s more,",
                       "Furthermore,",
@@ -7700,7 +5938,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "sug2",
+                    "id": "sp2_sug2",
                     "ph": "建议二（动词原形）",
                     "hint": "如 collect information on his life and major achievements"
                   },
@@ -7710,7 +5948,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l3",
+                    "id": "sp2_sa_l3",
                     "opts": [
                       "Also,",
                       "Last but not least,",
@@ -7727,19 +5965,27 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "sug3",
+                    "id": "sp2_sug3",
                     "ph": "建议三（动词原形）",
-                    "hint": "如 add pictures, videos and interesting anecdotes"
+                    "hint": "如 add pictures, videos and interesting anecdotes to your report"
                   },
                   {
                     "t": "txt",
                     "v": "."
                   }
                 ],
-                "zh": "3 条建议分别使用 you’d better / It is important that / don’t forget to 三种不同句式，自然流畅。"
+                "zh": "3 条建议分别使用 you’d better / It is important that / don’t forget to 三种不同句式，自然流畅。",
+                "demo": {
+                  "sp2_sug1": "select a notable figure such as Zhang Heng or Zu Chongzhi",
+                  "sp2_sug2": "collect information on his life and major achievements from books or on the internet",
+                  "sp2_sug3": "add pictures, videos and interesting anecdotes about the scientist to your report"
+                }
               },
               {
-                "label": "组合 ② it is advisable to + you can... if... + Doing... would be a good idea",
+                "id": "sp2-suggest-b",
+                "name": "私人建议组合 ②（it is advisable + wise to + remember to, which）",
+                "tag": "进阶建议 + 定语从句",
+                "when": "适用：想在建议信末尾加非限定从句点明好处、提升句式多样度。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -7747,7 +5993,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l1",
+                    "id": "sp2_sb_l1",
                     "opts": [
                       "In the first place,",
                       "First of all,"
@@ -7763,7 +6009,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "sug1",
+                    "id": "sp2_sug1",
                     "ph": "建议一（动词原形）",
                     "hint": "如 make a career plan based on your major"
                   },
@@ -7773,7 +6019,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l2",
+                    "id": "sp2_sb_l2",
                     "opts": [
                       "What’s more,",
                       "Besides,"
@@ -7789,7 +6035,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "sug2",
+                    "id": "sp2_sug2",
                     "ph": "建议二（动词原形）",
                     "hint": "如 prepare an attractive resume and self-introduction"
                   },
@@ -7799,7 +6045,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l3",
+                    "id": "sp2_sb_l3",
                     "opts": [
                       "Last but not least,",
                       "Finally,"
@@ -7815,147 +6061,31 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "sug3",
+                    "id": "sp2_sug3",
                     "ph": "建议三（动词原形）",
-                    "hint": "如 practice aloud before the interview"
+                    "hint": "如 practice aloud before the presentation"
                   },
                   {
                     "t": "tpl",
                     "v": ", which will help to boost your confidence."
                   }
                 ],
-                "zh": "进阶组合句型，末尾附加非限制性定语从句点明好处。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 希望有帮助 + 落款",
-            "title": "第三段 · 结尾与标准落款",
-            "alternatives": [
+                "zh": "进阶三句型交替 + 末尾 which 非限定从句点明积极效果。",
+                "demo": {
+                  "sp2_sug1": "make a career plan based on your interests and major",
+                  "sp2_sug2": "prepare an attractive resume and a detailed self-introduction",
+                  "sp2_sug3": "practice aloud before the interview"
+                }
+              },
               {
-                "label": "私人友好结尾",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "I hope my suggestions above will be helpful to you. Please feel free to contact me if you have any further questions. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "s3_wish",
-                    "opts": [
-                      "Best wishes!",
-                      "Wish you all the best.",
-                      "I look forward to hearing from you."
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": "\n"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Yours sincerely,\nLi Ming"
-                  }
-                ],
-                "zh": "表达希望建议有用 + 随时联系 + 祝福语 + 标准落款。"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "suggest-formal",
-        "name": "公务/校方正式建议信（自我介绍 + 礼貌致谢）",
-        "demo": {
-          "label": "填入 2014 致校长改善学生体质 示例",
-          "values": {
-            "salut": "President",
-            "identity": "a sophomore from the School of Computer Science",
-            "reason": "many peers lack regular exercise",
-            "topic": "improving students’ physical condition",
-            "sug1": "extend the opening hours of the campus gym, especially on weekends",
-            "sug2": "organize regular sports events like monthly running races or basketball matches",
-            "sug3": "adding more fitness facilities in the dormitory areas"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 称呼、自我介绍与目的",
-            "title": "第一段 · 自我介绍与写信目的",
-            "alternatives": [
-              {
-                "label": "公务自我介绍开头",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Dear "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "salut",
-                    "ph": "公务称呼",
-                    "hint": "President / Sir or Madam / Editor"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ",\n"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "I am Li Ming, "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "identity",
-                    "ph": "身份介绍",
-                    "hint": "如 an undergraduate from our university"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "As I have noticed that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "reason",
-                    "ph": "客观背景",
-                    "hint": "如 many students lack regular exercise"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", I am writing to offer some suggestions on "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "topic",
-                    "ph": "建议主题",
-                    "hint": "如 improving students’ physical condition"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "写给校长、图书馆、报社编辑等陌生/公务对象时，第一段务必先自我介绍再说目的。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 三条正式建议",
-            "title": "第二段 · 三条正式建议",
-            "alternatives": [
-              {
-                "label": "正式公务三建议",
+                "id": "sp2-suggest-formal",
+                "name": "公务正式三建议（it is advisable + could + Doing would be）",
+                "tag": "公务正式 · 2014 致校长同款",
+                "when": "适用：给校长、图书馆、报社编辑提改进措施（语域正式礼貌）。",
                 "tokens": [
                   {
                     "t": "swap",
-                    "id": "s2_l1",
+                    "id": "sp2_sf_l1",
                     "opts": [
                       "In the first place,",
                       "First and foremost,"
@@ -7971,9 +6101,9 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "sug1",
+                    "id": "sp2_sug1",
                     "ph": "建议一（动词原形）",
-                    "hint": "如 extend the opening hours of the campus gym"
+                    "hint": "如 extend the opening hours of the campus gym, especially on weekends"
                   },
                   {
                     "t": "txt",
@@ -7981,7 +6111,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l2",
+                    "id": "sp2_sf_l2",
                     "opts": [
                       "What is more,",
                       "In addition,"
@@ -7993,13 +6123,26 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "tpl",
-                    "v": "the university could "
+                    "v": "the "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "sp2_sf_org",
+                    "opts": [
+                      "university",
+                      "library",
+                      "authorities"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " could "
                   },
                   {
                     "t": "slot",
-                    "id": "sug2",
+                    "id": "sp2_sug2",
                     "ph": "建议二（动词原形）",
-                    "hint": "如 organize regular sports events like running races"
+                    "hint": "如 organize regular sports events like monthly running races"
                   },
                   {
                     "t": "txt",
@@ -8007,7 +6150,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l3",
+                    "id": "sp2_sf_l3",
                     "opts": [
                       "Last but not least,",
                       "Finally,"
@@ -8019,130 +6162,131 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "sug3",
+                    "id": "sp2_sug3",
                     "ph": "建议三（动名词短语 doing）",
-                    "hint": "如 adding more fitness facilities in dormitory areas"
+                    "hint": "如 adding more fitness facilities in the dormitory areas"
                   },
                   {
                     "t": "tpl",
                     "v": " would be a good idea."
                   }
                 ],
-                "zh": "语域正式礼貌，兼顾时间、活动、设施多维度展开。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 感谢考虑 + 落款",
-            "title": "第三段 · 礼貌致谢与落款",
-            "alternatives": [
+                "zh": "公务正式语域，兼顾时间、活动、设施多维度展开。",
+                "demo": {
+                  "sp2_sug1": "extend the opening hours of the campus gym, especially on weekends",
+                  "sp2_sug2": "organize regular sports events like monthly running races or basketball matches",
+                  "sp2_sug3": "adding more fitness facilities in the dormitory areas"
+                }
+              },
               {
-                "label": "公务正式结尾",
+                "id": "sp2-proposal",
+                "name": "倡议三条行动 + Together 共同成果",
+                "tag": "公益/校园倡议",
+                "when": "适用：号召大众参与环保、节水、文明校园等倡议信。",
                 "tokens": [
                   {
                     "t": "tpl",
-                    "v": "I would be deeply grateful if you could take my suggestions seriously. I hope you will find them helpful and practical. Thank you for your time and attention."
+                    "v": "Here are three ways you can help. "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "sp2_pr_l1",
+                    "opts": [
+                      "First,",
+                      "First of all,"
+                    ]
                   },
                   {
                     "t": "txt",
-                    "v": "\n"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Sincerely yours,\nLi Ming"
-                  }
-                ],
-                "zh": "公务建议信黄金结尾句：I would be deeply grateful if you could take my suggestions seriously."
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "small-invite",
-    "part": "small",
-    "name": "活动类 · 邀请信",
-    "desc": "2013 / 2018 / 2022 真题高频！核心套路：自我介绍与邀请 → 活动四步法（目的 + 时间地点 + 流程/亮点 + 敬意/附件）→ 期待回复。",
-    "targetWords": "105–135 词",
-    "variants": [
-      {
-        "id": "invite-std",
-        "name": "活动四步法标准邀请信",
-        "demo": {
-          "label": "填入 2022 邀请英国教授参加创新大赛 示例",
-          "values": {
-            "salut": "Professor Smith",
-            "org": "my university",
-            "event_act": "organize a team for the international innovation contest to be held at our university",
-            "purpose": "improve the innovative ability of college students",
-            "event_name": "an International Innovation Contest",
-            "when_where": "on December 20th from 9:00 a.m. to 6:00 p.m. at the school auditorium",
-            "detail1": "professional judges from your field will be invited",
-            "detail2": "each member of the top three teams will receive a prize"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 自我介绍与发出邀请",
-            "title": "第一段 · 身份与邀请目的",
-            "alternatives": [
-              {
-                "label": "代表校方/学生会邀请",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Dear "
+                    "v": " "
                   },
                   {
                     "t": "slot",
-                    "id": "salut",
-                    "ph": "受邀人称呼",
-                    "hint": "Professor Smith / professors"
+                    "id": "sp2_w1",
+                    "ph": "做法一",
+                    "hint": "如 carry reusable bottles instead of disposable plastics"
                   },
                   {
                     "t": "txt",
-                    "v": ",\n"
+                    "v": ". "
                   },
                   {
-                    "t": "tpl",
-                    "v": "I am Li Ming. I, on behalf of "
+                    "t": "swap",
+                    "id": "sp2_pr_l2",
+                    "opts": [
+                      "Second,",
+                      "What’s more,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
                   },
                   {
                     "t": "slot",
-                    "id": "org",
-                    "ph": "代表机构",
-                    "hint": "the Students’ Union / my university"
+                    "id": "sp2_w2",
+                    "ph": "做法二",
+                    "hint": "如 turn off lights and computers before leaving classrooms"
                   },
                   {
-                    "t": "tpl",
-                    "v": ", am writing to invite you to "
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "sp2_pr_l3",
+                    "opts": [
+                      "Finally,",
+                      "Last but not least,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
                   },
                   {
                     "t": "slot",
-                    "id": "event_act",
-                    "ph": "受邀事项（动词原形）",
-                    "hint": "如 attend the graduation ceremony"
+                    "id": "sp2_w3",
+                    "ph": "做法三",
+                    "hint": "如 take part in weekend clean-up activities"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "Together, these efforts can help "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_res",
+                    "ph": "共同成果（动词原形）",
+                    "hint": "如 build a cleaner and more sustainable environment"
                   },
                   {
                     "t": "txt",
                     "v": "."
                   }
                 ],
-                "zh": "简洁得体亮明身份、代表组织及邀请事项。"
+                "zh": "给出三条可落地的具体做法，并用 Together 凝聚号召力。",
+                "demo": {
+                  "sp2_w1": "carry reusable bottles and cloth bags instead of disposable plastics",
+                  "sp2_w2": "turn off lights and computers before leaving classrooms or dormitories",
+                  "sp2_w3": "take part in our weekend campus clean-up and tree-planting activities",
+                  "sp2_res": "build a cleaner and more sustainable environment for everyone"
+                }
               }
             ]
           },
           {
-            "id": "p2",
-            "outline": "02 · 活动四步法详情",
-            "title": "第二段 · 活动四步法（目的+时间地点+流程亮点）",
-            "alternatives": [
+            "group": "② 活动类 · 邀请 / 通知 / 招募（3 套）",
+            "items": [
               {
-                "label": "完整四步法（2018/2022 同款）",
+                "id": "sp2-invite",
+                "name": "邀请信 · 活动四步法（目的 + 时间地点 + 亮点 + 附件）",
+                "tag": "邀请高频 · 2018/2022 同款",
+                "when": "适用：邀请外教/教授/嘉宾参加比赛、典礼、讲座等活动。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -8150,7 +6294,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l1",
+                    "id": "sp2_iv_l1",
                     "opts": [
                       "First of all,",
                       "Firstly,"
@@ -8166,9 +6310,9 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "purpose",
+                    "id": "sp2_purpose",
                     "ph": "活动目的",
-                    "hint": "如 improve students’ innovative ability"
+                    "hint": "如 improve the innovative ability of college students"
                   },
                   {
                     "t": "tpl",
@@ -8176,7 +6320,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "event_name",
+                    "id": "sp2_event",
                     "ph": "活动名称",
                     "hint": "如 an International Innovation Contest"
                   },
@@ -8186,9 +6330,9 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "when_where",
+                    "id": "sp2_when_where",
                     "ph": "时间与地点",
-                    "hint": "如 from 9 a.m. to 11 a.m. next Sunday in the school auditorium"
+                    "hint": "如 on December 20th from 9:00 a.m. to 6:00 p.m. at the school auditorium"
                   },
                   {
                     "t": "txt",
@@ -8196,7 +6340,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l2",
+                    "id": "sp2_iv_l2",
                     "opts": [
                       "In addition,",
                       "Secondly,"
@@ -8208,9 +6352,9 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "detail1",
+                    "id": "sp2_d1",
                     "ph": "流程/嘉宾亮点 1",
-                    "hint": "如 the president will give an address at the beginning"
+                    "hint": "如 professional judges from your field will be invited"
                   },
                   {
                     "t": "txt",
@@ -8218,7 +6362,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l3",
+                    "id": "sp2_iv_l3",
                     "opts": [
                       "What’s more,",
                       "Besides,"
@@ -8230,9 +6374,9 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "detail2",
+                    "id": "sp2_d2",
                     "ph": "着装/奖项/补充要求 2",
-                    "hint": "如 all participants are required to dress formally"
+                    "hint": "如 each member of the top three teams will receive a prize"
                   },
                   {
                     "t": "txt",
@@ -8243,138 +6387,20 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "We would be honored to welcome you. Relevant arrangements are attached for your reference."
                   }
                 ],
-                "zh": "覆盖时间、地点、活动目的、核心流程与附件套话，任何邀请信均可直接套写。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 感谢接受与期待回复",
-            "title": "第三段 · 期待接受邀请与落款",
-            "alternatives": [
+                "zh": "覆盖目的、时间地点、核心流程亮点与附件套话，任何邀请信直接套用。",
+                "demo": {
+                  "sp2_purpose": "improve the innovative ability of college students",
+                  "sp2_event": "an International Innovation Contest",
+                  "sp2_when_where": "on December 20th from 9:00 a.m. to 6:00 p.m. at the school auditorium",
+                  "sp2_d1": "professional judges from your field will be invited",
+                  "sp2_d2": "each member of the top three teams will receive a prize"
+                }
+              },
               {
-                "label": "正式期待回复结尾",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "I would be deeply grateful if you could accept our invitation. Please feel free to contact me if you have any further questions. We look forward to your reply at your earliest convenience."
-                  },
-                  {
-                    "t": "txt",
-                    "v": "\n"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Yours sincerely,\nLi Ming"
-                  }
-                ],
-                "zh": "诚挚致谢 + 联系方式 + 期待尽早回复。"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "small-notice",
-    "part": "small",
-    "name": "活动类 · 通知 / 告示（Notice）",
-    "desc": "2016 / 2020 真题常考！注意格式：标题居中写 Notice，无称呼语，右下角写发布单位与日期。",
-    "targetWords": "100–125 词",
-    "variants": [
-      {
-        "id": "notice-event",
-        "name": "校园活动通知标准版",
-        "demo": {
-          "label": "填入 2020 国际学生歌唱比赛通知 示例",
-          "values": {
-            "purpose": "enrich campus life and help students relax",
-            "org": "the Students’ Union",
-            "event_name": "a singing contest",
-            "when_where": "from 8 p.m. to 10 p.m. next Sunday in the school auditorium",
-            "step1": "Professor Zhang from the Music Academy will perform a song at the beginning",
-            "step2": "professional judges in the music field will be invited",
-            "step3": "there are generous awards for the top 10 winners",
-            "email": "contest@123.com",
-            "deadline": "this Friday",
-            "sign_org": "The Students’ Union",
-            "sign_date": "December 20th, 2026"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 标题与活动概况",
-            "title": "第一段 · 居中标题 + 活动目的与时间地点",
-            "alternatives": [
-              {
-                "label": "Notice 标准活动开头",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Notice\n"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "In order to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "purpose",
-                    "ph": "活动目的",
-                    "hint": "如 enrich campus life"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "org",
-                    "ph": "主办方",
-                    "hint": "the Students’ Union"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is going to hold "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "event_name",
-                    "ph": "活动名称",
-                    "hint": "如 a singing contest"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "It will be held "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "when_where",
-                    "ph": "时间与地点",
-                    "hint": "如 from 8 p.m. to 10 p.m. next Sunday in the school auditorium"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "第一段一次性交代目的、主办方、活动名、时间与地点。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 活动流程与亮点",
-            "title": "第二段 · 流程与参与详情",
-            "alternatives": [
-              {
-                "label": "三步流程展开",
+                "id": "sp2-notice",
+                "name": "活动通知 · 三步流程展开（嘉宾 + 主体 + 奖励）",
+                "tag": "活动通知 · 2020 同款",
+                "when": "适用：校园活动 Notice（第一段已交代时间地点，第二段专注流程与亮点）。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -8382,7 +6408,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l1",
+                    "id": "sp2_nt_l1",
                     "opts": [
                       "Firstly,",
                       "First of all,"
@@ -8394,9 +6420,9 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "step1",
+                    "id": "sp2_s1",
                     "ph": "开场环节",
-                    "hint": "如 Professor Zhang will give an opening address"
+                    "hint": "如 Professor Zhang from the Music Academy will perform a song at the beginning"
                   },
                   {
                     "t": "txt",
@@ -8404,7 +6430,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l2",
+                    "id": "sp2_nt_l2",
                     "opts": [
                       "Secondly,",
                       "What’s more,"
@@ -8416,9 +6442,9 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "step2",
+                    "id": "sp2_s2",
                     "ph": "主体环节/评委",
-                    "hint": "如 professional judges will be invited"
+                    "hint": "如 professional judges in the music field will be invited"
                   },
                   {
                     "t": "txt",
@@ -8426,7 +6452,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l3",
+                    "id": "sp2_nt_l3",
                     "opts": [
                       "In addition,",
                       "Besides,"
@@ -8438,7 +6464,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "step3",
+                    "id": "sp2_s3",
                     "ph": "奖项/要求",
                     "hint": "如 there are generous awards for the top 10 winners"
                   },
@@ -8451,151 +6477,18 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "All students are welcome to participate in this activity."
                   }
                 ],
-                "zh": "依次写开场嘉宾、主体安排、奖励或出席要求，最后欢迎参加。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 报名邮箱与落款日期",
-            "title": "第三段 · 报名方式与通知落款",
-            "alternatives": [
+                "zh": "依次写开场嘉宾、主体安排、奖励或出席要求，最后欢迎全员参与。",
+                "demo": {
+                  "sp2_s1": "Professor Zhang from the Music Academy will perform a song at the beginning",
+                  "sp2_s2": "professional judges in the music field will be invited",
+                  "sp2_s3": "there are generous awards for the top 10 winners"
+                }
+              },
               {
-                "label": "报名邮箱 + 期待参与",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "If you are interested in this activity, please send your application to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "email",
-                    "ph": "报名邮箱",
-                    "hint": "contest@123.com"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " no later than "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "deadline",
-                    "ph": "截止日期",
-                    "hint": "this Friday"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ". We are looking forward to your participation."
-                  },
-                  {
-                    "t": "txt",
-                    "v": "\n"
-                  },
-                  {
-                    "t": "slot",
-                    "id": "sign_org",
-                    "ph": "发布单位",
-                    "hint": "The Students’ Union"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "\n"
-                  },
-                  {
-                    "t": "slot",
-                    "id": "sign_date",
-                    "ph": "日期",
-                    "hint": "December 20th, 2026"
-                  }
-                ],
-                "zh": "通知必写联系方式与截止日期，落款为发布单位 + 日期（无 Yours sincerely）。"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "small-recruit",
-    "part": "small",
-    "name": "活动类 · 招募通知（志愿者/助手）",
-    "desc": "2010 / 2023 真题两度考查！P2 聚焦工作职责 + 选拔要求 + 优先条件（Priority will be given to...）。",
-    "targetWords": "100–120 词",
-    "variants": [
-      {
-        "id": "recruit-std",
-        "name": "志愿者 / 研究助手招募通知",
-        "demo": {
-          "label": "填入 2023 Smith 教授招学生助手 示例",
-          "values": {
-            "host": "Professor Smith",
-            "role": "a student assistant",
-            "project": "a research project on campus sports activities",
-            "duties": "distribute questionnaires, collect data and analyze the results of the survey",
-            "reqs": "positive and responsible, and possess strong communication skills",
-            "priority": "with relevant research assistant experience",
-            "email": "Smith@123.com",
-            "deadline": "December 20, 2026",
-            "sign_name": "Li Ming",
-            "sign_date": "December 10, 2026"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 招募背景",
-            "title": "第一段 · Notice 标题与招募对象",
-            "alternatives": [
-              {
-                "label": "项目/活动招募开头",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Notice\n"
-                  },
-                  {
-                    "t": "slot",
-                    "id": "host",
-                    "ph": "招募方",
-                    "hint": "Professor Smith / Our university"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " is looking for "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "role",
-                    "ph": "招募岗位",
-                    "hint": "a student assistant / several volunteers"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " for "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "project",
-                    "ph": "项目或会议名称",
-                    "hint": "如 a research project on campus sports activities"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "开门见山交代招募主体、岗位与项目名称。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 职责 + 要求 + 优先项",
-            "title": "第二段 · 岗位职责与选拔条件",
-            "alternatives": [
-              {
-                "label": "职责+要求+优先三连句（2023/2010 黄金组合）",
+                "id": "sp2-recruit",
+                "name": "招募通知 · 职责 + 要求 + Priority will be given to",
+                "tag": "招募王牌 · 2010/2023 同款",
+                "when": "适用：志愿者招募、研究助手招募，覆盖职责、素质与优先条件。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -8603,7 +6496,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l1",
+                    "id": "sp2_rc_l1",
                     "opts": [
                       "First of all,",
                       "Firstly,"
@@ -8619,9 +6512,9 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "duties",
+                    "id": "sp2_duties",
                     "ph": "主要职责（动词原形）",
-                    "hint": "如 distribute questionnaires and collect data"
+                    "hint": "如 distribute questionnaires, collect data and analyze the results"
                   },
                   {
                     "t": "txt",
@@ -8629,7 +6522,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l2",
+                    "id": "sp2_rc_l2",
                     "opts": [
                       "What’s more,",
                       "Besides,"
@@ -8645,9 +6538,9 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "reqs",
+                    "id": "sp2_reqs",
                     "ph": "基本素质要求",
-                    "hint": "如 proficient in English and possess strong communication skills"
+                    "hint": "如 positive and responsible, and possess strong communication skills"
                   },
                   {
                     "t": "txt",
@@ -8655,7 +6548,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l3",
+                    "id": "sp2_rc_l3",
                     "opts": [
                       "In addition,",
                       "Above all,"
@@ -8671,356 +6564,32 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "priority",
+                    "id": "sp2_prio",
                     "ph": "优先条件（with / who...）",
-                    "hint": "如 with relevant experience / who are familiar with Chinese culture"
+                    "hint": "如 with relevant research assistant experience"
                   },
                   {
                     "t": "txt",
                     "v": "."
                   }
                 ],
-                "zh": "Priority will be given to those... 是招募通知绝对的提分亮点句！"
+                "zh": "Priority will be given to those... 是招募通知绝对的提分亮点句！",
+                "demo": {
+                  "sp2_duties": "distribute questionnaires, collect data and analyze the results of the survey",
+                  "sp2_reqs": "positive and responsible, and possess strong communication skills",
+                  "sp2_prio": "with relevant research assistant experience"
+                }
               }
             ]
           },
           {
-            "id": "p3",
-            "outline": "03 · 投递方式与落款",
-            "title": "第三段 · 报名联系与落款",
-            "alternatives": [
+            "group": "③ 回复 / 介绍类 · 2025–2026 新趋势（2 套）",
+            "items": [
               {
-                "label": "联系邮箱 + 截止日期",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "If you are interested in this position, please send your application to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "email",
-                    "ph": "联系邮箱",
-                    "hint": "xxx@123.com"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " before "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "deadline",
-                    "ph": "截止日期",
-                    "hint": "December 20, 2026"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ". Feel free to contact us if you have any questions. We look forward to receiving your application."
-                  },
-                  {
-                    "t": "txt",
-                    "v": "\n"
-                  },
-                  {
-                    "t": "slot",
-                    "id": "sign_name",
-                    "ph": "落款人/单位",
-                    "hint": "Li Ming"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "\n"
-                  },
-                  {
-                    "t": "slot",
-                    "id": "sign_date",
-                    "ph": "日期",
-                    "hint": "December 10, 2026"
-                  }
-                ],
-                "zh": "注意看题干落款要求：2010 要求写 Postgraduates’ Association，2023 要求写 Li Ming。"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "small-recommend",
-    "part": "small",
-    "name": "理由类 · 推荐 / 介绍信",
-    "desc": "2011 / 2015 / 2017 真题常考！P2 直接复用大作文“好处句型”+ 三大万能理由（减压 / 拓宽视野 / 社交或文化价值）。",
-    "targetWords": "105–135 词",
-    "variants": [
-      {
-        "id": "rec-std",
-        "name": "通用推荐信（书/电影/景点/活动）",
-        "demo": {
-          "label": "填入 2011 推荐电影《小王子》 示例",
-          "values": {
-            "salut": "friend",
-            "bg": "you have come to like animated films",
-            "rec_item": "one of my favorite movies, The Little Prince",
-            "r1": "it is one of the most fantastic films that have attracted millions of viewers",
-            "r2": "it tells a touching story about a little prince who travels from his small planet to the earth",
-            "r3": "by watching it, you can release pressure from study and broaden your horizons"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 寒暄与推荐对象",
-            "title": "第一段 · 写信缘由与推荐对象",
-            "alternatives": [
-              {
-                "label": "标准推荐开头",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Dear "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "salut",
-                    "ph": "称呼",
-                    "hint": "friend / Professor Cook"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ",\n"
-                  },
-                  {
-                    "t": "swap",
-                    "id": "s1_g",
-                    "opts": [
-                      "How is everything going?",
-                      "I hope this letter finds you well."
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "I have heard that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "bg",
-                    "ph": "对方需求/背景",
-                    "hint": "如 you are looking for a great movie to watch"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ". So I am writing to recommend "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "rec_item",
-                    "ph": "推荐的具体对象",
-                    "hint": "如 The Little Prince / the City Museum"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " to you."
-                  }
-                ],
-                "zh": "点明知晓对方需求，直接给出推荐名称（书名/电影名注意首字母大写）。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 三条推荐理由（复用大作文好处句）",
-            "title": "第二段 · 推荐理由展开",
-            "alternatives": [
-              {
-                "label": "三理由递增展开",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "The primary reasons for this recommendation are as follows. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "s2_l1",
-                    "opts": [
-                      "First and foremost,",
-                      "Firstly,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "r1",
-                    "ph": "理由一（知名度/特色）",
-                    "hint": "如 it is beneficial to you in that ..."
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "s2_l2",
-                    "opts": [
-                      "Secondly,",
-                      "Also,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "r2",
-                    "ph": "理由二（具体内容/细节）",
-                    "hint": "如 it tells a touching story about ..."
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "s2_l3",
-                    "opts": [
-                      "What’s more,",
-                      "Thirdly,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "r3",
-                    "ph": "理由三（万能好处：减压/视野/社交）",
-                    "hint": "如 by enjoying it, you can broaden your horizons and release pressure"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "推荐信三大万能好处直接套：release pressure / broaden your horizons / expand your social circle。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 希望喜欢与联系",
-            "title": "第三段 · 期待与落款",
-            "alternatives": [
-              {
-                "label": "友好收尾",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "I hope this recommendation will be helpful and that you will enjoy it. Please feel free to contact me if you would like any further information. I am looking forward to your reply."
-                  },
-                  {
-                    "t": "txt",
-                    "v": "\n"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Yours sincerely,\nLi Ming"
-                  }
-                ],
-                "zh": "表达祝愿 + 欢迎咨询 + 期待回信。"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "small-reply",
-    "part": "small",
-    "name": "回复 / 介绍信（2024–2026 新趋势）",
-    "desc": "2024 / 2025 / 2026 连续三年考查朋友来信写 reply！紧扣来信每个问号逐条回应（介绍情况 + 展览/分工 + 约见面）。",
-    "targetWords": "105–125 词",
-    "variants": [
-      {
-        "id": "reply-intro",
-        "name": "活动/展品介绍 + 回应请求（2025/2026 同款）",
-        "demo": {
-          "label": "填入 2025 青年手工艺人展演回信 示例",
-          "values": {
-            "salut": "Paul",
-            "glad_what": "you’d like to help with my preparation work",
-            "intro1": "traditional skills—such as wood carving, paper-cutting and pottery making—with modern elements",
-            "intro2": "DIY sessions for students to make their own works",
-            "req_resp": "For preparation, could you set up the tables and put up posters around campus?",
-            "meet_time": "tomorrow after class",
-            "meet_do": "discuss details"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 感谢来信与回应情绪",
-            "title": "第一段 · 感谢来信与开场回应",
-            "alternatives": [
-              {
-                "label": "回应来信 + 感谢关注",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Dear "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "salut",
-                    "ph": "朋友姓名",
-                    "hint": "Paul"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ",\n"
-                  },
-                  {
-                    "t": "swap",
-                    "id": "s1_th",
-                    "opts": [
-                      "Thanks for your email. ",
-                      "I’m glad to receive your email. "
-                    ]
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "I’m glad to hear that "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "glad_what",
-                    "ph": "呼应来信内容",
-                    "hint": "如 you are interested in our upcoming event"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ". Thanks so much for your interest and kindness."
-                  }
-                ],
-                "zh": "开篇直接呼应来信中的具体信息，体现读题准确、语域亲切自然。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 介绍内容 + 回应第二个问题",
-            "title": "第二段 · 逐点回应来信核心问题",
-            "alternatives": [
-              {
-                "label": "展演介绍 + 筹备分工（2025 同款）",
+                "id": "sp2-reply-event",
+                "name": "展演 / 活动介绍 + 筹备分工（2025 同款）",
+                "tag": "回信新趋势 · 2025",
+                "when": "适用：回复同学询问活动展示内容并安排具体协助分工。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -9028,9 +6597,9 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "intro1",
+                    "id": "sp2_intro1",
                     "ph": "展示内容 A, B and C",
-                    "hint": "如 wood carving, paper-cutting and pottery making"
+                    "hint": "如 traditional skills—such as wood carving, paper-cutting and pottery making"
                   },
                   {
                     "t": "txt",
@@ -9038,7 +6607,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "swap",
-                    "id": "s2_l2",
+                    "id": "sp2_re_l2",
                     "opts": [
                       "What’s more,",
                       "In addition,"
@@ -9054,9 +6623,9 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "intro2",
+                    "id": "sp2_intro2",
                     "ph": "互动/亮点环节",
-                    "hint": "如 DIY sessions for students to try"
+                    "hint": "如 DIY sessions for students to make their own works"
                   },
                   {
                     "t": "txt",
@@ -9064,15 +6633,23 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "req_resp",
-                    "ph": "回应对方请求（如分工或参观地点）",
-                    "hint": "如 For preparation, could you set up the tables and put up posters?"
+                    "id": "sp2_resp",
+                    "ph": "回应对方请求（分工/安排）",
+                    "hint": "如 For preparation, could you set up the tables and put up posters around campus?"
                   }
                 ],
-                "zh": "先整体后具体介绍活动/展品，再直接回应来信中的第二个具体问题。"
+                "zh": "先整体后具体介绍展演内容与亮点，再直接回应来信中的筹备分工请求。",
+                "demo": {
+                  "sp2_intro1": "traditional skills—such as wood carving, paper-cutting and pottery making—with modern elements",
+                  "sp2_intro2": "DIY sessions for students to make their own works",
+                  "sp2_resp": "For preparation, could you set up the tables and put up posters around campus?"
+                }
               },
               {
-                "label": "藏品/家书介绍 + 公开展览信息（2026 同款）",
+                "id": "sp2-reply-exhibit",
+                "name": "藏品 / 家书介绍 + 公开展览信息（2026 同款）",
+                "tag": "回信新趋势 · 2026",
+                "when": "适用：回复朋友介绍展品/文化物件的来源、个例及公开展览地点与展期。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -9080,7 +6657,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "intro1",
+                    "id": "sp2_intro1",
                     "ph": "来源与主题",
                     "hint": "如 ordinary homes and show daily life in the past"
                   },
@@ -9094,7 +6671,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "intro2",
+                    "id": "sp2_intro2",
                     "ph": "具体举一例细节",
                     "hint": "如 a mother wrote warm words to tell her daughter how much she missed her"
                   },
@@ -9108,7 +6685,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "req_resp",
+                    "id": "sp2_resp",
                     "ph": "展出地点与展期",
                     "hint": "如 the school library, and the exhibition will last until next Friday"
                   },
@@ -9117,134 +6694,113 @@ window.__WRITING_TEMPLATES__ = [
                     "v": ". You are welcome to come and see them in person."
                   }
                 ],
-                "zh": "2026 冲刺真题同款：整体来源 → 具象个例 → 展出地点与展期 → 欢迎亲临。"
+                "zh": "2026 真题同款：整体来源 → 具象个例 → 展出地点与展期 → 欢迎亲临。",
+                "demo": {
+                  "sp2_intro1": "ordinary homes and show daily life in the past",
+                  "sp2_intro2": "a mother wrote warm words to tell her daughter how much she missed her",
+                  "sp2_resp": "the school library, and the exhibition will last until next Friday"
+                }
               }
             ]
           },
           {
-            "id": "p3",
-            "outline": "03 · 约见面与感谢支持",
-            "title": "第三段 · 约见面与落款",
-            "alternatives": [
+            "group": "④ 理由类 · 推荐 / 道歉 / 感谢 / 祝贺 / 投诉（5 套）",
+            "items": [
               {
-                "label": "约时间见面 + 期待合作/同行",
+                "id": "sp2-recommend",
+                "name": "推荐信 · 三理由递增展开（复用大作文好处句）",
+                "tag": "推荐高频 · 2011/2015/2017",
+                "when": "适用：推荐电影、书籍、城市景点，三大万能好处直接套。",
                 "tokens": [
                   {
                     "t": "tpl",
-                    "v": "If you’re free "
+                    "v": "The primary reasons for this recommendation are as follows. "
                   },
                   {
-                    "t": "slot",
-                    "id": "meet_time",
-                    "ph": "约定时间",
-                    "hint": "tomorrow after class / on Saturday"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", we can meet to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "meet_do",
-                    "ph": "见面事项",
-                    "hint": "discuss details / visit the exhibition together"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ". Your support would be greatly appreciated! I am looking forward to seeing you."
+                    "t": "swap",
+                    "id": "sp2_rm_l1",
+                    "opts": [
+                      "First and foremost,",
+                      "Firstly,"
+                    ]
                   },
                   {
                     "t": "txt",
-                    "v": "\n"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Yours,\nLi Ming"
-                  }
-                ],
-                "zh": "自然收束，给朋友写信落款可用 Yours, 或 Yours sincerely,。"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "small-apology",
-    "part": "small",
-    "name": "道歉信",
-    "desc": "2005 / 2008 真题考查！结构：致歉目的 → 原因与自责 → 提出补救方案 → 再次致歉与谅解。",
-    "targetWords": "100–120 词",
-    "variants": [
-      {
-        "id": "apology-std",
-        "name": "通用道歉信（含补救方案）",
-        "demo": {
-          "label": "填入 2008 误带房东 CD 示例",
-          "values": {
-            "salut": "Bob",
-            "for_what": "forgetting to return the music CD you lent me before I left Canada",
-            "cause": "I packed in a hurry and found it in my luggage only after arriving home",
-            "conseq": "you have been put to great inconvenience",
-            "remedy": "send it back to you by EMS immediately and cover all the postage"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 致歉目的",
-            "title": "第一段 · 表明诚挚歉意",
-            "alternatives": [
-              {
-                "label": "开门见山致歉",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Dear "
+                    "v": " "
                   },
                   {
                     "t": "slot",
-                    "id": "salut",
-                    "ph": "称呼",
-                    "hint": "Bob"
+                    "id": "sp2_r1",
+                    "ph": "理由一（知名度/特色）",
+                    "hint": "如 it is one of the most fantastic films that have attracted millions of viewers"
                   },
                   {
                     "t": "txt",
-                    "v": ",\n"
+                    "v": ". "
                   },
                   {
-                    "t": "tpl",
-                    "v": "I am Li Ming. I am writing to apologize sincerely for "
+                    "t": "swap",
+                    "id": "sp2_rm_l2",
+                    "opts": [
+                      "Secondly,",
+                      "Also,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
                   },
                   {
                     "t": "slot",
-                    "id": "for_what",
-                    "ph": "致歉原因（doing/名词）",
-                    "hint": "如 forgetting to return your music CD"
+                    "id": "sp2_r2",
+                    "ph": "理由二（具体内容/细节）",
+                    "hint": "如 it tells a touching story about a little prince"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "sp2_rm_l3",
+                    "opts": [
+                      "What’s more,",
+                      "Thirdly,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_r3",
+                    "ph": "理由三（万能好处：减压/视野/社交）",
+                    "hint": "如 by watching it, you can release pressure from study and broaden your horizons"
                   },
                   {
                     "t": "txt",
                     "v": "."
                   }
                 ],
-                "zh": "简洁直接表明写信致歉目的。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 经过与补救措施",
-            "title": "第二段 · 说明原因与补救方案",
-            "alternatives": [
+                "zh": "推荐信三大万能好处直接套：release pressure / broaden your horizons / expand your social circle。",
+                "demo": {
+                  "sp2_r1": "it is one of the most fantastic films that have attracted millions of viewers",
+                  "sp2_r2": "it tells a touching story about a little prince who travels from his small planet to the earth",
+                  "sp2_r3": "by watching it, you can release pressure from study and broaden your horizons"
+                }
+              },
               {
-                "label": "原因 + 后果 + 补救",
+                "id": "sp2-apology",
+                "name": "道歉信 · 原因经过 + 不便 + 补救方案",
+                "tag": "道歉核心 · To put things right",
+                "when": "适用：道歉信必写“具体原因 + 致歉自责 + 可行补救措施”。",
                 "tokens": [
                   {
                     "t": "slot",
-                    "id": "cause",
+                    "id": "sp2_cause",
                     "ph": "具体原因（完整句子）",
-                    "hint": "如 I packed in a hurry and accidentally put it in my luggage"
+                    "hint": "如 I packed in a hurry and found it in my luggage only after arriving home"
                   },
                   {
                     "t": "txt",
@@ -9256,9 +6812,9 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "conseq",
+                    "id": "sp2_conseq",
                     "ph": "造成的不便",
-                    "hint": "如 this has caused you great inconvenience"
+                    "hint": "如 you have been put to great inconvenience"
                   },
                   {
                     "t": "tpl",
@@ -9266,26 +6822,527 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "remedy",
+                    "id": "sp2_remedy",
                     "ph": "具体补救措施（动词原形）",
-                    "hint": "如 send it to you by EMS to make up for my mistake"
+                    "hint": "如 send it back to you by EMS immediately and cover all the postage"
                   },
                   {
                     "t": "tpl",
                     "v": ". Please let me know whether this arrangement would be suitable for you."
                   }
                 ],
-                "zh": "道歉信得分关键：绝不能只道歉，一定要给出可行的补救方案（To put things right...）。"
+                "zh": "道歉信得分关键：绝不能只道歉，一定要给出可行的补救方案（To put things right...）。",
+                "demo": {
+                  "sp2_cause": "I packed in a hurry and found it in my luggage only after arriving home",
+                  "sp2_conseq": "you have been put to great inconvenience",
+                  "sp2_remedy": "send it back to you by EMS immediately and cover all the postage"
+                }
+              },
+              {
+                "id": "sp2-thanks",
+                "name": "感谢信 · 具体帮助 + 感动细节（which 定语从句）",
+                "tag": "感谢信",
+                "when": "适用：避免空泛致谢，点出 1–2 个具体细节并用 which 从句写感受。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "Your help with "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_help",
+                    "ph": "具体帮助",
+                    "hint": "如 arranging school visits and local tours"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " enabled me to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_enable",
+                    "ph": "实现的结果（动词原形）",
+                    "hint": "如 gain a deeper insight into local culture and education"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "I especially appreciated "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_detail",
+                    "ph": "印象最深的细节",
+                    "hint": "如 the home-cooked dinner you prepared for me"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", which "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_impact",
+                    "ph": "带来的影响（谓语）",
+                    "hint": "如 made me feel completely at home in a foreign country"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ". Your kindness meant a great deal to me."
+                  }
+                ],
+                "zh": "用具体帮助 + 印象最深的细节 + 非限定定语从句让感谢信真挚动人。",
+                "demo": {
+                  "sp2_help": "arranging school visits and local tours",
+                  "sp2_enable": "gain a deeper insight into local culture and education",
+                  "sp2_detail": "the home-cooked dinner you prepared for me",
+                  "sp2_impact": "made me feel completely at home in a foreign country"
+                }
+              },
+              {
+                "id": "sp2-congrats",
+                "name": "祝贺信 · 具体赞赏努力与成就",
+                "tag": "祝贺信",
+                "when": "适用：结合对方的努力过程给予真诚肯定。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "This is a wonderful achievement. "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_praise",
+                    "ph": "具体赞赏其付出与才华（完整句子）",
+                    "hint": "如 Your perseverance and dedication have finally paid off"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ". You have every reason to be proud of what you have accomplished, and I am very happy for you."
+                  }
+                ],
+                "zh": "肯定付出 + 真诚为对方感到骄傲。",
+                "demo": {
+                  "sp2_praise": "I know how many late nights and persistent efforts you devoted to preparing for the examination, and your hard work has finally paid off"
+                }
+              },
+              {
+                "id": "sp2-complaint",
+                "name": "投诉信 · 经过 + 两个具体问题 + 换货/退款诉求",
+                "tag": "投诉信",
+                "when": "适用：有理有据列明两个核心问题并提出明确解决要求。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "On "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_date",
+                    "ph": "购买/体验日期",
+                    "hint": "March 8th"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", I "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_exp",
+                    "ph": "购买或体验经过",
+                    "hint": "如 ordered the device for my translation course"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "Unfortunately, "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_i1",
+                    "ph": "具体问题 1",
+                    "hint": "如 the screen flickers constantly whenever the backlight is turned on"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "sp2_cp_l2",
+                    "opts": [
+                      "In addition,",
+                      "What’s worse,"
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_i2",
+                    "ph": "具体问题 2",
+                    "hint": "如 several keys on the keyboard fail to respond properly"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "These issues have caused "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_inconv",
+                    "ph": "具体不便",
+                    "hint": "如 serious disruption to my daily study"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ". I would appreciate it if you could "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_sol",
+                    "ph": "具体解决诉求（换货/退款）",
+                    "hint": "如 replace the faulty device with a new one or issue a full refund"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "先交代时间经过，再摆两个具体问题与不便，最后礼貌提出换货/退款诉求。",
+                "demo": {
+                  "sp2_date": "March 8th",
+                  "sp2_exp": "ordered the device (Order No. 20260308) for my upcoming translation course",
+                  "sp2_i1": "the screen flickers constantly whenever the backlight is turned on",
+                  "sp2_i2": "several keys on the keyboard fail to respond properly",
+                  "sp2_inconv": "serious disruption to my daily study",
+                  "sp2_sol": "replace the faulty device with a new one or issue a full refund"
+                }
               }
             ]
           },
           {
-            "id": "p3",
-            "outline": "03 · 再次致歉与谅解",
-            "title": "第三段 · 再次致歉与落款",
-            "alternatives": [
+            "group": "⑤ 会议纪要正文（1 套）",
+            "items": [
               {
-                "label": "再次致歉",
+                "id": "sp2-minutes",
+                "name": "Agenda 1 & 2 · 议题回顾与讨论提案（一般过去时）",
+                "tag": "会议纪要",
+                "when": "适用：会议纪要正文前两项（全程一般过去时 was held / reviewed / proposed / discussed）。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "Agenda and Notes:\n1. Purpose and review: The meeting was held to discuss "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_topic",
+                    "ph": "核心议题",
+                    "hint": "如 preparations for the upcoming Campus Food Fair"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ". "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_spk1",
+                    "ph": "发言人 1",
+                    "hint": "Mr. Zhang"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " reviewed "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_rev",
+                    "ph": "回顾内容",
+                    "hint": "如 the overall budget and venue layout"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " and explained "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_pts",
+                    "ph": "要点",
+                    "hint": "如 the safety and hygiene guidelines"
+                  },
+                  {
+                    "t": "txt",
+                    "v": ".\n"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "2. Discussion and proposals: "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_spk2",
+                    "ph": "提案人 2",
+                    "hint": "Professor Smith"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " proposed "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_prop",
+                    "ph": "具体方案",
+                    "hint": "如 inviting international students to host traditional food booths"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ". Participants discussed "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp2_disc",
+                    "ph": "讨论事项",
+                    "hint": "如 publicity posters, ticket pricing and volunteer schedules"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  }
+                ],
+                "zh": "会议纪要全程使用一般过去时，分 1. 目的回顾 与 2. 讨论提案 条理清晰。",
+                "demo": {
+                  "sp2_topic": "preparations for the upcoming Campus Food Fair",
+                  "sp2_spk1": "Mr. Zhang",
+                  "sp2_rev": "the overall budget and venue layout",
+                  "sp2_pts": "the safety and hygiene guidelines",
+                  "sp2_spk2": "Professor Smith",
+                  "sp2_prop": "inviting international students to host traditional food booths",
+                  "sp2_disc": "publicity posters, ticket pricing and volunteer schedules"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "p3": {
+        "title": "第三段 · 结尾套话与标准落款（已去重）",
+        "short": "第三段（P3）",
+        "role": "2 句 + 标准落款 · 合并了重复的建议/推荐/邀请/通知收尾",
+        "groups": [
+          {
+            "group": "高频通用结尾（书信类复用 · 3 套）",
+            "items": [
+              {
+                "id": "sp3-friend-wish",
+                "name": "私人友好结尾（建议信 / 推荐信通用）",
+                "tag": "建议 & 推荐共用",
+                "when": "适用：给朋友写的建议信、推荐信（点击虚线词一键切换 suggestions / recommendation）。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "I hope "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "sp3_fw_obj",
+                    "opts": [
+                      "my suggestions above",
+                      "this recommendation",
+                      "the information above"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " will be helpful to you. Please feel free to contact me if you have any further questions. "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "sp3_fw_wish",
+                    "opts": [
+                      "Best wishes!",
+                      "Wish you all the best.",
+                      "I am looking forward to your reply."
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": "\n"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "Yours sincerely,\nLi Ming"
+                  }
+                ],
+                "zh": "希望有帮助 + 随时联系 + 祝福/期待回复 + 标准落款，一套搞定所有私人建议与推荐信。",
+                "demo": {}
+              },
+              {
+                "id": "sp3-reply-meet",
+                "name": "约见面 + 感谢支持（2025/2026 回信同款）",
+                "tag": "回信专用",
+                "when": "适用：回复同学/朋友来信，顺势约时间见面商讨细节或一同参观。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "If you’re free "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp3_time",
+                    "ph": "约定时间",
+                    "hint": "tomorrow after class / on Saturday"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", we can meet to "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp3_do",
+                    "ph": "见面事项",
+                    "hint": "discuss details / visit the exhibition together"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ". Your support would be greatly appreciated! I am looking forward to "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "sp3_rm_end",
+                    "opts": [
+                      "working with you.",
+                      "seeing you."
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": "\n"
+                  },
+                  {
+                    "t": "swap",
+                    "id": "sp3_rm_sign",
+                    "opts": [
+                      "Yours,\nLi Ming",
+                      "Yours sincerely,\nLi Ming"
+                    ]
+                  }
+                ],
+                "zh": "自然收束，给朋友写回信落款可用 Yours, 或 Yours sincerely,。",
+                "demo": {
+                  "sp3_time": "tomorrow after class",
+                  "sp3_do": "discuss details"
+                }
+              },
+              {
+                "id": "sp3-formal-grateful",
+                "name": "公务致谢与期待回复（公务建议 / 邀请信通用）",
+                "tag": "公务建议 & 邀请共用",
+                "when": "适用：致校长/编辑的公务建议信、正式邀请信（点击虚线词切换诉求）。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "I would be deeply grateful if you could "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "sp3_fg_act",
+                    "opts": [
+                      "take my suggestions seriously.",
+                      "accept our invitation."
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " Please feel free to contact me if you have any further questions. "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "sp3_fg_end",
+                    "opts": [
+                      "Thank you for your time and attention.",
+                      "We look forward to your reply at your earliest convenience."
+                    ]
+                  },
+                  {
+                    "t": "txt",
+                    "v": "\n"
+                  },
+                  {
+                    "t": "swap",
+                    "id": "sp3_fg_sign",
+                    "opts": [
+                      "Sincerely yours,\nLi Ming",
+                      "Yours sincerely,\nLi Ming"
+                    ]
+                  }
+                ],
+                "zh": "公务黄金结尾句，点击虚线词即可在“采纳建议”与“接受邀请”间无缝切换。",
+                "demo": {}
+              }
+            ]
+          },
+          {
+            "group": "专项表态结尾（5 套）",
+            "items": [
+              {
+                "id": "sp3-proposal-join",
+                "name": "倡议呼吁加入 + 报名邮箱与落款",
+                "tag": "倡议信",
+                "when": "适用：公益/校园倡议信，强调个人参与价值并附报名方式。",
+                "tokens": [
+                  {
+                    "t": "tpl",
+                    "v": "We hope you will join us. Your support would make a real difference. If you would like to take part, please contact us at "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp3_email",
+                    "ph": "联系邮箱",
+                    "hint": "green@campus.edu.cn"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " by "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp3_ddl",
+                    "ph": "截止日期",
+                    "hint": "next Friday"
+                  },
+                  {
+                    "t": "txt",
+                    "v": "."
+                  },
+                  {
+                    "t": "txt",
+                    "v": "\n"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": "Yours sincerely,\nLi Ming"
+                  }
+                ],
+                "zh": "强调个人行动价值（make a real difference）+ 报名邮箱与截止时间。",
+                "demo": {
+                  "sp3_email": "green@campus.edu.cn",
+                  "sp3_ddl": "next Friday"
+                }
+              },
+              {
+                "id": "sp3-apology",
+                "name": "再次致歉 + 感谢谅解与落款",
+                "tag": "道歉信",
+                "when": "适用：道歉信结尾，再次诚挚致歉并感谢对方体谅。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -9300,145 +7357,14 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "Yours sincerely,\nLi Ming"
                   }
                 ],
-                "zh": "再次表达歉意并感谢对方谅解。"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "small-thanks",
-    "part": "small",
-    "name": "感谢信",
-    "desc": "经典兜底题型！结构：致谢目的 → 对方具体帮助与细节影响 → 再次感谢与回报愿望。",
-    "targetWords": "100–120 词",
-    "variants": [
-      {
-        "id": "thanks-std",
-        "name": "通用感谢信",
-        "demo": {
-          "label": "填入感谢外教/朋友接待示例",
-          "values": {
-            "salut": "Mr. Johnson",
-            "for_what": "your warm hospitality and generous help during my stay in your city",
-            "help_with": "arranging school visits and local tours",
-            "enable_do": "gain a deeper insight into local culture and education",
-            "detail": "the home-cooked dinner you prepared for me",
-            "impact": "made me feel completely at home in a foreign country"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 表明致谢",
-            "title": "第一段 · 表明写信致谢",
-            "alternatives": [
+                "zh": "再次表达歉意并感谢对方谅解。",
+                "demo": {}
+              },
               {
-                "label": "安全到达 + 致谢",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Dear "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "salut",
-                    "ph": "称呼",
-                    "hint": "Mr. Johnson"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ",\n"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "I have arrived home safe and sound. I am writing to express my sincere gratitude for "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "for_what",
-                    "ph": "感谢之事",
-                    "hint": "如 your warm reception"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "客居归来常用 I have arrived home safe and sound，自然引出致谢。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 具体帮助与感动细节",
-            "title": "第二段 · 回忆细节与积极影响",
-            "alternatives": [
-              {
-                "label": "细节 + 非限定定语从句",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Your help with "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "help_with",
-                    "ph": "具体帮助",
-                    "hint": "如 my study and daily life"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " enabled me to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "enable_do",
-                    "ph": "实现的结果（动词原形）",
-                    "hint": "如 adapt quickly to the new environment"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "I especially appreciated "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "detail",
-                    "ph": "印象最深的细节",
-                    "hint": "如 the dinner at your home"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", which "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "impact",
-                    "ph": "带来的影响（谓语）",
-                    "hint": "如 made me feel truly welcome"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ". Your kindness meant a great deal to me."
-                  }
-                ],
-                "zh": "避免空泛感谢，点出 1–2 个具体细节并用 which 从句写感受。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 再次感谢与回礼",
-            "title": "第三段 · 再次感谢与落款",
-            "alternatives": [
-              {
-                "label": "愿回报善意",
+                "id": "sp3-thanks",
+                "name": "再次致谢 + 愿回报善意与落款",
+                "tag": "感谢信",
+                "when": "适用：感谢信结尾，礼貌重申感谢并表达未来回报愿望。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -9453,345 +7379,14 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "Yours sincerely,\nLi Ming"
                   }
                 ],
-                "zh": "礼貌重申感谢并表达未来回报的意愿。"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "small-proposal",
-    "part": "small",
-    "name": "倡议信（大众）",
-    "desc": "面向全体同学或公众的倡议行动信。结构：背景与号召 → 三条参与方式 → 呼吁加入与联系方式。",
-    "targetWords": "105–125 词",
-    "variants": [
-      {
-        "id": "proposal-std",
-        "name": "校园/公益倡议信",
-        "demo": {
-          "label": "填入绿色校园环保倡议示例",
-          "values": {
-            "bg": "plastic waste and energy consumption on campus have become growing concerns",
-            "org": "the Students’ Union",
-            "call_act": "join our Green Campus Campaign",
-            "w1": "carry reusable bottles and cloth bags instead of disposable plastics",
-            "w2": "turn off lights and computers before leaving classrooms or dormitories",
-            "w3": "take part in our weekend campus clean-up and tree-planting activities",
-            "result": "build a cleaner and more sustainable environment for everyone",
-            "email": "green@campus.edu.cn",
-            "deadline": "next Friday"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 背景与号召",
-            "title": "第一段 · 交代背景与倡议号召",
-            "alternatives": [
+                "zh": "重申感谢 + 表达回礼愿望 + 诚挚祝福。",
+                "demo": {}
+              },
               {
-                "label": "面向同学倡议",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Dear fellow students,\n"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "As you may know, "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "bg",
-                    "ph": "倡议背景",
-                    "hint": "如 campus waste is becoming a serious issue"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "On behalf of "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "org",
-                    "ph": "发起组织",
-                    "hint": "the Students’ Union"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", I am writing to call on you to "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "call_act",
-                    "ph": "倡议行动（动词原形）",
-                    "hint": "如 join our environmental campaign"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "用 Dear fellow students, 与 call on you to do sth. 确立倡议语域。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 三条具体行动",
-            "title": "第二段 · 具体参与方式",
-            "alternatives": [
-              {
-                "label": "三条行动 + 共同效果",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Here are three ways you can help. "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "s2_l1",
-                    "opts": [
-                      "First,",
-                      "First of all,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "w1",
-                    "ph": "做法一",
-                    "hint": "如 reduce the use of single-use plastics"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "s2_l2",
-                    "opts": [
-                      "Second,",
-                      "What’s more,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "w2",
-                    "ph": "做法二",
-                    "hint": "如 save water and electricity in daily life"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "s2_l3",
-                    "opts": [
-                      "Finally,",
-                      "Last but not least,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "w3",
-                    "ph": "做法三",
-                    "hint": "如 join volunteer clean-up activities"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Together, these efforts can help "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "result",
-                    "ph": "共同成果（动词原形）",
-                    "hint": "如 create a greener campus"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "给出三条可落地的具体做法，并用 Together 凝聚号召力。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 呼吁参与与落款",
-            "title": "第三段 · 呼吁加入与落款",
-            "alternatives": [
-              {
-                "label": "呼吁支持与报名",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "We hope you will join us. Your support would make a real difference. If you would like to take part, please contact us at "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "email",
-                    "ph": "联系邮箱",
-                    "hint": "green@123.com"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " by "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "deadline",
-                    "ph": "截止日期",
-                    "hint": "this Friday"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  },
-                  {
-                    "t": "txt",
-                    "v": "\n"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Yours sincerely,\nLi Ming"
-                  }
-                ],
-                "zh": "强调个人参与的价值（make a real difference）+ 报名方式。"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "small-congrats",
-    "part": "small",
-    "name": "祝贺信",
-    "desc": "祝贺朋友升学、获奖、晋升等喜讯。结构：听闻喜讯与祝贺 → 具体赞赏努力与成就 → 再次祝贺与未来祝福。",
-    "targetWords": "95–115 词",
-    "variants": [
-      {
-        "id": "congrats-std",
-        "name": "通用祝贺信",
-        "demo": {
-          "label": "填入祝贺考取研究生/获奖示例",
-          "values": {
-            "salut": "Zhang Wei",
-            "news": "your admission to your dream graduate school",
-            "on_what": "this remarkable success",
-            "praise": "I know how many late nights and persistent efforts you devoted to preparing for the examination, and your hard work has finally paid off"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 喜闻消息与祝贺",
-            "title": "第一段 · 表达欣喜与热烈祝贺",
-            "alternatives": [
-              {
-                "label": "标准祝贺开头",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Dear "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "salut",
-                    "ph": "称呼",
-                    "hint": "Zhang Wei"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ",\n"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "I was delighted to hear about "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "news",
-                    "ph": "具体喜讯/成就",
-                    "hint": "如 your winning the first prize"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ". Please accept my warmest congratulations on "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "on_what",
-                    "ph": "祝贺之事",
-                    "hint": "如 your outstanding achievement"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "热情真挚地表达祝贺。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 赞赏努力与肯定",
-            "title": "第二段 · 具体赞赏与肯定",
-            "alternatives": [
-              {
-                "label": "赞赏付出",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "This is a wonderful achievement. "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "praise",
-                    "ph": "具体赞赏其付出与才华（完整句子）",
-                    "hint": "如 Your perseverance and dedication have finally paid off"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ". You have every reason to be proud of what you have accomplished, and I am very happy for you."
-                  }
-                ],
-                "zh": "结合对方的努力过程给予真诚肯定。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 再次祝贺与前程祝福",
-            "title": "第三段 · 再次祝贺与落款",
-            "alternatives": [
-              {
-                "label": "祝愿再创佳绩",
+                "id": "sp3-congrats",
+                "name": "再次祝贺 + 祝愿再创佳绩与落款",
+                "tag": "祝贺信",
+                "when": "适用：祝贺信简洁得体收尾。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -9806,184 +7401,14 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "Yours sincerely,\nLi Ming"
                   }
                 ],
-                "zh": "简洁得体收尾。"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "small-complaint",
-    "part": "small",
-    "name": "投诉信",
-    "desc": "投诉网购商品缺陷或服务不当。结构：表明不满 → 经过 + 两个具体问题 + 不便 + 明确诉求 → 限期答复。",
-    "targetWords": "105–130 词",
-    "variants": [
-      {
-        "id": "complaint-std",
-        "name": "商品/服务投诉信",
-        "demo": {
-          "label": "填入投诉电子词典质量问题示例",
-          "values": {
-            "salut": "Sir or Madam",
-            "product": "an electronic dictionary I purchased from your online store",
-            "date": "March 8th",
-            "exp": "ordered the device (Order No. 20260308) for my upcoming translation course",
-            "issue1": "the screen flickers constantly whenever the backlight is turned on",
-            "issue2": "several keys on the keyboard fail to respond properly",
-            "inconv": "serious disruption to my daily study",
-            "solution": "replace the faulty device with a new one or issue a full refund",
-            "deadline": "next Friday"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 表明不满",
-            "title": "第一段 · 礼貌而坚定地表明投诉目的",
-            "alternatives": [
+                "zh": "再次祝贺并祝愿前程似锦。",
+                "demo": {}
+              },
               {
-                "label": "标准投诉开头",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Dear "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "salut",
-                    "ph": "称呼",
-                    "hint": "Sir or Madam"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ",\n"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "I am writing to express my dissatisfaction with "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "product",
-                    "ph": "投诉产品或服务",
-                    "hint": "如 the electronic dictionary I bought from your store"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "投诉信语域应克制礼貌、就事论事，避免情绪化措辞。"
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "outline": "02 · 问题经过与解决诉求",
-            "title": "第二段 · 叙述经过、问题与诉求",
-            "alternatives": [
-              {
-                "label": "经过 + 问题 1/2 + 诉求",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "On "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "date",
-                    "ph": "购买/体验日期",
-                    "hint": "March 8th"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ", I "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "exp",
-                    "ph": "购买或体验经过",
-                    "hint": "如 purchased this product online"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Unfortunately, "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "issue1",
-                    "ph": "具体问题 1",
-                    "hint": "如 the screen flickered constantly"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "swap",
-                    "id": "s2_l2",
-                    "opts": [
-                      "In addition,",
-                      "What’s worse,"
-                    ]
-                  },
-                  {
-                    "t": "txt",
-                    "v": " "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "issue2",
-                    "ph": "具体问题 2",
-                    "hint": "如 several buttons did not work"
-                  },
-                  {
-                    "t": "txt",
-                    "v": ". "
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "These issues have caused "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "inconv",
-                    "ph": "具体不便",
-                    "hint": "如 great inconvenience to my study"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ". I would appreciate it if you could "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "solution",
-                    "ph": "具体解决诉求（换货/退款）",
-                    "hint": "如 replace the item or give me a full refund"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "."
-                  }
-                ],
-                "zh": "有理有据列明两个核心问题及明确的处理要求（换货/退款/道歉）。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 限期答复与落款",
-            "title": "第三段 · 要求限期回复与落款",
-            "alternatives": [
-              {
-                "label": "限期答复结尾",
+                "id": "sp3-complaint",
+                "name": "投诉限期答复 + Yours faithfully 落款",
+                "tag": "投诉信",
+                "when": "适用：要求对方在指定日期前给出处理方案（Dear Sir or Madam 搭配 Yours faithfully）。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -9991,7 +7416,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "deadline",
+                    "id": "sp3_ddl",
                     "ph": "截止日期",
                     "hint": "next Friday"
                   },
@@ -10004,227 +7429,121 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "\n"
                   },
                   {
-                    "t": "tpl",
-                    "v": "Yours faithfully,\nLi Ming"
+                    "t": "swap",
+                    "id": "sp3_cp_sign",
+                    "opts": [
+                      "Yours faithfully,\nLi Ming",
+                      "Sincerely yours,\nLi Ming"
+                    ]
                   }
                 ],
-                "zh": "注意礼貌给出回复期限（by ...），若开头用 Dear Sir or Madam，落款用 Yours faithfully / Sincerely yours 皆可。"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "small-minutes",
-    "part": "small",
-    "name": "会议纪要（Meeting Minutes）",
-    "desc": "新大纲备考兜底体裁！格式：居中标题 + 6 项表头（Subject/Location/Date/Time/Attendees/Prepared by）+ 编号三段正文。",
-    "targetWords": "105–130 词",
-    "variants": [
-      {
-        "id": "minutes-std",
-        "name": "标准三段式会议纪要",
-        "demo": {
-          "label": "填入校园美食节筹备会议纪要示例",
-          "values": {
-            "subject": "Organization of the Campus Food Fair",
-            "location": "School Auditorium",
-            "date": "December 1, 2026",
-            "time": "10:00 a.m. – 11:00 a.m.",
-            "attendees": "Professor Smith; Mr. Zhang (President); Members of the Students’ Union",
-            "topic": "preparations for the upcoming Campus Food Fair",
-            "speaker1": "Mr. Zhang",
-            "review": "the overall budget and venue layout",
-            "points": "the safety and hygiene guidelines",
-            "speaker2": "Professor Smith",
-            "proposal": "inviting international students to host traditional food booths",
-            "discussed": "publicity posters, ticket pricing and volunteer schedules",
-            "decision": "the event will take place on December 15 on the central square",
-            "owner": "Li Ming",
-            "task": "coordinate booth registration and poster design",
-            "due": "December 8"
-          }
-        },
-        "sections": [
-          {
-            "id": "p1",
-            "outline": "01 · 纪要表头（6 项要素）",
-            "title": "第一部分 · 会议纪要表头",
-            "alternatives": [
-              {
-                "label": "标准 6 项表头",
-                "tokens": [
-                  {
-                    "t": "tpl",
-                    "v": "Meeting Minutes\n"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Subject: "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "subject",
-                    "ph": "会议议题",
-                    "hint": "Organization of the Food Fair"
-                  },
-                  {
-                    "t": "txt",
-                    "v": "\n"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Location: "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "location",
-                    "ph": "地点",
-                    "hint": "School Auditorium"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " | Date: "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "date",
-                    "ph": "日期",
-                    "hint": "December 1, 2026"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " | Time: "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "time",
-                    "ph": "时间",
-                    "hint": "10:00 a.m. – 11:00 a.m."
-                  },
-                  {
-                    "t": "txt",
-                    "v": "\n"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "Attendees: "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "attendees",
-                    "ph": "参会人员",
-                    "hint": "Professor Smith; Mr. Zhang"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " | Prepared by: Li Ming"
-                  }
-                ],
-                "zh": "表头要素齐全即可锁定格式满分。"
+                "zh": "礼貌给出回复期限（by ...），克制有力。",
+                "demo": {
+                  "sp3_ddl": "next Friday"
+                }
               }
             ]
           },
           {
-            "id": "p2",
-            "outline": "02 · 议题回顾与讨论提案",
-            "title": "第二部分 · 议题回顾与讨论",
-            "alternatives": [
+            "group": "特殊格式收尾 · 通知 / 招募 / 会议纪要（2 套）",
+            "items": [
               {
-                "label": "要点 1 & 2",
+                "id": "sp3-notice-apply",
+                "name": "通知 / 招募报名邮箱 + 截止日期 + 单位与日期落款",
+                "tag": "通知 & 招募共用 · 无 Yours",
+                "when": "适用：所有 Notice（活动通知、志愿者/助手招募），切记右下角只写单位/人名与日期，不写 Yours sincerely。",
                 "tokens": [
                   {
                     "t": "tpl",
-                    "v": "Agenda and Notes:\n1. Purpose and review: The meeting was held to discuss "
+                    "v": "If you are interested in this "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "sp3_na_obj",
+                    "opts": [
+                      "activity",
+                      "position",
+                      "project"
+                    ]
+                  },
+                  {
+                    "t": "tpl",
+                    "v": ", please send your application to "
                   },
                   {
                     "t": "slot",
-                    "id": "topic",
-                    "ph": "核心议题",
-                    "hint": "如 preparations for the event"
+                    "id": "sp3_email",
+                    "ph": "联系邮箱",
+                    "hint": "contest@123.com"
+                  },
+                  {
+                    "t": "tpl",
+                    "v": " "
+                  },
+                  {
+                    "t": "swap",
+                    "id": "sp3_na_prep",
+                    "opts": [
+                      "no later than",
+                      "before"
+                    ]
                   },
                   {
                     "t": "txt",
+                    "v": " "
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp3_ddl",
+                    "ph": "截止日期",
+                    "hint": "this Friday"
+                  },
+                  {
+                    "t": "tpl",
                     "v": ". "
                   },
                   {
-                    "t": "slot",
-                    "id": "speaker1",
-                    "ph": "发言人 1",
-                    "hint": "Mr. Zhang"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " reviewed "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "review",
-                    "ph": "回顾内容",
-                    "hint": "如 the budget"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " and explained "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "points",
-                    "ph": "要点",
-                    "hint": "如 key rules"
+                    "t": "swap",
+                    "id": "sp3_na_end",
+                    "opts": [
+                      "We are looking forward to your participation.",
+                      "We look forward to receiving your application."
+                    ]
                   },
                   {
                     "t": "txt",
-                    "v": ".\n"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": "2. Discussion and proposals: "
+                    "v": "\n"
                   },
                   {
                     "t": "slot",
-                    "id": "speaker2",
-                    "ph": "提案人 2",
-                    "hint": "Professor Smith"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": " proposed "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "proposal",
-                    "ph": "具体方案",
-                    "hint": "如 inviting international booths"
-                  },
-                  {
-                    "t": "tpl",
-                    "v": ". Participants discussed "
-                  },
-                  {
-                    "t": "slot",
-                    "id": "discussed",
-                    "ph": "讨论事项",
-                    "hint": "如 publicity and schedules"
+                    "id": "sp3_sign_org",
+                    "ph": "发布单位/落款人",
+                    "hint": "The Students’ Union / Li Ming"
                   },
                   {
                     "t": "txt",
-                    "v": "."
+                    "v": "\n"
+                  },
+                  {
+                    "t": "slot",
+                    "id": "sp3_sign_date",
+                    "ph": "日期",
+                    "hint": "December 20th, 2026"
                   }
                 ],
-                "zh": "会议纪要全程使用一般过去时（was held / reviewed / proposed / discussed）。"
-              }
-            ]
-          },
-          {
-            "id": "p3",
-            "outline": "03 · 决议与后续分工",
-            "title": "第三部分 · 决议与任务分工",
-            "alternatives": [
+                "zh": "一套合并活动通知与招募通知：邮箱 + 截止日期 + 期待参与/来信 + 单位/姓名与日期。",
+                "demo": {
+                  "sp3_email": "contest@123.com",
+                  "sp3_ddl": "this Friday",
+                  "sp3_sign_org": "The Students’ Union",
+                  "sp3_sign_date": "December 20th, 2026"
+                }
+              },
               {
-                "label": "要点 3 决议与截止时间",
+                "id": "sp3-minutes",
+                "name": "Agenda 3 · 会议决议与任务分工截止时间",
+                "tag": "会议纪要",
+                "when": "适用：会议纪要最后一项，明确决议内容、任务负责人与完成节点。",
                 "tokens": [
                   {
                     "t": "tpl",
@@ -10232,9 +7551,9 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "decision",
+                    "id": "sp3_dec",
                     "ph": "会议决议",
-                    "hint": "如 the event will be held on December 15"
+                    "hint": "如 the event will take place on December 15 on the central square"
                   },
                   {
                     "t": "txt",
@@ -10242,7 +7561,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "owner",
+                    "id": "sp3_owner",
                     "ph": "负责人",
                     "hint": "Li Ming"
                   },
@@ -10252,9 +7571,9 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "task",
+                    "id": "sp3_task",
                     "ph": "具体任务",
-                    "hint": "如 design posters and recruit volunteers"
+                    "hint": "如 coordinate booth registration and poster design"
                   },
                   {
                     "t": "tpl",
@@ -10262,7 +7581,7 @@ window.__WRITING_TEMPLATES__ = [
                   },
                   {
                     "t": "slot",
-                    "id": "due",
+                    "id": "sp3_due",
                     "ph": "完成期限",
                     "hint": "December 8"
                   },
@@ -10271,15 +7590,290 @@ window.__WRITING_TEMPLATES__ = [
                     "v": "."
                   }
                 ],
-                "zh": "明确决议内容、任务负责人与完成节点（was assigned to ... by ...）。"
+                "zh": "It was agreed that ... + was assigned to ... by ... 锁定纪要结尾高分句式。",
+                "demo": {
+                  "sp3_dec": "the event will take place on December 15 on the central square",
+                  "sp3_owner": "Li Ming",
+                  "sp3_task": "coordinate booth registration and poster design",
+                  "sp3_due": "December 8"
+                }
               }
             ]
           }
         ]
       }
+    },
+    "presets": [
+      {
+        "id": "small-suggest",
+        "name": "私人建议信（2024 古代科学家口头报告）",
+        "p1": "sp1-friend-suggest",
+        "p2": "sp2-suggest-a",
+        "p3": "sp3-friend-wish",
+        "demoLabel": "填入 2024 建议回信（古代科学家口头报告）示例",
+        "demo": {
+          "sp1_salut": "Paul",
+          "sp1_reason": "you will make an oral presentation on an ancient Chinese scientist",
+          "sp1_topic": "preparing for your report",
+          "sp2_sug1": "select a notable figure such as Zhang Heng or Zu Chongzhi",
+          "sp2_sug2": "collect information on his life and major achievements from books or on the internet",
+          "sp2_sug3": "add pictures, videos and interesting anecdotes about the scientist to your report"
+        }
+      },
+      {
+        "id": "small-suggest-formal",
+        "name": "公务建议信（2014 致校长改善学生体质）",
+        "p1": "sp1-formal-suggest",
+        "p2": "sp2-suggest-formal",
+        "p3": "sp3-formal-grateful",
+        "demoLabel": "填入 2014 致校长改善学生体质 示例",
+        "demo": {
+          "sp1_salut": "President",
+          "sp1_id": "a sophomore from the School of Computer Science",
+          "sp1_reason": "many peers lack regular exercise",
+          "sp1_topic": "improving students’ physical condition",
+          "sp2_sug1": "extend the opening hours of the campus gym, especially on weekends",
+          "sp2_sug2": "organize regular sports events like monthly running races or basketball matches",
+          "sp2_sug3": "adding more fitness facilities in the dormitory areas"
+        }
+      },
+      {
+        "id": "small-invite",
+        "name": "正式邀请信（2022 邀请教授参加创新大赛）",
+        "p1": "sp1-invite",
+        "p2": "sp2-invite",
+        "p3": "sp3-formal-grateful",
+        "swaps": {
+          "sp3_fg_act": 1,
+          "sp3_fg_end": 1
+        },
+        "demoLabel": "填入 2022 邀请英国教授参加创新大赛 示例",
+        "demo": {
+          "sp1_salut": "Professor Smith",
+          "sp1_org": "my university",
+          "sp1_act": "organize a team for the international innovation contest to be held at our university",
+          "sp2_purpose": "improve the innovative ability of college students",
+          "sp2_event": "an International Innovation Contest",
+          "sp2_when_where": "on December 20th from 9:00 a.m. to 6:00 p.m. at the school auditorium",
+          "sp2_d1": "professional judges from your field will be invited",
+          "sp2_d2": "each member of the top three teams will receive a prize"
+        }
+      },
+      {
+        "id": "small-notice",
+        "name": "活动通知 Notice（2020 国际学生歌唱比赛）",
+        "p1": "sp1-notice",
+        "p2": "sp2-notice",
+        "p3": "sp3-notice-apply",
+        "demoLabel": "填入 2020 国际学生歌唱比赛通知 示例",
+        "demo": {
+          "sp1_purpose": "enrich campus life and help students relax",
+          "sp1_org": "the Students’ Union",
+          "sp1_event": "a singing contest",
+          "sp1_when_where": "from 8 p.m. to 10 p.m. next Sunday in the school auditorium",
+          "sp2_s1": "Professor Zhang from the Music Academy will perform a song at the beginning",
+          "sp2_s2": "professional judges in the music field will be invited",
+          "sp2_s3": "there are generous awards for the top 10 winners",
+          "sp3_email": "contest@123.com",
+          "sp3_ddl": "this Friday",
+          "sp3_sign_org": "The Students’ Union",
+          "sp3_sign_date": "December 20th, 2026"
+        }
+      },
+      {
+        "id": "small-recruit",
+        "name": "招募通知 Notice（2023 Smith 教授招助手）",
+        "p1": "sp1-recruit",
+        "p2": "sp2-recruit",
+        "p3": "sp3-notice-apply",
+        "swaps": {
+          "sp3_na_obj": 1,
+          "sp3_na_prep": 1,
+          "sp3_na_end": 1
+        },
+        "demoLabel": "填入 2023 Smith 教授招学生助手 示例",
+        "demo": {
+          "sp1_host": "Professor Smith",
+          "sp1_role": "a student assistant",
+          "sp1_project": "a research project on campus sports activities",
+          "sp2_duties": "distribute questionnaires, collect data and analyze the results of the survey",
+          "sp2_reqs": "positive and responsible, and possess strong communication skills",
+          "sp2_prio": "with relevant research assistant experience",
+          "sp3_email": "Smith@123.com",
+          "sp3_ddl": "December 20, 2026",
+          "sp3_sign_org": "Li Ming",
+          "sp3_sign_date": "December 10, 2026"
+        }
+      },
+      {
+        "id": "small-reply",
+        "name": "回复/介绍信（2025 手工艺人展演与分工）",
+        "p1": "sp1-reply",
+        "p2": "sp2-reply-event",
+        "p3": "sp3-reply-meet",
+        "demoLabel": "填入 2025 青年手工艺人展演回信 示例",
+        "demo": {
+          "sp1_salut": "Paul",
+          "sp1_glad": "you’d like to help with my preparation work",
+          "sp2_intro1": "traditional skills—such as wood carving, paper-cutting and pottery making—with modern elements",
+          "sp2_intro2": "DIY sessions for students to make their own works",
+          "sp2_resp": "For preparation, could you set up the tables and put up posters around campus?",
+          "sp3_time": "tomorrow after class",
+          "sp3_do": "discuss details"
+        }
+      },
+      {
+        "id": "small-reply-2026",
+        "name": "回复/介绍信（2026 中国家庭手写家书与展览）",
+        "p1": "sp1-reply",
+        "p2": "sp2-reply-exhibit",
+        "p3": "sp3-reply-meet",
+        "swaps": {
+          "sp3_rm_end": 1
+        },
+        "demoLabel": "填入 2026 手写家书回信 示例",
+        "demo": {
+          "sp1_salut": "Paul",
+          "sp1_glad": "those handwritten letters from Chinese families impressed you so much",
+          "sp2_intro1": "ordinary homes and show daily life in the past",
+          "sp2_intro2": "a mother wrote warm words to tell her daughter how much she missed her",
+          "sp2_resp": "the school library, and the exhibition will last until next Friday",
+          "sp3_time": "on Saturday",
+          "sp3_do": "visit the exhibition together and read the handwriting"
+        }
+      },
+      {
+        "id": "small-recommend",
+        "name": "推荐信（2011 推荐电影《小王子》）",
+        "p1": "sp1-friend-recommend",
+        "p2": "sp2-recommend",
+        "p3": "sp3-friend-wish",
+        "swaps": {
+          "sp3_fw_obj": 1,
+          "sp3_fw_wish": 2
+        },
+        "demoLabel": "填入 2011 推荐电影《小王子》示例",
+        "demo": {
+          "sp1_salut": "friend",
+          "sp1_bg": "you have come to like animated films",
+          "sp1_rec_item": "one of my favorite movies, The Little Prince",
+          "sp2_r1": "it is one of the most fantastic films that have attracted millions of viewers",
+          "sp2_r2": "it tells a touching story about a little prince who travels from his small planet to the earth",
+          "sp2_r3": "by watching it, you can release pressure from study and broaden your horizons"
+        }
+      },
+      {
+        "id": "small-apology",
+        "name": "道歉信（2008 误带房东音乐 CD）",
+        "p1": "sp1-apology",
+        "p2": "sp2-apology",
+        "p3": "sp3-apology",
+        "demoLabel": "填入 2008 误带房东 CD 示例",
+        "demo": {
+          "sp1_salut": "Bob",
+          "sp1_for": "forgetting to return the music CD you lent me before I left Canada",
+          "sp2_cause": "I packed in a hurry and found it in my luggage only after arriving home",
+          "sp2_conseq": "you have been put to great inconvenience",
+          "sp2_remedy": "send it back to you by EMS immediately and cover all the postage"
+        }
+      },
+      {
+        "id": "small-thanks",
+        "name": "感谢信（感谢外教/朋友热情接待）",
+        "p1": "sp1-thanks",
+        "p2": "sp2-thanks",
+        "p3": "sp3-thanks",
+        "demoLabel": "填入感谢外教/朋友接待示例",
+        "demo": {
+          "sp1_salut": "Mr. Johnson",
+          "sp1_for": "your warm hospitality and generous help during my stay in your city",
+          "sp2_help": "arranging school visits and local tours",
+          "sp2_enable": "gain a deeper insight into local culture and education",
+          "sp2_detail": "the home-cooked dinner you prepared for me",
+          "sp2_impact": "made me feel completely at home in a foreign country"
+        }
+      },
+      {
+        "id": "small-proposal",
+        "name": "倡议信（绿色校园环保倡议）",
+        "p1": "sp1-proposal",
+        "p2": "sp2-proposal",
+        "p3": "sp3-proposal-join",
+        "demoLabel": "填入绿色校园环保倡议示例",
+        "demo": {
+          "sp1_bg": "plastic waste and energy consumption on campus have become growing concerns",
+          "sp1_org": "the Students’ Union",
+          "sp1_call": "join our Green Campus Campaign",
+          "sp2_w1": "carry reusable bottles and cloth bags instead of disposable plastics",
+          "sp2_w2": "turn off lights and computers before leaving classrooms or dormitories",
+          "sp2_w3": "take part in our weekend campus clean-up and tree-planting activities",
+          "sp2_res": "build a cleaner and more sustainable environment for everyone",
+          "sp3_email": "green@campus.edu.cn",
+          "sp3_ddl": "next Friday"
+        }
+      },
+      {
+        "id": "small-congrats",
+        "name": "祝贺信（祝贺考取研究生/获奖）",
+        "p1": "sp1-congrats",
+        "p2": "sp2-congrats",
+        "p3": "sp3-congrats",
+        "demoLabel": "填入祝贺考取研究生/获奖示例",
+        "demo": {
+          "sp1_salut": "Zhang Wei",
+          "sp1_news": "your admission to your dream graduate school",
+          "sp1_on": "this remarkable success",
+          "sp2_praise": "I know how many late nights and persistent efforts you devoted to preparing for the examination, and your hard work has finally paid off"
+        }
+      },
+      {
+        "id": "small-complaint",
+        "name": "投诉信（投诉电子词典质量问题）",
+        "p1": "sp1-complaint",
+        "p2": "sp2-complaint",
+        "p3": "sp3-complaint",
+        "demoLabel": "填入投诉电子词典质量问题示例",
+        "demo": {
+          "sp1_salut": "Sir or Madam",
+          "sp1_prod": "an electronic dictionary I purchased from your online store",
+          "sp2_date": "March 8th",
+          "sp2_exp": "ordered the device (Order No. 20260308) for my upcoming translation course",
+          "sp2_i1": "the screen flickers constantly whenever the backlight is turned on",
+          "sp2_i2": "several keys on the keyboard fail to respond properly",
+          "sp2_inconv": "serious disruption to my daily study",
+          "sp2_sol": "replace the faulty device with a new one or issue a full refund",
+          "sp3_ddl": "next Friday"
+        }
+      },
+      {
+        "id": "small-minutes",
+        "name": "会议纪要（校园美食节筹备会议）",
+        "p1": "sp1-minutes",
+        "p2": "sp2-minutes",
+        "p3": "sp3-minutes",
+        "demoLabel": "填入校园美食节筹备会议纪要示例",
+        "demo": {
+          "sp1_subject": "Organization of the Campus Food Fair",
+          "sp1_loc": "School Auditorium",
+          "sp1_date": "December 1, 2026",
+          "sp1_time": "10:00 a.m. – 11:00 a.m.",
+          "sp1_att": "Professor Smith; Mr. Zhang (President); Members of the Students’ Union",
+          "sp2_topic": "preparations for the upcoming Campus Food Fair",
+          "sp2_spk1": "Mr. Zhang",
+          "sp2_rev": "the overall budget and venue layout",
+          "sp2_pts": "the safety and hygiene guidelines",
+          "sp2_spk2": "Professor Smith",
+          "sp2_prop": "inviting international students to host traditional food booths",
+          "sp2_disc": "publicity posters, ticket pricing and volunteer schedules",
+          "sp3_dec": "the event will take place on December 15 on the central square",
+          "sp3_owner": "Li Ming",
+          "sp3_task": "coordinate booth registration and poster design",
+          "sp3_due": "December 8"
+        }
+      }
     ]
   }
-];
+};
 window.__WRITING_CORPUS__ = {
   "connectors": [
     {
