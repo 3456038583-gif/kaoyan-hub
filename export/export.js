@@ -239,13 +239,15 @@
     if (id === 'politics') {
       var set2 = {};
       Object.keys(keys).forEach(function (k) {
-        if (k === 'kaoyan-politics:xiao4-memo.v1' || k === 'kaoyan-politics:xiao4-supp.v1') return;
+        if (k === 'kaoyan-politics:xiao4-memo.v1' || k === 'kaoyan-politics:xiao4-supp.v1' || k === 'kaoyan-politics:xiao4-daya.v1') return;
         if (k.indexOf('kaoyan-politics:') === 0) set2[k.slice('kaoyan-politics:'.length)] = 1;
         else if (k.indexOf('kaoyan-politics-sum:') === 0) set2[k.slice('kaoyan-politics-sum:'.length)] = 1;
       });
       n = Object.keys(set2).length;
       var xm = keys['kaoyan-politics:xiao4-memo.v1'];
       if (isObj(xm) && isObj(xm.done)) n += countKeys(xm.done);
+      var xd = keys['kaoyan-politics:xiao4-daya.v1'];
+      if (isObj(xd) && isObj(xd.done)) n += countKeys(xd.done);
       var xs = keys['kaoyan-politics:xiao4-supp.v1'];
       if (isObj(xs) && isObj(xs.picks)) n += countKeys(xs.picks);
       var sl = keys['kaoyan-politics-scorelog.v1'];
@@ -513,6 +515,14 @@
         if (isObj(vm) && isObj(vm.done)) {
           var doneN = Object.keys(vm.done).filter(function (id2) { return vm.done[id2]; }).length;
           if (doneN) rows.push(['政治真题', '肖四大题背诵', '20 题背诵提纲', '', '', '', doneN, 20, '', fmtD(vm.t), '已标记背诵']);
+        }
+        return;
+      }
+      if (k === 'kaoyan-politics:xiao4-daya.v1') {
+        var vd = keys[k];
+        if (isObj(vd) && isObj(vd.done)) {
+          var dayaN = Object.keys(vd.done).filter(function (id2) { return vd.done[id2]; }).length;
+          if (dayaN) rows.push(['政治真题', '肖四大牙带背', '四科分析题带背', '', '', '', dayaN, 25, '', fmtD(vd.t), '已标记背诵']);
         }
         return;
       }

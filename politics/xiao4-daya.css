@@ -1,0 +1,410 @@
+/* 2027 肖四大牙大题带背 · 增量样式（基于 xiao4-memo.css 复用，兼容全部 6 套主题） */
+
+.xd-pdf-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.xd-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.xd-link-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 顶部题型切换条：马原 / 新思想 / 史纲 / 思修 */
+.xd-subtabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+/* 卡片副标签：押题方向 / 板块 / 关联肖四 */
+.xd-tier-tag {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+}
+.xd-tier-tag.core {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink, #fff);
+}
+.xd-tier-tag.match {
+  background: color-mix(in srgb, var(--accent-soft) 75%, var(--paper));
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  color: var(--accent);
+}
+
+/* 原题材料折叠面板 */
+.xd-orig {
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--ink) 2%, var(--paper));
+}
+.xd-orig-head {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 18px;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--sans);
+  color: var(--ink);
+  transition: background .14s;
+}
+.xd-orig-head:hover {
+  background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+}
+.xd-orig-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  flex-wrap: wrap;
+}
+.xd-orig-pill {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+}
+.xd-orig-toggle {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.xd-orig-body {
+  padding: 4px 18px 14px;
+  border-top: 1px dashed var(--line);
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.82;
+  color: var(--ink);
+}
+.xd-orig.collapsed .xd-orig-body {
+  display: none;
+}
+.xd-orig-body p {
+  margin: 8px 0 0;
+  text-indent: 2em;
+}
+.xd-orig-body p.xd-mat-label {
+  text-indent: 0;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 10px;
+}
+.xd-orig-body p.xd-mat-src {
+  text-indent: 0;
+  text-align: right;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.xd-orig-asks {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.xd-orig-asks p {
+  text-indent: 0;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+/* 适用范围 / 关键词 / 考什么 提示条 */
+.xd-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 18px;
+  background: color-mix(in srgb, var(--accent-soft) 38%, var(--surface));
+  border-bottom: 1px dashed var(--line);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.xd-meta-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.xd-meta-key {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+}
+.xd-meta-val {
+  flex: 1 1 200px;
+  color: var(--ink);
+}
+
+/* 马原：关联肖四原题块（展示具体设问 + 可展开材料） */
+.xd-match-box {
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--ink) 1.8%, var(--paper));
+  padding: 10px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.xd-match-item {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.xd-match-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  flex-wrap: wrap;
+}
+.xd-match-ask {
+  flex: 1 1 260px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.xd-match-ask b {
+  color: var(--accent);
+  margin-right: 6px;
+  font-weight: 700;
+}
+.xd-match-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.xd-match-mat {
+  padding: 4px 14px 12px;
+  border-top: 1px dashed var(--line);
+  background: color-mix(in srgb, var(--ink) 1.5%, var(--paper));
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+.xd-match-mat p { margin: 7px 0 0; text-indent: 2em; }
+.xd-match-mat p.xd-mat-label { text-indent: 0; font-weight: 700; color: var(--accent); }
+.xd-match-mat p.xd-mat-src { text-indent: 0; text-align: right; font-size: 12.5px; color: var(--muted); }
+.xd-match-mat[hidden] { display: none; }
+
+/* 知识块 / 五步答题块 */
+.xd-block {
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr);
+  border-top: 1px dashed var(--line);
+}
+.xd-block:first-child { border-top: 0; }
+.xd-block.is-muted {
+  opacity: .56;
+}
+.xd-block-lab {
+  padding: 12px 14px;
+  border-right: 1px dashed var(--line);
+  background: color-mix(in srgb, var(--ink) 1.8%, transparent);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--accent);
+}
+.xd-block-body {
+  padding: 12px 18px;
+  font-family: var(--sans);
+  font-size: 15.8px;
+  line-height: 1.88;
+  color: var(--ink);
+}
+.xd-block-body p { margin: 0 0 8px; }
+.xd-block-body p:last-child { margin-bottom: 0; }
+
+/* 单栏要点块（如「背诵要点」「答题素材」时无需左侧宽栏） */
+.xd-block.is-wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+.xd-block.is-wide .xd-block-lab {
+  border-right: 0;
+  border-bottom: 1px dashed var(--line);
+  padding: 8px 18px;
+}
+
+/* 「合在一起」连贯完整背诵版 */
+.xd-combined {
+  border-top: 1px dashed var(--line);
+  background: color-mix(in srgb, var(--accent-soft) 32%, var(--surface));
+}
+.xd-combined-head {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-align: left;
+}
+.xd-combined-body {
+  padding: 2px 18px 14px;
+  font-size: 15.2px;
+  line-height: 1.88;
+  color: var(--ink);
+}
+.xd-combined-body p { margin: 6px 0 0; text-indent: 2em; }
+.xd-combined.collapsed .xd-combined-body { display: none; }
+
+/* 拓展公式区（新思想卷二 A 对 B 公式） */
+.xd-extra {
+  border-top: 2px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+.xd-extra-head {
+  padding: 12px 18px;
+  background: color-mix(in srgb, var(--accent-soft) 60%, var(--surface));
+  border-bottom: 1px solid var(--line);
+}
+.xd-extra-head h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.xd-extra-intro {
+  padding: 10px 18px;
+  background: color-mix(in srgb, var(--ink) 1.5%, var(--paper));
+  border-bottom: 1px dashed var(--line);
+  font-size: 14.5px;
+  line-height: 1.78;
+  color: var(--ink);
+}
+.xd-extra-intro p { margin: 3px 0; }
+
+/* 马原按套卷对照模式下的内嵌原理卡 */
+.xd-inline-prin {
+  margin: 12px 18px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.xd-inline-prin-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface));
+  border-bottom: 1px solid var(--line);
+}
+.xd-inline-prin-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+/* 章节小分组标题（马原按板块分组） */
+.xd-mod-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 -4px;
+  padding: 4px 2px;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.xd-mod-heading::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--line);
+}
+
+/* 移动端适配 */
+@media (max-width: 680px) {
+  .xd-block {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .xd-block-lab {
+    border-right: 0;
+    border-bottom: 1px dashed var(--line);
+    padding: 8px 14px;
+  }
+  .xd-block-body {
+    padding: 10px 14px;
+    font-size: 15px;
+    line-height: 1.82;
+  }
+  .xd-orig-head,
+  .xd-orig-body,
+  .xd-meta,
+  .xd-match-box,
+  .xd-combined-head,
+  .xd-combined-body,
+  .xd-extra-head,
+  .xd-extra-intro {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .xd-inline-prin {
+    margin: 10px 12px 12px;
+  }
+}
