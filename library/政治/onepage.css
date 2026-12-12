@@ -136,6 +136,14 @@
 .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 10px; align-items: start; }
 @media (max-width: 880px) { .card-grid { grid-template-columns: 1fr; } }
 .kcard { background: #fff; border: 1px solid #d6b89a; border-radius: 11px; overflow: hidden; }
+.kcard--flash {
+  animation: kcardFlash 2.2s ease-out;
+}
+@keyframes kcardFlash {
+  0%   { box-shadow: 0 0 0 3px var(--accent, #2f6f6a), 0 8px 26px rgba(0, 0, 0, .14); }
+  70%  { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #2f6f6a) 55%, transparent), 0 4px 16px rgba(0, 0, 0, .08); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
 .kcard[data-theme="tan"] { border-color: #d6b89a; }
 .kcard[data-theme="rose"] { border-color: #e5bdb9; }
 .kcard[data-theme="green"] { border-color: #b8dcc3; }
