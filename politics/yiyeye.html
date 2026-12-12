@@ -102,76 +102,9 @@
       }
     });
   }
-
-  /* 锚点精准定位（修复桌面端长页因吸顶栏注入/字体与大图晚加载导致 #kNNN 停在页顶或偏移） */
-  var userInteracted = false;
-  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (ev) {
-    window.addEventListener(ev, function () { userInteracted = true; }, { passive: true, once: true });
-  });
-
-  function calcTopOffset() {
-    var sb = document.querySelector('.sitebar');
-    var pb = document.querySelector('.pbar');
-    var h = 16;
-    if (sb) h += sb.getBoundingClientRect().height;
-    if (pb) h += pb.getBoundingClientRect().height;
-    return h;
-  }
-
-  function flashCard(el) {
-    if (!el || !el.classList || !el.classList.contains('kcard')) return;
-    el.classList.remove('kcard--flash');
-    void el.offsetWidth;
-    el.classList.add('kcard--flash');
-  }
-
-  function jumpToHash(isManual, shouldFlash) {
-    var raw = (location.hash || '').slice(1);
-    if (!raw) return;
-    if (!isManual && userInteracted) return;
-    var id = raw;
-    try { id = decodeURIComponent(raw); } catch (e) {}
-    var el = document.getElementById(id);
-    if (!el) return;
-    var y = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - calcTopOffset()));
-    window.scrollTo({ top: y, behavior: 'auto' });
-    if (shouldFlash) flashCard(el);
-    highlight();
-  }
-
-  if (location.hash) {
-    jumpToHash(false, true);
-    requestAnimationFrame(function () { jumpToHash(false, false); });
-    setTimeout(function () { jumpToHash(false, false); }, 120);
-    setTimeout(function () { jumpToHash(false, false); }, 400);
-    window.addEventListener('load', function () {
-      jumpToHash(false, false);
-      setTimeout(function () { jumpToHash(false, false); }, 120);
-    });
-    if (document.fonts) {
-      if (document.fonts.ready) {
-        document.fonts.ready.then(function () { jumpToHash(false, false); });
-      }
-      if (document.fonts.addEventListener) {
-        document.fonts.addEventListener('loadingdone', function () { jumpToHash(false, false); });
-      }
-    }
-    if (typeof ResizeObserver === 'function') {
-      var mainEl = document.querySelector('.op-main') || document.body;
-      var ro = new ResizeObserver(function () {
-        if (userInteracted) { ro.disconnect(); return; }
-        jumpToHash(false, false);
-      });
-      ro.observe(mainEl);
-      setTimeout(function () { ro.disconnect(); }, 5000);
-    }
-  }
-  window.addEventListener('hashchange', function () {
-    userInteracted = false;
-    jumpToHash(true, true);
-  });
 })();
 </script>
+<script src="/library/政治/readpos.js?v=20261212j"></script>
 <script src="/library/政治/pet.js?v=20261128b" defer></script>
 </body>
 </html>
