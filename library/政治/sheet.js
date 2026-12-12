@@ -291,5 +291,70 @@
       window.addEventListener('quiz:reset', applyFilter);
       applyFilter();
     }
+
+    /* B 站时间戳弹窗播放器：支持手机/平板直接站内播放或一键唤起 B 站 App（start_progress 毫秒级空降） */
+    if (document.querySelector('.kts-link[data-bvid]')) {
+      var sheet = document.createElement('div');
+      sheet.className = 'bili-sheet';
+      sheet.hidden = true;
+      sheet.setAttribute('role', 'dialog');
+      sheet.setAttribute('aria-modal', 'true');
+      sheet.innerHTML =
+        '<div class="bili-panel">' +
+        '<div class="bili-bar">' +
+        '<span class="bili-title" id="biliTitle"></span>' +
+        '<a class="bili-btn bili-btn--app" id="biliAppBtn" href="#">唤起 B 站 App</a>' +
+        '<a class="bili-btn" id="biliWebBtn" href="#" target="_blank" rel="noopener noreferrer">B 站网页打开 ↗</a>' +
+        '<button type="button" class="bili-close" id="biliClose" aria-label="关闭">×</button>' +
+        '</div>' +
+        '<div class="bili-frame-wrap"><iframe id="biliFrame" allowfullscreen="true" allow="autoplay; fullscreen" referrerpolicy="no-referrer"></iframe></div>' +
+        '<p class="bili-foot" id="biliFoot"></p>' +
+        '</div>';
+      document.body.appendChild(sheet);
+
+      var bTitle = document.getElementById('biliTitle');
+      var bApp = document.getElementById('biliAppBtn');
+      var bWeb = document.getElementById('biliWebBtn');
+      var bFrame = document.getElementById('biliFrame');
+      var bFoot = document.getElementById('biliFoot');
+      var bClose = document.getElementById('biliClose');
+
+      function closeBili() {
+        sheet.hidden = true;
+        bFrame.src = 'about:blank';
+        document.body.style.overflow = '';
+      }
+
+      function openBili(link) {
+        var bvid = link.dataset.bvid || '';
+        var aid = link.dataset.aid || '';
+        var cid = link.dataset.cid || '';
+        var sec = Number(link.dataset.sec || 0);
+        var ms = sec * 1000;
+        var ts = link.dataset.ts || '';
+        var qno = link.dataset.qno || '';
+        bTitle.textContent = '习题 ' + qno + ' 视频精讲 · ▶ ' + ts;
+        bApp.href = 'bilibili://video/' + bvid + '?page=1&start_progress=' + ms + '&t=' + sec;
+        bWeb.href = 'https://www.bilibili.com/video/' + bvid + '/?t=' + sec + '&start_progress=' + ms;
+        bFoot.textContent = '手机 / 平板提示：点「唤起 B 站 App」可精确空降至 ' + ts + '（毫秒定位）；若暂不切 App，可直接点上方播放器站内观看。';
+        bFrame.src = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(bvid) +
+          (aid ? '&aid=' + encodeURIComponent(aid) : '') +
+          (cid ? '&cid=' + encodeURIComponent(cid) : '') +
+          '&page=1&t=' + sec + '&danmaku=0&high_quality=1';
+        sheet.hidden = false;
+        document.body.style.overflow = 'hidden';
+      }
+
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('.kts-link[data-bvid]');
+        if (!link) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        openBili(link);
+      });
+      bClose.addEventListener('click', closeBili);
+      sheet.addEventListener('click', function (e) { if (e.target === sheet) closeBili(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) closeBili(); });
+    }
   })();
 })();
