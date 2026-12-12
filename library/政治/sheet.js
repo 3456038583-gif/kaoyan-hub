@@ -61,7 +61,8 @@
 
   /* 答题：单选/多选统一先选选项，点「提交」后判定并展开答案与解析 */
   (function () {
-    var KEY = 'kaoyan-jieti-ans.v1' + (document.body.classList.contains('tf-page') ? ':tf' : '');
+    var ansKey = document.body.dataset.ansKey || (document.body.classList.contains('tf-page') ? 'tf' : '');
+    var KEY = 'kaoyan-jieti-ans.v1' + (ansKey ? ':' + ansKey : '');
     var LAB = { T: '正确', F: '错误' };
     var cards = [].slice.call(document.querySelectorAll('.qcard[data-ans]'));
     if (!cards.length) return;
@@ -137,14 +138,29 @@
       function reveal() {
         var mine = sel.slice().sort().join('');
         var right = same(mine, ans);
-        res.innerHTML = '<p class="qline"><span class="qtag">正确答案</span><b class="qans">' + fmt(ans) +
+        var src = document.getElementById('a' + ('000' + no).slice(-3));
+        var origBody = src && (src.querySelector('.kbody-orig') || src.querySelector('.kbody'));
+        var aiBody = src && src.querySelector('.kbody-ai');
+        var isHat = src && src.dataset.hat === '1';
+        var headerHtml = '<p class="qline"><span class="qtag">正确答案</span><b class="qans">' + fmt(ans) +
           '</b><span class="qtag">你的作答</span><b class="qans ' + (right ? 'qgood' : 'qbad') + '">' +
           fmt(mine) + '</b><span class="' + (right ? 'qgood' : 'qbad') + '">' +
-          (right ? '答对了' : '答错了') + '</span></p>'
-          + '<p class="qexp-h">解析</p><div class="qexp"></div>';
-        var src = document.getElementById('a' + ('000' + no).slice(-3));
-        var body = src && src.querySelector('.kbody');
-        if (body) res.querySelector('.qexp').innerHTML = body.innerHTML;
+          (right ? '答对了' : '答错了') + '</span></p>';
+        if (aiBody) {
+          var hatBadge = isHat ? '<span class="qexp-hat">帽子题</span>' : '';
+          res.innerHTML = headerHtml
+            + '<div class="qexp-blk qexp-blk--orig">'
+            + '<p class="qexp-h"><span class="qexp-badge orig">原书配套解析</span>' + hatBadge + '</p>'
+            + '<div class="qexp qexp-orig"></div></div>'
+            + '<div class="qexp-blk qexp-blk--ai">'
+            + '<p class="qexp-h"><span class="qexp-badge ai">补充精解</span></p>'
+            + '<div class="qexp qexp-ai"></div></div>';
+          if (origBody) res.querySelector('.qexp-orig').innerHTML = origBody.innerHTML;
+          res.querySelector('.qexp-ai').innerHTML = aiBody.innerHTML;
+        } else {
+          res.innerHTML = headerHtml + '<p class="qexp-h">解析</p><div class="qexp"></div>';
+          if (origBody) res.querySelector('.qexp').innerHTML = origBody.innerHTML;
+        }
         res.hidden = false;
       }
 
@@ -204,5 +220,72 @@
     });
 
     stat();
+
+    /* 知识点 347 题筛选与检索（仅在存在 #kpFilterBar 的页面激活） */
+    var bar = document.getElementById('kpFilterBar');
+    if (bar) {
+      var mode = 'all';
+      var qInput = document.getElementById('kpSearch');
+      var countEl = document.getElementById('kpCount');
+      var chips = [].slice.call(bar.querySelectorAll('.kp-chip[data-f]'));
+      var secs = [].slice.call(document.querySelectorAll('.op-sec[data-subj]'));
+
+      function applyFilter() {
+        var kw = (qInput && qInput.value.trim().toLowerCase()) || '';
+        var shown = 0;
+        secs.forEach(function (sec) {
+          var secCards = [].slice.call(sec.querySelectorAll('.qcard[data-ans]'));
+          var secVisible = 0;
+          secCards.forEach(function (c) {
+            var ok = true;
+            var subj = c.dataset.subj || '';
+            var isMock = c.dataset.mock === '1';
+            var doneOk = c.classList.contains('done-ok');
+            var doneNo = c.classList.contains('done-no');
+            if (mode === '马原' || mode === '史纲' || mode === '其他') ok = subj === mode;
+            else if (mode === 'real') ok = !isMock;
+            else if (mode === 'mock') ok = isMock;
+            else if (mode === 'todo') ok = !doneOk && !doneNo;
+            else if (mode === 'wrong') ok = doneNo;
+            if (ok && kw) {
+              var hay = (c.dataset.search || c.textContent || '').toLowerCase();
+              ok = hay.indexOf(kw) >= 0;
+            }
+            c.hidden = !ok;
+            if (ok) { shown++; secVisible++; }
+          });
+          /* 知识点小标题按其后续卡片可见性同步显示/隐藏 */
+          var grid = sec.querySelector('.card-grid');
+          if (grid) {
+            var children = [].slice.call(grid.children);
+            for (var i = 0; i < children.length; i++) {
+              if (!children[i].classList.contains('kp-grp-head')) continue;
+              var hasVis = false;
+              for (var j = i + 1; j < children.length && !children[j].classList.contains('kp-grp-head'); j++) {
+                if (!children[j].hidden) { hasVis = true; break; }
+              }
+              children[i].hidden = !hasVis;
+            }
+          }
+          sec.hidden = secVisible === 0;
+        });
+        if (countEl) countEl.textContent = shown + ' / ' + cards.length + ' 题';
+      }
+
+      chips.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          mode = btn.dataset.f || 'all';
+          chips.forEach(function (b) {
+            var on = b === btn;
+            b.classList.toggle('on', on);
+            b.setAttribute('aria-pressed', String(on));
+          });
+          applyFilter();
+        });
+      });
+      if (qInput) qInput.addEventListener('input', applyFilter);
+      window.addEventListener('quiz:reset', applyFilter);
+      applyFilter();
+    }
   })();
 })();

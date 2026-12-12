@@ -619,3 +619,19 @@ body.show-ans .q-ana { display: block; }
   .sl-bar-lab { flex-basis: 88px; }
   .sl-insight li { font-size: 14px; }
 }
+
+/* ---------- 政治板块内嵌一页纸手册（yiyeye / kp347 / jieti / panduan）吸顶与宽幅对齐 ---------- */
+html[data-view="pol"] body.op-page .sitebar { max-width: none; }
+html[data-view="pol"] body.op-page .op-side { top: calc(var(--sb-h, 48px) + var(--pbar-h, 98px) + 12px); }
+html[data-view="pol"] body.op-page .op-side-in { max-height: calc(100vh - var(--sb-h, 48px) - var(--pbar-h, 98px) - 26px); }
+html[data-view="pol"] body.op-page .sec-banner,
+html[data-view="pol"] body.op-page .sub-banner,
+html[data-view="pol"] body.op-page .kcard,
+html[data-view="pol"] body.op-page .op-toc,
+html[data-view="pol"] body.op-page .kp-grp-head {
+  scroll-margin-top: calc(var(--sb-h, 48px) + var(--pbar-h, 98px) + 14px);
+}
+@media (max-width: 1180px) {
+  html[data-view="pol"] .pmod { padding-inline: 10px; font-size: 12.5px; }
+  html[data-view="pol"] .pmod--tool { padding-inline: 7px; }
+}

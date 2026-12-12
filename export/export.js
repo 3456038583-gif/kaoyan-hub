@@ -278,6 +278,7 @@
       n += countKeys(keys['kaoyan-jieti-tfcard.v1']);
       n += countKeys(keys['kaoyan-jieti-ans.v1']);
       n += countKeys(keys['kaoyan-jieti-ans.v1:tf']);
+      n += countKeys(keys['kaoyan-jieti-ans.v1:kp347']);
       n += countKeys(keys['kaoyan.essay.blank.v1']);
       return n;
     }
@@ -624,13 +625,14 @@
           p ? p.length : '', '', '', p ? '作答 ' + p : '']);
       });
     }
-    ['kaoyan-jieti-ans.v1', 'kaoyan-jieti-ans.v1:tf'].forEach(function (key) {
+    ['kaoyan-jieti-ans.v1', 'kaoyan-jieti-ans.v1:tf', 'kaoyan-jieti-ans.v1:kp347'].forEach(function (key) {
       var store = keys[key];
       if (!isObj(store)) return;
+      var label = key.slice(-3) === ':tf' ? '判断题' : (key.slice(-6) === ':kp347' ? '知识点习题347' : '解题手册');
       Object.keys(store).sort().forEach(function (no) {
         var r = store[no];
         if (!isObj(r)) return;
-        rows.push(['知识库', key.slice(-3) === ':tf' ? '判断题' : '解题手册',
+        rows.push(['知识库', label,
           '第 ' + no + ' 题', '', '', '', '', '', '', '', r.ok ? '答对' : '答错']);
       });
     });

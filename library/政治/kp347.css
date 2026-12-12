@@ -1,0 +1,433 @@
+/* 27 考研政治一页纸 · 知识点题目习题册（347 题）增量样式（基于 sheet.css，兼容 6 套主题） */
+
+.kp347-page .khead {
+  gap: 6px 8px;
+}
+.kp347-page .kno {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--ci, #3f7d6b);
+}
+.kp347-page .kmeta-right {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.kp347-page .ksrc {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #55645f;
+}
+.kp347-page .kmock {
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--ci, #3f7d6b) 35%, transparent);
+  color: var(--ci, #3f7d6b);
+  background: rgba(255, 255, 255, .65);
+}
+.kp347-page .kts {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ci, #3f7d6b);
+  opacity: .9;
+}
+
+/* 知识点分组小标题条（还原原书左侧竖条 + 知识点 NNN 样式，点击可直达知识点手册） */
+.kp-grp-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0 2px;
+  padding: 5px 10px 5px 11px;
+  border-left: 3.5px solid var(--ci, #3f7d6b);
+  background: color-mix(in srgb, var(--cs, #e9f2ee) 55%, transparent);
+  border-radius: 0 7px 7px 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ci, #3f7d6b);
+  scroll-margin-top: 68px;
+}
+.kp-grp-head[hidden] { display: none; }
+.kp-grp-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.kp-grp-see {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  padding: 1px 7px;
+  text-decoration: none;
+}
+.kp-grp-see:hover { color: var(--accent); border-color: var(--accent); }
+.kp-grp-jump {
+  color: var(--ci, #3f7d6b);
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+  opacity: .85;
+}
+.kp-grp-jump:hover { opacity: 1; }
+
+/* 题干排版 */
+.kp347-page .qstem {
+  margin: 0 0 10px;
+  font-family: var(--sans);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.78;
+  color: #1c2421;
+}
+.kp347-page .opts .opt {
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+.kp347-page .opts .opt .ok {
+  color: var(--ci, #3f7d6b);
+  font-size: 14px;
+}
+
+/* 双版本解析（先显示原书配套解析，再显示补充精解） */
+.qexp-blk {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #d4ded6;
+}
+.qexp-blk--ai {
+  margin-top: 12px;
+  padding: 10px 12px 11px;
+  border-top: 0;
+  border-radius: 8px;
+  background: rgba(63, 125, 107, .06);
+  border: 1px solid rgba(63, 125, 107, .18);
+}
+.qexp-blk .qexp-h {
+  margin: 0 0 6px;
+  padding-top: 0;
+  border-top: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  letter-spacing: .04em;
+}
+.qexp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.qexp-badge.orig {
+  background: #e6eee9;
+  color: #2c5e4f;
+  border: 1px solid #c3d8cd;
+}
+.qexp-badge.ai {
+  background: #3f7d6b;
+  color: #fff;
+}
+.qexp-hat {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #fdf2e6;
+  color: #a8683a;
+  border: 1px solid #e6cdb5;
+}
+.qexp-empty {
+  color: #707d76;
+  font-size: 13.5px;
+  font-style: normal;
+  margin: 0;
+}
+.qexp p {
+  margin: 0 0 5px;
+  font-size: 14.5px;
+  line-height: 1.78;
+}
+.qexp p:last-child { margin-bottom: 0; }
+.qexp-ai p { color: #24302a; }
+
+/* 筛选与检索工具条 */
+.kp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.kp-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.kp-chip {
+  appearance: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .14s;
+}
+.kp-chip:hover { color: var(--ink); border-color: var(--accent); }
+.kp-chip.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink, #fff);
+  font-weight: 600;
+}
+.kp-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 210px;
+  max-width: 300px;
+  margin-left: auto;
+}
+.kp-search {
+  width: 100%;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13.5px;
+}
+.kp-search:focus { outline: none; border-color: var(--accent); }
+.kp-count {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.qcard[hidden], .op-sec[hidden] { display: none; }
+
+/* 章节目录卡片列表（仿原书 P01 目录） */
+.kp-toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 980px) { .kp-toc-grid { grid-template-columns: 1fr; } }
+.kp-toc-subj {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px 14px;
+}
+.kp-toc-subj h4 {
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--line);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+}
+.kp-toc-subj h4 small { font-family: var(--mono); font-weight: 500; color: var(--muted); }
+.kp-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kp-toc-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 3px 5px;
+  border-radius: 5px;
+  font-size: 13.5px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.kp-toc-list a:hover { background: var(--surface); color: var(--accent); }
+.kp-toc-list .cn {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ci, var(--accent));
+}
+.kp-toc-list .ct { font-weight: 600; }
+.kp-toc-list .cm {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* 暗色主题与毛玻璃主题适配（保证全部 6 套主题清晰高对比） */
+:root[data-theme="dark"] .kp347-page .kcard,
+:root[data-style="dark"] .kp347-page .kcard,
+:root[data-style="glass-dark"] .kp347-page .kcard {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--ci, #74c0b8) 38%, var(--line));
+}
+:root[data-theme="dark"] .kp347-page .khead,
+:root[data-style="dark"] .kp347-page .khead,
+:root[data-style="glass-dark"] .kp347-page .khead {
+  background: color-mix(in srgb, var(--ci, #74c0b8) 16%, var(--surface));
+}
+:root[data-theme="dark"] .kp347-page .sec-banner,
+:root[data-style="dark"] .kp347-page .sec-banner,
+:root[data-style="glass-dark"] .kp347-page .sec-banner {
+  background: color-mix(in srgb, var(--si, #74c0b8) 20%, var(--surface));
+  color: var(--ink);
+}
+:root[data-theme="dark"] .kp347-page .kno,
+:root[data-theme="dark"] .kp347-page .kts,
+:root[data-theme="dark"] .kp347-page .kmock,
+:root[data-theme="dark"] .kp347-page .kp-grp-head,
+:root[data-theme="dark"] .kp347-page .kp-grp-jump,
+:root[data-style="dark"] .kp347-page .kno,
+:root[data-style="dark"] .kp347-page .kts,
+:root[data-style="dark"] .kp347-page .kmock,
+:root[data-style="dark"] .kp347-page .kp-grp-head,
+:root[data-style="dark"] .kp347-page .kp-grp-jump,
+:root[data-style="glass-dark"] .kp347-page .kno,
+:root[data-style="glass-dark"] .kp347-page .kts,
+:root[data-style="glass-dark"] .kp347-page .kmock,
+:root[data-style="glass-dark"] .kp347-page .kp-grp-head,
+:root[data-style="glass-dark"] .kp347-page .kp-grp-jump {
+  color: color-mix(in srgb, var(--ci, #74c0b8) 55%, #ffffff);
+}
+:root[data-theme="dark"] .kp347-page .kp-grp-head,
+:root[data-style="dark"] .kp347-page .kp-grp-head,
+:root[data-style="glass-dark"] .kp347-page .kp-grp-head {
+  background: color-mix(in srgb, var(--ci, #74c0b8) 14%, var(--surface));
+}
+:root[data-theme="dark"] .kp347-page .kmock,
+:root[data-style="dark"] .kp347-page .kmock,
+:root[data-style="glass-dark"] .kp347-page .kmock {
+  background: rgba(255, 255, 255, .06);
+}
+:root[data-theme="dark"] .kp347-page .ksrc,
+:root[data-style="dark"] .kp347-page .ksrc,
+:root[data-style="glass-dark"] .kp347-page .ksrc { color: var(--muted); }
+:root[data-theme="dark"] .kp347-page .qstem,
+:root[data-style="dark"] .kp347-page .qstem,
+:root[data-style="glass-dark"] .kp347-page .qstem { color: var(--ink); }
+:root[data-theme="dark"] .kp347-page .opts .opt,
+:root[data-style="dark"] .kp347-page .opts .opt,
+:root[data-style="glass-dark"] .kp347-page .opts .opt {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .kp347-page .opts .opt .ok,
+:root[data-style="dark"] .kp347-page .opts .opt .ok,
+:root[data-style="glass-dark"] .kp347-page .opts .opt .ok {
+  color: color-mix(in srgb, var(--ci, #74c0b8) 60%, #ffffff);
+}
+:root[data-theme="dark"] .kp347-page .opts .opt.sel,
+:root[data-style="dark"] .kp347-page .opts .opt.sel,
+:root[data-style="glass-dark"] .kp347-page .opts .opt.sel {
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+  border-color: var(--accent);
+  box-shadow: none;
+}
+:root[data-theme="dark"] .kp347-page .opts .opt.sel .ov,
+:root[data-style="dark"] .kp347-page .opts .opt.sel .ov,
+:root[data-style="glass-dark"] .kp347-page .opts .opt.sel .ov { color: var(--ink); }
+:root[data-theme="dark"] .kp347-page .opts .opt.tru,
+:root[data-style="dark"] .kp347-page .opts .opt.tru,
+:root[data-style="glass-dark"] .kp347-page .opts .opt.tru {
+  background: rgba(68, 168, 114, .18);
+  border-color: #54b982;
+}
+:root[data-theme="dark"] .kp347-page .opts .opt.err,
+:root[data-style="dark"] .kp347-page .opts .opt.err,
+:root[data-style="glass-dark"] .kp347-page .opts .opt.err {
+  background: rgba(217, 102, 88, .18);
+  border-color: #e07a6d;
+}
+:root[data-theme="dark"] .kp347-page .opts .opt.miss,
+:root[data-style="dark"] .kp347-page .opts .opt.miss,
+:root[data-style="glass-dark"] .kp347-page .opts .opt.miss {
+  background: rgba(68, 168, 114, .10);
+  border-color: #54b982;
+}
+:root[data-theme="dark"] .kp347-page .qres,
+:root[data-style="dark"] .kp347-page .qres,
+:root[data-style="glass-dark"] .kp347-page .qres {
+  background: var(--paper);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .kp347-page .qexp,
+:root[data-theme="dark"] .kp347-page .qexp-ai p,
+:root[data-style="dark"] .kp347-page .qexp,
+:root[data-style="dark"] .kp347-page .qexp-ai p,
+:root[data-style="glass-dark"] .kp347-page .qexp,
+:root[data-style="glass-dark"] .kp347-page .qexp-ai p { color: var(--ink); }
+:root[data-theme="dark"] .kp347-page .qexp-blk,
+:root[data-style="dark"] .kp347-page .qexp-blk,
+:root[data-style="glass-dark"] .kp347-page .qexp-blk { border-top-color: var(--line); }
+:root[data-theme="dark"] .kp347-page .qexp-blk--ai,
+:root[data-style="dark"] .kp347-page .qexp-blk--ai,
+:root[data-style="glass-dark"] .kp347-page .qexp-blk--ai {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
+}
+:root[data-theme="dark"] .kp347-page .qexp-badge.orig,
+:root[data-style="dark"] .kp347-page .qexp-badge.orig,
+:root[data-style="glass-dark"] .kp347-page .qexp-badge.orig {
+  background: var(--surface);
+  color: var(--muted);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .kp347-page .qexp-badge.ai,
+:root[data-style="dark"] .kp347-page .qexp-badge.ai,
+:root[data-style="glass-dark"] .kp347-page .qexp-badge.ai {
+  background: var(--accent);
+  color: var(--accent-ink, #0b1319);
+}
+:root[data-theme="dark"] .kp347-page .qexp-hat,
+:root[data-style="dark"] .kp347-page .qexp-hat,
+:root[data-style="glass-dark"] .kp347-page .qexp-hat {
+  background: rgba(239, 176, 92, .14);
+  color: #efb05c;
+  border-color: rgba(239, 176, 92, .35);
+}
+:root[data-style="eink"] .kp347-page .qexp-blk--ai {
+  background: #f5f5f5;
+  border-color: #999;
+}
+:root[data-style="eink"] .kp347-page .qexp-badge.ai {
+  background: #111;
+  color: #fff;
+}
