@@ -292,6 +292,26 @@
       applyFilter();
     }
 
+    /* 知识点折叠条：默认折叠，首次展开时从 <template id="kp-tpl-kNNN"> 按需填充知识点原文 */
+    var kpHeads = [].slice.call(document.querySelectorAll('details.kp-grp-head[data-kpid]'));
+    if (kpHeads.length) {
+      kpHeads.forEach(function (det) {
+        det.addEventListener('toggle', function () {
+          if (!det.open) return;
+          var body = det.querySelector('.kp-note-body');
+          if (!body || body.dataset.loaded === '1') return;
+          var tpl = document.getElementById('kp-tpl-' + det.dataset.kpid);
+          if (tpl && tpl.content) {
+            body.appendChild(tpl.content.cloneNode(true));
+            body.dataset.loaded = '1';
+          }
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('summary.kp-grp-sum a')) e.stopPropagation();
+      });
+    }
+
     /* B 站时间戳弹窗播放器：支持手机/平板直接站内播放或一键唤起 B 站 App（start_progress 毫秒级空降） */
     if (document.querySelector('.kts-link[data-bvid]')) {
       var isTouchDev = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent || '') ||
