@@ -125,10 +125,11 @@
         var right = done && same(sel.join(''), ans);
         q.classList.toggle('done-ok', right);
         q.classList.toggle('done-no', done && !right);
+        var minNeed = multi ? 2 : 1;
         if (sub) {
           sub.hidden = done;
-          sub.textContent = '提交';
-          sub.disabled = !sel.length;
+          sub.textContent = (multi && sel.length === 1) ? '多选至少选 2 项' : '提交';
+          sub.disabled = sel.length < minNeed;
         }
         if (redo) redo.hidden = !done;
       }
@@ -187,7 +188,10 @@
           paint();
         });
       });
-      if (sub) sub.addEventListener('click', function () { if (!done && sel.length) commit(); });
+      if (sub) sub.addEventListener('click', function () {
+        var minNeed = multi ? 2 : 1;
+        if (!done && sel.length >= minNeed) commit();
+      });
       if (redo) redo.addEventListener('click', function () {
         sel = [];
         done = false;

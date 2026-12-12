@@ -370,6 +370,9 @@
 
   function paint() {
     const allRevealed = document.body.classList.contains('show-ans');
+    const minPick = (n) => (qMeta[n] && qMeta[n].kind === 'multi' ? 2 : 1);
+    const canSubmit = (n) => (picks[n] || '').length >= minPick(n);
+
     $$('.q').forEach((el) => {
       const n = el.dataset.n;
       const m = qMeta[n];
@@ -378,6 +381,8 @@
       const revealed = allRevealed || el.classList.contains('revealed') || sub;
       syncAnsText(el);
       const pick = picks[n] || '';
+      const needMore = m.kind === 'multi' && pick.length > 0 && pick.length < 2;
+      const readySub = canSubmit(n);
       $$('.opt', el).forEach((o) => {
         const k = o.dataset.k;
         const mine = pick.indexOf(k) >= 0;
@@ -390,7 +395,11 @@
       el.classList.toggle('has-pick', !!pick);
       el.classList.toggle('submitted', sub);
       const sb = $('.q-submit', el);
-      if (sb) { sb.hidden = sub || !pick; sb.disabled = !pick || sub; }
+      if (sb) {
+        sb.hidden = sub || !pick;
+        sb.disabled = !readySub || sub;
+        sb.textContent = needMore ? '多选至少选 2 项' : '提交';
+      }
       const rb = $('.q-redo', el);
       if (rb) rb.hidden = !sub;
       const vd = $('.q-verdict', el);
@@ -398,7 +407,7 @@
         vd.className = 'q-verdict' + (sub ? (pick === m.answer ? ' ok' : ' bad') : '');
         vd.textContent = sub
           ? (pick === m.answer ? `回答正确 +${m.per} 分` : `回答错误 · 正确答案 ${m.answer}`)
-          : (pick ? '已选，点「提交」判分' : '');
+          : (needMore ? '多选题，至少选 2 项后才能提交' : (pick ? '已选，点「提交」判分' : ''));
       }
     });
     /* 各部分的「提交本部分」状态（已全部提交时支持一键重做本部分） */
@@ -407,7 +416,7 @@
       const qs = objQ.filter((q) => qMeta[q.n].sec === sec);
       if (!qs.length) { b.hidden = true; return; }
       const sub = qs.filter((q) => submitted[q.n]).length;
-      const ready = qs.filter((q) => picks[q.n] && !submitted[q.n]).length;
+      const ready = qs.filter((q) => canSubmit(q.n) && !submitted[q.n]).length;
       const all = sub === qs.length;
       const got = qs.reduce((a, q) => a + (submitted[q.n] && picks[q.n] === qMeta[q.n].answer ? qMeta[q.n].per : 0), 0);
       const full = qs.reduce((a, q) => a + qMeta[q.n].per, 0);
@@ -516,7 +525,8 @@
     const subBtn = e.target.closest('.q-submit');
     if (subBtn) {
       const n = subBtn.dataset.n;
-      if (!picks[n]) return;
+      const minNeed = qMeta[n] && qMeta[n].kind === 'multi' ? 2 : 1;
+      if ((picks[n] || '').length < minNeed) return;
       submitted[n] = 1;
       save();
       paint();
@@ -540,7 +550,10 @@
         if (!confirm('重做本部分？这一部分已选的答案会清空。')) return;
         qs.forEach((q) => { delete submitted[q.n]; delete picks[q.n]; });
       } else {
-        qs.forEach((q) => { if (picks[q.n]) submitted[q.n] = 1; });
+        qs.forEach((q) => {
+          const minNeed = qMeta[q.n] && qMeta[q.n].kind === 'multi' ? 2 : 1;
+          if ((picks[q.n] || '').length >= minNeed) submitted[q.n] = 1;
+        });
       }
       save();
       paint();

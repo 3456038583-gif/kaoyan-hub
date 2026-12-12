@@ -258,6 +258,8 @@
       </button>`;
     }).join('');
 
+    const needMore = multi && pick.length > 0 && pick.length < 2;
+    const canSub = pick.length >= (multi ? 2 : 1);
     let verdict = '';
     if (sub) {
       verdict = isOk
@@ -265,6 +267,8 @@
         : `<span class="q-verdict bad">✗ 正确答案 <b>${esc(ans)}</b></span>`;
     } else if (state.suppRevealAll) {
       verdict = `<span class="q-verdict">参考答案 <b>${esc(ans)}</b>（预览模式，未计入作答）</span>`;
+    } else if (needMore) {
+      verdict = '<span class="q-verdict">多选题，至少选 2 项后才能提交</span>';
     }
 
     return `<div class="q${multi ? ' q-multi' : ''}${pick ? ' has-pick' : ''}${rev ? ' revealed' : ''}${sub ? (isOk ? ' ok submitted' : ' bad submitted') : ''}" data-n="${q.n}" id="sq-${q.n}">
@@ -277,7 +281,7 @@
       <div class="opts">${opts}</div>
       ${rev && q.ana ? `<div class="q-ana" style="display:block"><b>简析</b>${esc(q.ana)}</div>` : ''}
       <div class="q-foot">
-        <button class="q-submit" type="button" data-sub="${q.n}" ${!pick || sub ? 'disabled' : ''}>${sub ? '已提交' : '提交'}</button>
+        <button class="q-submit" type="button" data-sub="${q.n}" ${!canSub || sub ? 'disabled' : ''}>${sub ? '已提交' : (needMore ? '多选至少选 2 项' : '提交')}</button>
         <button class="q-redo" type="button" data-redo="${q.n}" ${sub ? '' : 'hidden'}>重做</button>
         ${verdict}
       </div>
@@ -424,7 +428,9 @@
     const subBtn = e.target.closest('[data-sub]');
     if (subBtn && !subBtn.disabled) {
       const n = Number(subBtn.dataset.sub);
-      if (suppStore.picks[n]) {
+      const q = (supp.questions || []).find((x) => x.n === n);
+      const minNeed = q && q.kind === 'multi' ? 2 : 1;
+      if ((suppStore.picks[n] || '').length >= minNeed) {
         suppStore.submitted[n] = 1;
         saveSupp();
         renderSupp();
@@ -443,7 +449,8 @@
 
     if (e.target.closest('#xmSuppSubAll')) {
       (supp.questions || []).forEach((q) => {
-        if (suppStore.picks[q.n]) suppStore.submitted[q.n] = 1;
+        const minNeed = q.kind === 'multi' ? 2 : 1;
+        if ((suppStore.picks[q.n] || '').length >= minNeed) suppStore.submitted[q.n] = 1;
       });
       saveSupp();
       renderSupp();
