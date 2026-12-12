@@ -294,6 +294,8 @@
 
     /* B 站时间戳弹窗播放器：支持手机/平板直接站内播放或一键唤起 B 站 App（start_progress 毫秒级空降） */
     if (document.querySelector('.kts-link[data-bvid]')) {
+      var isTouchDev = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent || '') ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       var sheet = document.createElement('div');
       sheet.className = 'bili-sheet';
       sheet.hidden = true;
@@ -304,20 +306,42 @@
         '<div class="bili-bar">' +
         '<span class="bili-title" id="biliTitle"></span>' +
         '<a class="bili-btn bili-btn--app" id="biliAppBtn" href="#">唤起 B 站 App</a>' +
+        '<button type="button" class="bili-btn" id="biliModeBtn">切换播放器</button>' +
         '<a class="bili-btn" id="biliWebBtn" href="#" target="_blank" rel="noopener noreferrer">B 站网页打开 ↗</a>' +
         '<button type="button" class="bili-close" id="biliClose" aria-label="关闭">×</button>' +
         '</div>' +
-        '<div class="bili-frame-wrap"><iframe id="biliFrame" allowfullscreen="true" allow="autoplay; fullscreen" referrerpolicy="no-referrer"></iframe></div>' +
+        '<div class="bili-frame-wrap"><iframe id="biliFrame" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
         '<p class="bili-foot" id="biliFoot"></p>' +
         '</div>';
       document.body.appendChild(sheet);
 
       var bTitle = document.getElementById('biliTitle');
       var bApp = document.getElementById('biliAppBtn');
+      var bMode = document.getElementById('biliModeBtn');
       var bWeb = document.getElementById('biliWebBtn');
       var bFrame = document.getElementById('biliFrame');
       var bFoot = document.getElementById('biliFoot');
       var bClose = document.getElementById('biliClose');
+      var curMeta = null;
+      var useMobilePlayer = isTouchDev;
+
+      function buildEmbedUrl(m, mobileMode) {
+        var base = 'bvid=' + encodeURIComponent(m.bvid) +
+          (m.aid ? '&aid=' + encodeURIComponent(m.aid) : '') +
+          (m.cid ? '&cid=' + encodeURIComponent(m.cid) : '') +
+          '&p=1&page=1&t=' + m.sec + '&danmaku=0&high_quality=1';
+        if (mobileMode) {
+          /* html5mobileplayer.html 用 GetUrlValue('autoplay') ? true : false，不传 autoplay 才是不自动播放；且走直连 MP4，无白名单拦截 */
+          return 'https://www.bilibili.com/blackboard/html5mobileplayer.html?' + base;
+        }
+        return 'https://player.bilibili.com/player.html?isOutside=true&' + base + '&autoplay=0';
+      }
+
+      function applyFrame() {
+        if (!curMeta) return;
+        bFrame.src = buildEmbedUrl(curMeta, useMobilePlayer);
+        bMode.textContent = useMobilePlayer ? '切 PC 播放器' : '切移动播放器';
+      }
 
       function closeBili() {
         sheet.hidden = true;
@@ -326,24 +350,30 @@
       }
 
       function openBili(link) {
-        var bvid = link.dataset.bvid || '';
-        var aid = link.dataset.aid || '';
-        var cid = link.dataset.cid || '';
         var sec = Number(link.dataset.sec || 0);
-        var ms = sec * 1000;
-        var ts = link.dataset.ts || '';
-        var qno = link.dataset.qno || '';
-        bTitle.textContent = '习题 ' + qno + ' 视频精讲 · ▶ ' + ts;
-        bApp.href = 'bilibili://video/' + bvid + '?page=1&start_progress=' + ms + '&t=' + sec;
-        bWeb.href = 'https://www.bilibili.com/video/' + bvid + '/?t=' + sec + '&start_progress=' + ms;
-        bFoot.textContent = '手机 / 平板提示：点「唤起 B 站 App」可精确空降至 ' + ts + '（毫秒定位）；若暂不切 App，可直接点上方播放器站内观看。';
-        bFrame.src = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(bvid) +
-          (aid ? '&aid=' + encodeURIComponent(aid) : '') +
-          (cid ? '&cid=' + encodeURIComponent(cid) : '') +
-          '&page=1&t=' + sec + '&danmaku=0&high_quality=1';
+        curMeta = {
+          bvid: link.dataset.bvid || '',
+          aid: link.dataset.aid || '',
+          cid: link.dataset.cid || '',
+          sec: sec,
+          ms: sec * 1000,
+          ts: link.dataset.ts || '',
+          qno: link.dataset.qno || ''
+        };
+        bTitle.textContent = '习题 ' + curMeta.qno + ' 视频精讲 · ▶ ' + curMeta.ts;
+        bApp.href = 'bilibili://video/' + curMeta.bvid + '?page=1&start_progress=' + curMeta.ms + '&t=' + curMeta.sec;
+        bWeb.href = 'https://www.bilibili.com/video/' + curMeta.bvid + '/?t=' + curMeta.sec + '&start_progress=' + curMeta.ms;
+        bFoot.textContent = '提示：已自动适配' + (isTouchDev ? '手机 / 平板 H5 播放器' : '桌面播放器') +
+          '；如遇卡顿或未自动定位，可点「唤起 B 站 App」空降至 ' + curMeta.ts + '，或点「切换播放器」换线。';
+        applyFrame();
         sheet.hidden = false;
         document.body.style.overflow = 'hidden';
       }
+
+      bMode.addEventListener('click', function () {
+        useMobilePlayer = !useMobilePlayer;
+        applyFrame();
+      });
 
       document.addEventListener('click', function (e) {
         var link = e.target.closest('.kts-link[data-bvid]');

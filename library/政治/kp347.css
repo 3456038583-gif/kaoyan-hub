@@ -515,6 +515,7 @@
   font-family: var(--sans);
   font-size: 12.5px;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   transition: border-color .14s, color .14s, background-color .14s;
@@ -562,6 +563,7 @@
 }
 @media (max-width: 640px) {
   .bili-sheet { padding: 8px; }
-  .bili-title { flex-basis: 100%; order: -1; }
-  .bili-btn { flex: 1 1 0; justify-content: center; }
+  .bili-title { flex: 1 1 calc(100% - 42px); order: -2; }
+  .bili-close { order: -1; }
+  .bili-btn { flex: 1 1 auto; justify-content: center; padding: 0 9px; font-size: 12px; }
 }
