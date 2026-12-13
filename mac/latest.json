@@ -1,14 +1,19 @@
 {
-  "version": "1.0.9",
-  "build": 10,
-  "date": "2026-12-09",
-  "file": "KaoyanHub-1.0.9-arm64.dmg",
-  "size": 204772344,
+  "version": "1.0.10",
+  "build": 11,
+  "date": "2026-12-13",
+  "file": "KaoyanHub-1.0.10-arm64.dmg",
+  "size": 205134134,
   "minMacOS": "11.0",
   "arch": "arm64",
-  "url": "https://github.com/3456038583-gif/kaoyan-hub/releases/download/v1.0.9/KaoyanHub-1.0.9-arm64.dmg",
-  "page": "https://github.com/3456038583-gif/kaoyan-hub/releases/tag/v1.0.9",
+  "url": "https://github.com/3456038583-gif/kaoyan-hub/releases/download/v1.0.10/KaoyanHub-1.0.10-arm64.dmg",
+  "page": "https://github.com/3456038583-gif/kaoyan-hub/releases/tag/v1.0.10",
   "notes": [
+    {
+      "version": "1.0.10",
+      "date": "2026-12-13",
+      "note": "政治板块新增一页纸知识点习题册（347 题双版本精解、内嵌知识点原文与 B 站精确秒级空降讲解）、2027 肖四大牙大题带背（按题型含原题）、2027 抄材料讲义，并将一页纸手册并入政治专区；解题方法手册 133 题新增逐项补充精解，三本手册支持阅读位置自动记忆与恢复，多选题需至少选两项提交；英语一写作中心补全 2006–2026 全部 21 年大作文模板高亮并按 P1/P2/P3 重构段落库"
+    },
     {
       "version": "1.0.9",
       "date": "2026-12-09",
@@ -43,11 +48,6 @@
       "version": "1.0.3",
       "date": "2026-11-26",
       "note": "政治板块：肖八模拟与政治真题并列为左侧标签，进入肖八后年份行改为卷一…卷八；App 内置服务支持无扩展名地址"
-    },
-    {
-      "version": "1.0.2",
-      "date": "2026-11-25",
-      "note": "数据备份与 macOS 版合并为「备份与桌面版」"
     }
   ]
 }
