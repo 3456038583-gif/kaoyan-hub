@@ -17,9 +17,28 @@
     try { localStorage.setItem(KEY, JSON.stringify({ picks, submittedSec, t: Date.now() })); } catch (e) {}
   };
 
-  /* 记住上次打开的卷子：从数学/政治等板块切回来时直接回到这套卷 */
+  /* 记住上次打开的卷子：访问裸入口 /exam/ 时自动跳回上次那套卷；英一/英二各自记住上次年份 */
+  const EXAM_POS_KEY = 'kaoyanExam.position.v1';
+  const EXAM_SUBJ_POS_KEY = 'kaoyanExam.lastBySubj.v1';
+  const EXAM_SCROLL_KEY = 'kaoyanExam.scrollPos.v1';
   try {
-    localStorage.setItem('kaoyanExam.position.v1', JSON.stringify({ id: P.id, t: Date.now() }));
+    const isBareEntry = (location.pathname === '/exam/' || location.pathname === '/exam/index.html') && !location.hash;
+    if (isBareEntry) {
+      const prev = JSON.parse(localStorage.getItem(EXAM_POS_KEY) || 'null');
+      if (prev && typeof prev.id === 'string' && /^\d{4}-y[12]$/.test(prev.id) && prev.id !== P.id) {
+        location.replace('/exam/' + prev.id);
+        return;
+      }
+    }
+    localStorage.setItem(EXAM_POS_KEY, JSON.stringify({ id: P.id, t: Date.now() }));
+    const subjMap = JSON.parse(localStorage.getItem(EXAM_SUBJ_POS_KEY) || '{}') || {};
+    const curSubj = /y2$/i.test(P.id) ? 'y2' : 'y1';
+    subjMap[curSubj] = P.id;
+    localStorage.setItem(EXAM_SUBJ_POS_KEY, JSON.stringify(subjMap));
+    const aY1 = document.querySelector('.pmodgroup a.pmod[href^="/exam/"][href$="-y1"]');
+    const aY2 = document.querySelector('.pmodgroup a.pmod[href^="/exam/"][href$="-y2"]');
+    if (aY1 && curSubj !== 'y1' && subjMap.y1 && /^\d{4}-y1$/.test(subjMap.y1)) aY1.setAttribute('href', '/exam/' + subjMap.y1);
+    if (aY2 && curSubj !== 'y2' && subjMap.y2 && /^\d{4}-y2$/.test(subjMap.y2)) aY2.setAttribute('href', '/exam/' + subjMap.y2);
   } catch (e) { /* 禁用存储时仅本次会话有效 */ }
 
   const allQ = [];
@@ -919,6 +938,124 @@
     }
   })();
 
+  /* ---------- 卷内阅读位置记忆（每套卷独立记住上次做到/看到的题与段落） ---------- */
+  let restoringExamPos = false;
+  let examScrollTimer = 0;
+  function readExamScrollMap() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(EXAM_SCROLL_KEY) || 'null');
+      return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    } catch (e) { return {}; }
+  }
+  function examHeaderOffset() {
+    const cs = getComputedStyle(document.documentElement);
+    const sb = parseFloat(cs.getPropertyValue('--sb-h')) || 48;
+    const pb = parseFloat(cs.getPropertyValue('--pbar-h')) || 98;
+    return sb + pb + 54;
+  }
+  function findVisibleExamAnchor() {
+    const line = examHeaderOffset();
+    const qs = $$('.q[id]');
+    let qid = '';
+    for (const q of qs) {
+      const r = q.getBoundingClientRect();
+      if (r.height <= 0 || r.bottom <= line) continue;
+      if (r.top <= line + 160) { qid = q.id; break; }
+      qid = q.id;
+      break;
+    }
+    let sec = '';
+    for (const s of secEls) {
+      const r = s.getBoundingClientRect();
+      if (r.bottom <= line) continue;
+      sec = s.id;
+      break;
+    }
+    return { qid, sec };
+  }
+  function saveExamPos(explicitQid, explicitSec) {
+    if (restoringExamPos) return;
+    const y = Math.max(0, Math.round(window.scrollY || 0));
+    const map = readExamScrollMap();
+    const prev = map[P.id] || {};
+    const vis = (!explicitQid && !explicitSec && y >= 60) ? findVisibleExamAnchor() : { qid: '', sec: '' };
+    const qid = explicitQid || vis.qid || (y < 60 ? (prev.qid || '') : '');
+    let sec = explicitSec || vis.sec || (y < 60 ? (prev.sec || '') : '');
+    let sideY = prev.sideY || 0;
+    const qEl = qid ? document.getElementById(qid) : null;
+    if (qEl) {
+      const secEl = qEl.closest('.sec[id]');
+      if (secEl) sec = secEl.id;
+      const side = qEl.closest('.side');
+      if (side) sideY = Math.max(0, Math.round(side.scrollTop || 0));
+    }
+    if (!qid && !sec && y < 40) return;
+    map[P.id] = { qid, sec, y, sideY, at: Date.now() };
+    const keys = Object.keys(map);
+    if (keys.length > 60) {
+      keys.sort((a, b) => ((map[b] && map[b].at) || 0) - ((map[a] && map[a].at) || 0));
+      keys.slice(60).forEach((k) => { delete map[k]; });
+    }
+    try { localStorage.setItem(EXAM_SCROLL_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function restoreExamPos() {
+    if (location.hash) return;
+    const rec = readExamScrollMap()[P.id];
+    if (!rec || (!rec.qid && !rec.sec && !(rec.y > 40))) return;
+    restoringExamPos = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const qEl = rec.qid ? document.getElementById(rec.qid) : null;
+      if (qEl) {
+        const side = qEl.closest('.side');
+        const secEl = qEl.closest('.sec[id]');
+        if (side && secEl) {
+          secEl.scrollIntoView({ block: 'start', behavior: 'auto' });
+          side.scrollTo({ top: Math.max(0, qEl.offsetTop - 16), behavior: 'auto' });
+        } else {
+          qEl.scrollIntoView({ block: 'center', behavior: 'auto' });
+        }
+        qEl.classList.add('focus');
+        setTimeout(() => qEl.classList.remove('focus'), 1800);
+      } else if (rec.sec && document.getElementById(rec.sec)) {
+        document.getElementById(rec.sec).scrollIntoView({ block: 'start', behavior: 'auto' });
+      } else if (rec.y > 40) {
+        window.scrollTo({ top: rec.y, behavior: 'auto' });
+      }
+      setTimeout(() => { restoringExamPos = false; }, 450);
+    }));
+  }
+
+  document.addEventListener('click', (e) => {
+    const qCard = e.target.closest('.q[id]');
+    if (qCard) { saveExamPos(qCard.id, ''); return; }
+    const blankEl = e.target.closest('.blank[data-n]');
+    if (blankEl) { saveExamPos('q-' + blankEl.dataset.n, ''); return; }
+    const navA = e.target.closest('#secNav a[data-sec]');
+    if (navA) { saveExamPos('', 'sec-' + navA.dataset.sec); return; }
+    const secEl = e.target.closest('.sec[id]');
+    if (secEl && e.target.closest('button')) saveExamPos('', secEl.id);
+  }, true);
+
+  window.addEventListener('scroll', () => {
+    if (restoringExamPos) return;
+    clearTimeout(examScrollTimer);
+    examScrollTimer = setTimeout(() => { if (!restoringExamPos) saveExamPos(); }, 260);
+  }, { passive: true });
+
+  $$('.side').forEach((side) => {
+    side.addEventListener('scroll', () => {
+      if (restoringExamPos) return;
+      clearTimeout(examScrollTimer);
+      examScrollTimer = setTimeout(() => {
+        if (restoringExamPos) return;
+        const secEl = side.closest('.sec[id]');
+        const sideTop = side.getBoundingClientRect().top + 24;
+        const hit = $$('.q[id]', side).find((q) => q.getBoundingClientRect().bottom > sideTop);
+        saveExamPos(hit ? hit.id : '', secEl ? secEl.id : '');
+      }, 260);
+    }, { passive: true });
+  });
+
   /* ---------- 深链：#sec-text2 / #q-31 ---------- */
   function jumpToHash() {
     const h = decodeURIComponent(location.hash.slice(1));
@@ -926,6 +1063,7 @@
     const el = document.getElementById(h);
     if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
   }
-  jumpToHash();
+  if (location.hash) jumpToHash();
+  else restoreExamPos();
   window.addEventListener('hashchange', jumpToHash);
 })();

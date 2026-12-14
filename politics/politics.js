@@ -28,17 +28,42 @@
     try { localStorage.setItem(KEY, JSON.stringify({ picks, submitted, t: Date.now() })); } catch (e) {}
   };
 
-  /* 记住上次打开的真题年份（仅限真题，避免肖八/肖四 2027 覆盖真题年份） */
+  /* 记住上次打开的政治试卷（真题 / 肖八 / 肖四）：裸入口 /politics/ 自动跳回上次那套卷 */
   const isX8 = String(P.id).indexOf('xiao8-') === 0;
   const isX4 = String(P.id).indexOf('xiao4-') === 0;
+  const POL_POS_KEY = 'kaoyanPolitics.position.v1';
+  const POL_LAST_KEY = 'kaoyanPolitics.lastPaper.v1';
+  const POL_SCROLL_KEY = 'kaoyanPolitics.scrollPos.v1';
   try {
+    const isBareEntry = (location.pathname === '/politics/' || location.pathname === '/politics/index.html') && !location.hash;
+    if (isBareEntry) {
+      let targetId = '';
+      const lp = JSON.parse(localStorage.getItem(POL_LAST_KEY) || 'null');
+      if (lp && typeof lp.id === 'string' && /^(20\d{2}|xiao8-[1-8]|xiao4-[1-4])$/.test(lp.id)) {
+        targetId = lp.id;
+      } else {
+        const prev = JSON.parse(localStorage.getItem(POL_POS_KEY) || 'null');
+        if (prev && /^20\d{2}$/.test(String(prev.y || ''))) targetId = String(prev.y);
+      }
+      if (targetId && targetId !== String(P.id)) {
+        location.replace('/politics/' + targetId);
+        return;
+      }
+    }
+    localStorage.setItem(POL_LAST_KEY, JSON.stringify({ id: String(P.id), at: Date.now() }));
     if (!isX8 && !isX4 && /^\d{4}$/.test(String(P.id))) {
-      localStorage.setItem('kaoyanPolitics.position.v1', JSON.stringify({ y: Number(P.id) }));
+      localStorage.setItem(POL_POS_KEY, JSON.stringify({ y: Number(P.id) }));
     }
   } catch (e) { /* 禁用存储时仅本次会话有效 */ }
 
-  /* 肖八 / 肖四：记住上次做的那一套，左侧模拟入口下次直接回到那一套 */
+  /* 真题 / 肖八 / 肖四：记住各自上次做的那一套，子导航入口直接回到那一套 */
   try {
+    if (isX8 || isX4) {
+      const prevReal = JSON.parse(localStorage.getItem(POL_POS_KEY) || 'null');
+      const realYear = prevReal && /^20\d{2}$/.test(String(prevReal.y || '')) ? String(prevReal.y) : '2026';
+      const aReal = document.querySelector('.pmodgroup a.pmod[href="/politics/"]');
+      if (aReal) aReal.setAttribute('href', '/politics/' + realYear);
+    }
     const SX8 = 'kaoyanPolitics.xiao8.v1';
     if (isX8) {
       localStorage.setItem(SX8, String(P.id));
@@ -620,13 +645,89 @@
 
   paint();
 
+  /* ---------- 卷内阅读位置记忆（真题 / 肖八 / 肖四各自记住上次看到/做的题） ---------- */
+  let restoringPolPos = false;
+  let polScrollTimer = 0;
+  const polPaperKey = String(P.id);
+  function readPolScrollMap() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(POL_SCROLL_KEY) || 'null');
+      return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    } catch (e) { return {}; }
+  }
+  function polHeaderOffset() {
+    const cs = getComputedStyle(document.documentElement);
+    const sb = parseFloat(cs.getPropertyValue('--sb-h')) || 48;
+    const pb = parseFloat(cs.getPropertyValue('--pbar-h')) || 98;
+    return sb + pb + 54;
+  }
+  function findVisiblePolQid() {
+    const line = polHeaderOffset();
+    const qs = $$('.q[id]');
+    for (const q of qs) {
+      const r = q.getBoundingClientRect();
+      if (r.height <= 0 || r.bottom <= line) continue;
+      return q.id;
+    }
+    return qs.length ? qs[qs.length - 1].id : '';
+  }
+  function savePolPos(explicitQid, explicitSec) {
+    if (restoringPolPos) return;
+    const y = Math.max(0, Math.round(window.scrollY || 0));
+    const map = readPolScrollMap();
+    const prev = map[polPaperKey] || {};
+    const qid = explicitQid || (y >= 60 ? findVisiblePolQid() : (prev.qid || ''));
+    const sec = explicitSec || (prev.sec || '');
+    if (!qid && !sec && y < 40) return;
+    map[polPaperKey] = { qid, sec, y, at: Date.now() };
+    const keys = Object.keys(map);
+    if (keys.length > 60) {
+      keys.sort((a, b) => ((map[b] && map[b].at) || 0) - ((map[a] && map[a].at) || 0));
+      keys.slice(60).forEach((k) => { delete map[k]; });
+    }
+    try { localStorage.setItem(POL_SCROLL_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function restorePolPos() {
+    if (location.hash) return;
+    const rec = readPolScrollMap()[polPaperKey];
+    if (!rec || (!rec.qid && !rec.sec && !(rec.y > 40))) return;
+    restoringPolPos = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const qEl = rec.qid ? document.getElementById(rec.qid) : null;
+      if (qEl) {
+        qEl.scrollIntoView({ block: 'center', behavior: 'auto' });
+        qEl.classList.add('focus');
+        setTimeout(() => qEl.classList.remove('focus'), 1800);
+      } else if (rec.sec && document.getElementById(rec.sec)) {
+        document.getElementById(rec.sec).scrollIntoView({ block: 'start', behavior: 'auto' });
+      } else if (rec.y > 40) {
+        window.scrollTo({ top: rec.y, behavior: 'auto' });
+      }
+      setTimeout(() => { restoringPolPos = false; }, 450);
+    }));
+  }
+
+  document.addEventListener('click', (e) => {
+    const qCard = e.target.closest('.q[id]');
+    if (qCard) { savePolPos(qCard.id, ''); return; }
+    const navA = e.target.closest('#secNav a[data-sec]');
+    if (navA) { savePolPos('', 'sec-' + navA.dataset.sec); }
+  }, true);
+
+  window.addEventListener('scroll', () => {
+    if (restoringPolPos) return;
+    clearTimeout(polScrollTimer);
+    polScrollTimer = setTimeout(() => { if (!restoringPolPos) savePolPos(); }, 260);
+  }, { passive: true });
+
   function jumpToHash() {
     const h = decodeURIComponent(location.hash.slice(1));
     if (!h) return;
     const el = document.getElementById(h);
     if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
   }
-  jumpToHash();
+  if (location.hash) jumpToHash();
+  else restorePolPos();
   window.addEventListener('hashchange', jumpToHash);
 
   /* 手机和桌面能放的题号个数不一样，转屏或改窗口宽度时重画一下卡片 */

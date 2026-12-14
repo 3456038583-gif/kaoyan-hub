@@ -24,7 +24,7 @@
   }
 })();
 </script>
-<script src="/countdown.js?v=20261214d" defer></script>
+<script src="/countdown.js?v=20261214e" defer></script>
 <script id="ky-theme-init">(function(){try{var t=localStorage.getItem('kaoyan.theme.v1'),f=localStorage.getItem('kaoyan.fontsize.v1'),r=document.documentElement;if(t&&t!=='classic'){r.setAttribute('data-style',t);r.setAttribute('data-theme',(t==='glass'||t==='sage'||t==='eink')?'light':'dark');}if(f&&f!=='md')r.setAttribute('data-fontsize',f);}catch(e){}})();</script>
 </head>
 <body>
@@ -422,7 +422,10 @@
         var lbl = map[pos.view] || '数学';
         var url = '/math/?view=' + encodeURIComponent(pos.view);
         if (pos.year && pos.view !== 'mock' && pos.view !== 'counter') { url += '&year=' + encodeURIComponent(pos.year); lbl += ' ' + pos.year; }
-        if (pos.paper && pos.view === 'mock') { url += '&paper=' + encodeURIComponent(pos.paper); }
+        if (pos.paper && pos.view === 'mock') {
+          url += '&paper=' + encodeURIComponent(pos.paper);
+          if (pos.mockSubject) url += '&subj=' + encodeURIComponent(pos.mockSubject);
+        }
         resEl.href = url;
         resEl.textContent = '继续：' + lbl;
       } else {
