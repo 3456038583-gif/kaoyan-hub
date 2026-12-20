@@ -1,14 +1,19 @@
 {
-  "version": "1.0.10",
-  "build": 11,
-  "date": "2026-12-13",
-  "file": "KaoyanHub-1.0.10-arm64.dmg",
-  "size": 205134134,
+  "version": "1.0.11",
+  "build": 12,
+  "date": "2026-12-20",
+  "file": "KaoyanHub-1.0.11-arm64.dmg",
+  "size": 207224804,
   "minMacOS": "11.0",
   "arch": "arm64",
-  "url": "https://github.com/3456038583-gif/kaoyan-hub/releases/download/v1.0.10/KaoyanHub-1.0.10-arm64.dmg",
-  "page": "https://github.com/3456038583-gif/kaoyan-hub/releases/tag/v1.0.10",
+  "url": "https://github.com/3456038583-gif/kaoyan-hub/releases/download/v1.0.11/KaoyanHub-1.0.11-arm64.dmg",
+  "page": "https://github.com/3456038583-gif/kaoyan-hub/releases/tag/v1.0.11",
   "notes": [
+    {
+      "version": "1.0.11",
+      "date": "2026-12-20",
+      "note": "新增 2027 年全科真题：数学一/二/三（66 题全 LaTeX 详析、跨卷同题超链接直达与真题互刷）、英语一/二（96 题逐段精翻、大作文图表与范文、英一作文工作台与一刷速查）、思想政治理论（38 题完整解析）；新增数学 67 条反例大全、累计 92 套模拟卷及知识库小崔说数《27 考研数学终极预测》40 讲；顶部倒计时切换为 28 考研初试（2027.12.18 08:30）"
+    },
     {
       "version": "1.0.10",
       "date": "2026-12-13",
@@ -43,11 +48,6 @@
       "version": "1.0.4",
       "date": "2026-11-26",
       "note": "修掉 2026 年真题点不进去：政治／英语首页不再自动跳回上次年份，年份胶囊不再自指"
-    },
-    {
-      "version": "1.0.3",
-      "date": "2026-11-26",
-      "note": "政治板块：肖八模拟与政治真题并列为左侧标签，进入肖八后年份行改为卷一…卷八；App 内置服务支持无扩展名地址"
     }
   ]
 }
