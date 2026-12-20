@@ -1,6 +1,97 @@
 /* 自动生成：请通过 build-tools/build-writing-data.mjs 更新 */
 window.__WRITING_Y1__ = [
   {
+    "year": 2027,
+    "id": "2027-y1",
+    "examUrl": "/exam/2027-y1.html",
+    "small": {
+      "id": "2027-y1-a",
+      "year": 2027,
+      "paperId": "2027-y1",
+      "examUrl": "/exam/2027-y1.html",
+      "title": "回复朋友：推荐家乡工厂参观并欢迎带女儿同行",
+      "cat": "reply",
+      "catLabel": "回复/介绍类",
+      "genre": "回信（推荐+答复）",
+      "tplId": "small-reply",
+      "points": 10,
+      "direction": [
+        "51. Directions: Read the following email from your friend Paul and write him a reply.",
+        "Dear Li Ming,",
+        "In your last email you suggested I pay a visit to some factories in your hometown and learn about their latest developments. I'd love to do that in the coming weeks. Can you recommend one or two to me? And is it ok if I take my six-year-old daughter with me? Thanks.",
+        "Paul",
+        "Write your answer in about 100 words on the ANSWER SHEET. Do not use your own name in your email; use \"Li Ming\" instead. (10 points)"
+      ],
+      "kb": {
+        "stage": "真题原题",
+        "words": 108,
+        "idea": "回复朋友 Paul，逐点回应两件事：1) 推荐家乡的现代化工厂（突出最新发展与可参观看点）；2) 明确欢迎带六岁女儿同行，说明适合儿童的互动环节与安全保障，并约时间预约。",
+        "vocab": [
+          "production line",
+          "recycle water",
+          "paper pulp",
+          "safe distance",
+          "book two places"
+        ],
+        "salutation": "<span class=\"hl-tpl\">Dear Paul,</span>",
+        "paras": [
+          "<span class=\"hl-tpl\">I'm glad you're coming! I'd recommend</span> the Riverside Paper Mill, where my grandfather once worked. Last month it opened a gallery overlooking its new production line. From there you can watch old newspapers turn into fresh sheets of paper and see how the mill recycles water.",
+          "<span class=\"hl-tpl\">Your daughter is welcome, too.</span> Children aged five and up can join a workshop and make their own bookmarks from paper pulp. The gallery is enclosed, so you can both watch the machines from a safe distance.",
+          "<span class=\"hl-tpl\">Let me know which</span> Saturday suits you <span class=\"hl-tpl\">and I'll</span> book two places."
+        ],
+        "signoff": "Best wishes,\nLi Ming",
+        "check": "注意兼顾两个要点：推荐一两家体现“最新发展”的工厂 + 明确答复可否带 6 岁女儿并交代安全或趣味细节。"
+      },
+      "refEssay": "Dear Paul,\n\nI'm glad you're coming! I'd recommend the Riverside Paper Mill, where my grandfather once worked. Last month it opened a gallery overlooking its new production line. From there you can watch old newspapers turn into fresh sheets of paper and see how the mill recycles water.\n\nYour daughter is welcome, too. Children aged five and up can join a workshop and make their own bookmarks from paper pulp. The gallery is enclosed, so you can both watch the machines from a safe distance.\n\nLet me know which Saturday suits you and I'll book two places.\n\nBest wishes,\nLi Ming"
+    },
+    "big": {
+      "id": "2027-y1-b",
+      "year": 2027,
+      "paperId": "2027-y1",
+      "examUrl": "/exam/2027-y1.html",
+      "title": "剧院观众观影偏好与国内原创剧目吸引因素",
+      "theme": "文化+消费",
+      "sentiment": "正面",
+      "struct": "phenom",
+      "structLabel": "现象+原因 / 建议",
+      "form": "双图表（饼图+柱图）",
+      "isChart": true,
+      "isAdapted": false,
+      "avg": "",
+      "points": 20,
+      "fig": "/exam/figs/writing/2027-y1.png",
+      "direction": [
+        "52. Directions:",
+        "Write an essay based on the charts below. In your essay, you should",
+        "1) describe the charts briefly,",
+        "2) interpret the charts, and",
+        "3) give your comments.",
+        "Write your answer in 160-200 words on the ANSWER SHEET. (20 points)"
+      ],
+      "kb": {
+        "stage": "真题原题",
+        "words": 182,
+        "tplId": "big-chart-stat",
+        "idea": "左饼图（剧目来源偏好：两者皆可取决于内容 47.0%、国内原创 44.2%、国外引进 5.2%、说不清楚 3.6%）+ 右柱图（吸引观众因素：题材有现实共鸣 55.4%、题材新颖 52%、熟悉/认可主创 45.1%、剧目口碑好 44.9%）→ 突出“内容为王”与“本土现实共鸣 + 新颖视角”。",
+        "vocab": [
+          "original domestic productions",
+          "imported shows",
+          "relevance to real life",
+          "fresh subject matter",
+          "creative team",
+          "good reputation"
+        ],
+        "paras": [
+          "<span class=\"hl-tpl\">The two charts illustrate</span> audience preferences regarding play origins and the key factors attracting viewers to domestic original productions at a theatre. <span class=\"hl-tpl\">In the pie chart on the left,</span> 47.0% of respondents say either domestic or imported plays are fine depending on content, and 44.2% prefer original domestic productions, while only 5.2% favour imports and 3.6% are unsure. <span class=\"hl-tpl\">In the bar chart on the right,</span> relevance to real life (55.4%) and fresh subject matter (52%) rank highest, <span class=\"hl-tpl\">followed by</span> familiarity with the creative team (45.1%) <span class=\"hl-tpl\">and</span> a good reputation (44.9%).",
+          "<span class=\"hl-link\">Clearly,</span> these figures <span class=\"hl-tpl\">reveal that</span> modern theatregoers care most about content quality and cultural resonance rather than labels. Domestic originals thrive when they combine familiar real-life experiences with fresh, imaginative angles.",
+          "<span class=\"hl-tpl\">Therefore,</span> theatres and creators should stay rooted in everyday life, listen to audience feedback, and keep innovating in storytelling so that high-quality original works can reach even wider audiences."
+        ],
+        "check": "双图结构与 2026 英一同款（左饼图+右柱图），注意右柱图四项合计超过 100%，属于多选占比，不可写成互斥百分比。"
+      },
+      "refEssay": "What makes a play worth an evening at the theatre? For 47.0% of the respondents at one theatre, content matters more than whether a production is domestic or imported. Another 44.2% prefer original domestic productions, while only 5.2% favour imports. When choosing domestic originals, audiences cite relevance to real life (55.4%) and fresh subject matter (52%) more often than familiarity with the creative team (45.1%) or a good reputation (44.9%).\n\nThe appeal of both familiarity and novelty may seem puzzling. Yet a play can offer both. Imagine a familiar story about a family moving house, told through the eyes of the neighbour who stays behind. We recognize the experience of leaving home but discover what our departure means to someone else.\n\nI would like to see theatres invite local writers to collect stories from residents and stage short readings before developing full productions. Afterwards, audiences could discuss which scenes rang true and which surprised them. Such conversations would give writers a practical way to test whether a new angle brings a familiar experience to life."
+    }
+  },
+  {
     "year": 2026,
     "id": "2026-y1",
     "examUrl": "/exam/2026-y1.html",
