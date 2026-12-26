@@ -1,0 +1,64 @@
+name: Update Download Metrics
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  release:
+    types: [published, edited, deleted, released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: download-metrics
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Generate SVG download badges
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 scripts/update_download_metrics.py --out /tmp/metrics-out
+
+      - name: Publish badges to metrics branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin metrics >/dev/null 2>&1; then
+            git fetch --depth 1 origin metrics:metrics
+            git checkout metrics
+          else
+            git checkout --orphan metrics
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          # Remove old SVGs and copy freshly generated files
+          rm -f ./*.svg ./metrics.json
+          cp /tmp/metrics-out/*.svg ./
+          cp /tmp/metrics-out/metrics.json ./
+
+          # Only commit if any SVG changed (or metrics branch is brand new)
+          if ! git rev-parse --verify HEAD >/dev/null 2>&1; then
+            git add *.svg metrics.json
+            git commit -m "chore(metrics): initialize download count badges"
+            git push -u origin metrics
+          elif [ -n "$(git status --porcelain -- '*.svg')" ]; then
+            git add *.svg metrics.json
+            git commit -m "chore(metrics): update download count badges"
+            git push origin metrics
+          else
+            echo "No download count changes; skipping commit."
+          fi
