@@ -17,5 +17,3 @@ wrangler.jsonc
 /worker
 /migrations
 /build-tools
-/.github
-/scripts

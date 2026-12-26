@@ -4,7 +4,6 @@
   <a href="https://github.com/3456038583-gif/kaoyan-hub/stargazers"><img src="https://img.shields.io/github/stars/3456038583-gif/kaoyan-hub?style=flat&amp;label=Stars" alt="GitHub Stars"></a>
   <a href="https://github.com/3456038583-gif/kaoyan-hub/forks"><img src="https://img.shields.io/github/forks/3456038583-gif/kaoyan-hub?style=flat&amp;label=Forks" alt="GitHub Forks"></a>
   <a href="https://github.com/3456038583-gif/kaoyan-hub/issues"><img src="https://img.shields.io/github/issues/3456038583-gif/kaoyan-hub?style=flat&amp;label=Issues" alt="GitHub Issues"></a>
-  <a href="#hd-downloads"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/downloads-total.svg" alt="PDF &amp; ZIP Downloads"></a>
   <a href="https://github.com/3456038583-gif/kaoyan-hub/releases/latest"><img src="https://img.shields.io/github/v/release/3456038583-gif/kaoyan-hub?style=flat&amp;label=macOS%20App" alt="macOS App Latest"></a>
 </p>
 
@@ -12,7 +11,7 @@
 
 - **线上主站**：<https://kaoyan.feikntn111.com>（短域 <https://k.feikntn111.com>；旧域 `kaoyan.feikntn111.us.ci` / `k.feikntn111.us.ci` 同步保留）
 - **独立数学站**：<https://math.feikntn111.com>（源码仓库 [kaoyan-math-site](https://github.com/3456038583-gif/kaoyan-math-site)）
-- **高清原卷与资料直下**：见下方 [高清原卷、解析与冲刺资料下载](#hd-downloads)（点击表格内链接直接下载，实时显示下载次数）
+- **高清原卷与资料直下**：见下方 [高清原卷、解析与冲刺资料下载](#hd-downloads)（点击表格内链接直接下载）
 - **macOS 桌面版**：见本仓库 [Releases (Latest)](https://github.com/3456038583-gif/kaoyan-hub/releases/latest) 或站内 `/export/` 下载离线 `.dmg`（Apple Silicon `arm64`）
 - **源码仓库**：<https://github.com/3456038583-gif/kaoyan-hub>（仓库正文只含网页、脚本与题目数据，大体积高清原卷统一托管于本仓库按学科分类的固定 Releases）
 
@@ -20,7 +19,7 @@
 
 ## 高清原卷、解析与冲刺资料下载
 
-按学科与科目直接点击下载。历年真题已按科目合并为**带逐年目录书签的高清原卷 / 解析单本 PDF**（点击即下 PDF，无需解压）；单本冲刺手册与真题互刷补充题同样直接下载 PDF；成套模拟卷按套系拆分为「试卷 / 解析」两栏 ZIP 打包下载。下载次数徽章由 GitHub Actions 每小时同步 GitHub Releases 真实下载量自动更新。
+按学科与科目直接点击下载。历年真题已按科目合并为**带逐年目录书签的高清原卷 / 解析单本 PDF**（点击即下 PDF，无需解压）；单本冲刺手册与真题互刷补充题同样直接下载 PDF；成套模拟卷按套系拆分为「试卷 / 解析」两栏 ZIP 打包下载。
 
 ### 历年真题高清原卷与解析（合并单本 PDF · 含年份目录书签）
 
@@ -40,65 +39,65 @@
   <th scope="row" rowspan="7">数学</th>
   <td><strong>数学一 · 301</strong></td>
   <td>2010—2027（18 套）</td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math1-papers-2010-2027.pdf">89 页 · 69.4 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math1-papers-2010-2027.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/math1-papers-2010-2027-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math1-solutions-2010-2027.pdf">321 页 · 152 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math1-solutions-2010-2027.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/math1-solutions-2010-2027-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math1-papers-2010-2027.pdf">89 页 · 69.4 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math1-solutions-2010-2027.pdf">321 页 · 152 MB</a></td>
   <td rowspan="7"><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/tag/math-exams">数学真题</a></td>
 </tr>
 <tr>
   <td><strong>数学二 · 302</strong></td>
   <td>2010—2027（18 套）</td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math2-papers-2010-2027.pdf">89 页 · 66.5 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math2-papers-2010-2027.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/math2-papers-2010-2027-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math2-solutions-2010-2027.pdf">297 页 · 249 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math2-solutions-2010-2027.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/math2-solutions-2010-2027-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math2-papers-2010-2027.pdf">89 页 · 66.5 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math2-solutions-2010-2027.pdf">297 页 · 249 MB</a></td>
 </tr>
 <tr>
   <td><strong>数学三 · 303</strong></td>
   <td>2010—2027（18 套）</td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math3-papers-2010-2027.pdf">90 页 · 66.7 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math3-papers-2010-2027.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/math3-papers-2010-2027-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math3-solutions-2010-2027.pdf">287 页 · 235 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math3-solutions-2010-2027.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/math3-solutions-2010-2027-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math3-papers-2010-2027.pdf">90 页 · 66.7 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math3-solutions-2010-2027.pdf">287 页 · 235 MB</a></td>
 </tr>
 <tr>
   <td>数学一 · 真题互刷补充题</td>
   <td>跨卷互刷单本</td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math1-supplement-paper.pdf">179 页 · 13.7 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math1-supplement-paper.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/math1-supplement-paper-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math1-supplement-sol.pdf">335 页 · 20.7 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math1-supplement-sol.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/math1-supplement-sol-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math1-supplement-paper.pdf">179 页 · 13.7 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math1-supplement-sol.pdf">335 页 · 20.7 MB</a></td>
 </tr>
 <tr>
   <td>数学二 · 真题互刷补充题</td>
   <td>跨卷互刷单本</td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math2-supplement-paper.pdf">91 页 · 6.99 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math2-supplement-paper.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/math2-supplement-paper-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math2-supplement-sol.pdf">168 页 · 18.8 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math2-supplement-sol.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/math2-supplement-sol-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math2-supplement-paper.pdf">91 页 · 6.99 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math2-supplement-sol.pdf">168 页 · 18.8 MB</a></td>
 </tr>
 <tr>
   <td>数学三 · 真题互刷补充题</td>
   <td>跨卷互刷单本</td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math3-supplement-paper.pdf">140 页 · 11.8 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math3-supplement-paper.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/math3-supplement-paper-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math3-supplement-sol.pdf">289 页 · 21.8 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math3-supplement-sol.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/math3-supplement-sol-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math3-supplement-paper.pdf">140 页 · 11.8 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math3-supplement-sol.pdf">289 页 · 21.8 MB</a></td>
 </tr>
 <tr>
   <td>数一/二/三 · 真题评价与重点题</td>
   <td>2010—2026（17 份）</td>
-  <td colspan="2"><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math-reviews-2010-2026.pdf">合集 PDF · 220 页 · 59.1 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math-reviews-2010-2026.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/math-reviews-2010-2026-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td colspan="2"><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-exams/math-reviews-2010-2026.pdf">合集 PDF · 220 页 · 59.1 MB</a></td>
 </tr>
 <tr>
   <th scope="row" rowspan="2">英语</th>
   <td><strong>英语一 · 201</strong></td>
   <td>2006—2027（22 套）</td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/english-exams/english1-papers-2006-2027.pdf">309 页 · 28.4 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/english-exams/english1-papers-2006-2027.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/english1-papers-2006-2027-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/english-exams/english1-solutions-2006-2027.pdf">1,302 页 · 218 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/english-exams/english1-solutions-2006-2027.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/english1-solutions-2006-2027-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/english-exams/english1-papers-2006-2027.pdf">309 页 · 28.4 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/english-exams/english1-solutions-2006-2027.pdf">1,302 页 · 218 MB</a></td>
   <td rowspan="2"><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/tag/english-exams">英语真题</a></td>
 </tr>
 <tr>
   <td><strong>英语二 · 204</strong></td>
   <td>2010—2027（18 套）</td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/english-exams/english2-papers-2010-2027.pdf">253 页 · 26.8 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/english-exams/english2-papers-2010-2027.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/english2-papers-2010-2027-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/english-exams/english2-solutions-2010-2027.pdf">908 页 · 128 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/english-exams/english2-solutions-2010-2027.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/english2-solutions-2010-2027-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/english-exams/english2-papers-2010-2027.pdf">253 页 · 26.8 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/english-exams/english2-solutions-2010-2027.pdf">908 页 · 128 MB</a></td>
 </tr>
 <tr>
   <th scope="row">政治</th>
   <td><strong>思想政治理论 · 101</strong></td>
   <td>2010—2027（18 套）</td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/politics-papers-2010-2027.pdf">196 页 · 12.4 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/politics-papers-2010-2027.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/politics-papers-2010-2027-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/politics-solutions-2010-2027.pdf">220 页 · 8.94 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/politics-solutions-2010-2027.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/politics-solutions-2010-2027-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/politics-papers-2010-2027.pdf">196 页 · 12.4 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/politics-solutions-2010-2027.pdf">220 页 · 8.94 MB</a></td>
   <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/tag/politics-exams">政治资料</a></td>
 </tr>
 </tbody>
@@ -122,71 +121,71 @@
 <tr>
   <th scope="row" rowspan="7">数学<br/>模拟卷</th>
   <td><strong>2027 李林六套卷</strong>（数一/二/三，18 套）</td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-lilin-6-papers.zip">ZIP · 18 份 · 24.7 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-lilin-6-papers.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-lilin-6-papers-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-lilin-6-solutions.zip">ZIP · 12 份（数二/三）· 50.2 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-lilin-6-solutions.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-lilin-6-solutions-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-lilin-6-papers.zip">ZIP · 18 份 · 24.7 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-lilin-6-solutions.zip">ZIP · 12 份（数二/三）· 50.2 MB</a></td>
   <td rowspan="7"><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/tag/math-mocks-2027">2027 数学模拟卷</a></td>
 </tr>
 <tr>
   <td><strong>2027 李林四套卷</strong>（数一/二，8 套）</td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-lilin-4-papers.zip">ZIP · 8 份 · 1.83 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-lilin-4-papers.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-lilin-4-papers-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-lilin-4-solutions.zip">ZIP · 8 份 · 19.0 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-lilin-4-solutions.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-lilin-4-solutions-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-lilin-4-papers.zip">ZIP · 8 份 · 1.83 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-lilin-4-solutions.zip">ZIP · 8 份 · 19.0 MB</a></td>
 </tr>
 <tr>
   <td><strong>2027 张宇八套卷</strong>（数一/二/三，24 套）</td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhangyu-8-papers.zip">ZIP · 24 份 · 12.6 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhangyu-8-papers.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-zhangyu-8-papers-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhangyu-8-solutions.zip">ZIP · 24 份 · 26.0 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhangyu-8-solutions.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-zhangyu-8-solutions-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhangyu-8-papers.zip">ZIP · 24 份 · 12.6 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhangyu-8-solutions.zip">ZIP · 24 份 · 26.0 MB</a></td>
 </tr>
 <tr>
   <td><strong>2027 张宇四套卷</strong>（数一/二/三，12 套）</td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhangyu-4-papers.zip">ZIP · 12 份 · 5.82 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhangyu-4-papers.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-zhangyu-4-papers-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhangyu-4-solutions.zip">ZIP · 8 份（数一/二）· 10.5 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhangyu-4-solutions.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-zhangyu-4-solutions-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhangyu-4-papers.zip">ZIP · 12 份 · 5.82 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhangyu-4-solutions.zip">ZIP · 8 份（数一/二）· 10.5 MB</a></td>
 </tr>
 <tr>
   <td><strong>2027 崔命六套卷</strong>（数一/二/三，18 套）</td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-cuiming-6-papers.zip">ZIP · 18 份 · 32.4 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-cuiming-6-papers.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-cuiming-6-papers-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-cuiming-6-solutions.zip">ZIP · 18 份 · 61.6 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-cuiming-6-solutions.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-cuiming-6-solutions-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-cuiming-6-papers.zip">ZIP · 18 份 · 32.4 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-cuiming-6-solutions.zip">ZIP · 18 份 · 61.6 MB</a></td>
 </tr>
 <tr>
   <td><strong>2027 郭伟四套卷</strong>（数一，4 套）</td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-guowei-4-papers.zip">ZIP · 4 份 · 23.3 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-guowei-4-papers.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-guowei-4-papers-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-guowei-4-solutions.zip">ZIP · 4 份 · 58.9 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-guowei-4-solutions.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-guowei-4-solutions-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-guowei-4-papers.zip">ZIP · 4 份 · 23.3 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-guowei-4-solutions.zip">ZIP · 4 份 · 58.9 MB</a></td>
 </tr>
 <tr>
   <td><strong>2027 周洋鑫三套卷</strong>（数一/二/三，8 套）</td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhouyangxin-3-papers.zip">ZIP · 8 份 · 14.0 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhouyangxin-3-papers.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-zhouyangxin-3-papers-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhouyangxin-3-solutions.zip">ZIP · 6 份（数一/三）· 60.3 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhouyangxin-3-solutions.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-zhouyangxin-3-solutions-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhouyangxin-3-papers.zip">ZIP · 8 份 · 14.0 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/math-mocks-2027/2027-zhouyangxin-3-solutions.zip">ZIP · 6 份（数一/三）· 60.3 MB</a></td>
 </tr>
 <tr>
   <th scope="row" rowspan="7">政治<br/>冲刺</th>
   <td><strong>2027 肖秀荣八套卷（肖八）</strong></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-xiao8-papers.zip">ZIP · 8 套 · 50.5 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-xiao8-papers.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-politics-xiao8-papers-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-xiao8-solutions.zip">ZIP · 8 套 · 59.4 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-xiao8-solutions.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-politics-xiao8-solutions-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-xiao8-papers.zip">ZIP · 8 套 · 50.5 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-xiao8-solutions.zip">ZIP · 8 套 · 59.4 MB</a></td>
   <td rowspan="7"><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/tag/politics-exams">政治资料</a></td>
 </tr>
 <tr>
   <td><strong>2027 肖秀荣四套卷（肖四）</strong></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-xiao4-papers.zip">ZIP · 4 套+附录 · 56.3 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-xiao4-papers.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-politics-xiao4-papers-downloads.svg" alt="Downloads" height="18"></a></td>
-  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-xiao4-solutions.zip">ZIP · 4 套 · 60.2 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-xiao4-solutions.zip"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-politics-xiao4-solutions-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-xiao4-papers.zip">ZIP · 4 套+附录 · 56.3 MB</a></td>
+  <td><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-xiao4-solutions.zip">ZIP · 4 套 · 60.2 MB</a></td>
 </tr>
 <tr>
   <td><strong>2027 肖四大牙大题带背</strong>（马原/新思想/史纲/思修合集）</td>
-  <td colspan="2"><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-xiao4-daya.pdf">PDF · 17 页 · 0.63 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-xiao4-daya.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-politics-xiao4-daya-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td colspan="2"><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-xiao4-daya.pdf">PDF · 17 页 · 0.63 MB</a></td>
 </tr>
 <tr>
   <td><strong>2027 政治一页纸知识点手册</strong></td>
-  <td colspan="2"><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-yiyeye.pdf">PDF · 35 页 · 2.75 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-yiyeye.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-politics-yiyeye-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td colspan="2"><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-yiyeye.pdf">PDF · 35 页 · 2.75 MB</a></td>
 </tr>
 <tr>
   <td><strong>2027 政治 347 题习题册</strong></td>
-  <td colspan="2"><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-kp347.pdf">PDF · 50 页 · 4.02 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-kp347.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-politics-kp347-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td colspan="2"><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-kp347.pdf">PDF · 50 页 · 4.02 MB</a></td>
 </tr>
 <tr>
   <td><strong>2027 政治解题方法手册</strong></td>
-  <td colspan="2"><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-jieti.pdf">PDF · 72 页 · 5.03 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-jieti.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-politics-jieti-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td colspan="2"><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-jieti.pdf">PDF · 72 页 · 5.03 MB</a></td>
 </tr>
 <tr>
   <td><strong>2027 政治抄材料讲义</strong></td>
-  <td colspan="2"><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-chaocailiao.pdf">PDF · 2 页 · 0.92 MB</a><br/><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-chaocailiao.pdf"><img src="https://raw.githubusercontent.com/3456038583-gif/kaoyan-hub/metrics/2027-politics-chaocailiao-downloads.svg" alt="Downloads" height="18"></a></td>
+  <td colspan="2"><a href="https://github.com/3456038583-gif/kaoyan-hub/releases/download/politics-exams/2027-politics-chaocailiao.pdf">PDF · 2 页 · 0.92 MB</a></td>
 </tr>
 </tbody>
 </table>
@@ -254,7 +253,6 @@ library/              知识库构建产物（297 篇笔记）
 export/               数据备份导入导出与 macOS 桌面版下载页
 guide/                使用指南与快捷键速查
 mac/latest.json       macOS 桌面版最新版本元数据
-scripts/              下载次数 SVG 徽章生成脚本（配合 .github/workflows/download-metrics.yml）
 pdfs/ figs/           原卷/解析 PDF（不随仓库分发）与题目配图
 vendor/katex/         本地 KaTeX
 worker/               Cloudflare Worker（账号鉴权与云同步 API）
