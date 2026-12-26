@@ -244,7 +244,7 @@ site.css / home.css   全站顶栏与首页样式
 theme.css             全站 6 套主题引擎（含 Liquid Glass）与全局组件样式
 countdown.js          28 考研倒计时 + 主题切换 + 专注番茄钟 + ⌘K 命令面板
 sync.js               账号登录与 Cloudflare D1 云端同步
-math/index.html       考研数学（配合 app.js / data*.js / meta*.js / mockdata.js / counterdata.js）
+math/                 考研数学：index.html、app.js 与 math/data/（2010–2027 历年题库、92 套模拟卷、反例大全与互刷清单）
 exam/                 考研英语（40 套真题、22 年英一作文工作台、写作图表与记录汇总）
 english/index.html    英语一答案速查（一刷 22 套 / 二刷 19 套）
 politics/             考研政治：真题 18 套、肖八 8 套、肖四 4 套、一页纸/347 题/抄材料/大牙带背

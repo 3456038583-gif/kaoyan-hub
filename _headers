@@ -44,24 +44,12 @@
   ! Cache-Control
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
+/math/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
 # 数学 / 英语 / 政治题库数据（含 2.5MB 的 mockdata.js）：缓存 1 天 + 后台静默更新 7 天
-/mockdata.js
-  ! Cache-Control
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/data*.js
-  ! Cache-Control
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/meta*.js
-  ! Cache-Control
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/keymap.js
-  ! Cache-Control
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/supp.js
+/math/data/*
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
