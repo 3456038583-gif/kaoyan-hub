@@ -1,0 +1,26 @@
+{
+  // 旧域名与短域名统一 301 重定向 Worker：
+  // 独立于主站 / 数学站静态资源 Worker，确保主域名访问静态资源不额外触发 Worker 调用。
+  "name": "kaoyan-domain-redirect",
+  "main": "redirect.js",
+  "compatibility_date": "2026-10-23",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "kaoyan.feikntn111.us.ci",
+      "custom_domain": true
+    },
+    {
+      "pattern": "k.feikntn111.us.ci",
+      "custom_domain": true
+    },
+    {
+      "pattern": "k.feikntn111.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "math.feikntn111.us.ci",
+      "custom_domain": true
+    }
+  ]
+}

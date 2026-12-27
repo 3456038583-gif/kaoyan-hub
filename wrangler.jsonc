@@ -24,18 +24,6 @@
     {
       "pattern": "kaoyan.feikntn111.com",
       "custom_domain": true
-    },
-    {
-      "pattern": "k.feikntn111.com",
-      "custom_domain": true
-    },
-    {
-      "pattern": "kaoyan.feikntn111.us.ci",
-      "custom_domain": true
-    },
-    {
-      "pattern": "k.feikntn111.us.ci",
-      "custom_domain": true
     }
   ]
 }

@@ -9,7 +9,7 @@
 
 一个面向考研备考的一站式纯静态学习与刷题工作台，整合**考研数学（2010—2027 真题、92 套 2027 模拟卷与 67 条反例大全）**、**考研英语（2006—2027 英一 / 英二 40 套真题、22 年英一作文工作台与一/二刷速查）**、**考研政治（2010—2027 真题 18 套、2027 肖八肖四、抄材料与一页纸/347 题）**、**2027 红宝书英语词汇（6,531 词）**、**数英知识库（297 篇，含小崔说数终极预测 40 讲）**以及**多端云同步 / 本地备份 / macOS 离线桌面版**。本地做题记录保存在 `localStorage`，离线可用，也支持登录账号跨设备云端同步。
 
-- **线上主站**：<https://kaoyan.feikntn111.com>（短域 <https://k.feikntn111.com>；旧域 `kaoyan.feikntn111.us.ci` / `k.feikntn111.us.ci` 同步保留）
+- **线上主站**：<https://kaoyan.feikntn111.com>（短域 <https://k.feikntn111.com> 及旧域 `kaoyan.feikntn111.us.ci` / `k.feikntn111.us.ci` 均自动 301 重定向至主站）
 - **独立数学站**：<https://math.feikntn111.com>（源码仓库 [kaoyan-math-site](https://github.com/3456038583-gif/kaoyan-math-site)）
 - **高清原卷与资料直下**：见下方 [高清原卷、解析与冲刺资料下载](#hd-downloads)（点击表格内链接直接下载）
 - **macOS 桌面版**：见本仓库 [Releases (Latest)](https://github.com/3456038583-gif/kaoyan-hub/releases/latest) 或站内 `/export/` 下载离线 `.dmg`（Apple Silicon `arm64`）
